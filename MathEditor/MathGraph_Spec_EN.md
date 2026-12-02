@@ -20,6 +20,7 @@
    - Logical derivation arrows MUST use `\\Rightarrow` (`\\implies` is STRICTLY FORBIDDEN).
    - Fill-in-the-blank underlines `______` or `<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>` MUST be placed OUTSIDE `$ ... $`.
 4. [IMAGE_PLACEHOLDER_SPEC]:
+   - STRICTLY FORBIDDEN to use Image_Placeholder for mathematical, algebraic, or geometric diagrams (those MUST be drawn as vector SVG).
    - For real-world objects, scenes, lab apparatus, biological structures, or historical/geographical figures that cannot be drawn with simple geometric lines, NEVER draw crude stick-figure lines. Output an Image_Placeholder with a detailed Traditional Chinese generation prompt (`data-image-prompt`) so users can right-click to copy the prompt and press Ctrl+V to replace it:
    - **Canvas (SVG) Print Environment**:
      <foreignObject class='shape ai-img-placeholder math-obj' data-tool='placeholder' data-image-prompt='[詳細繁體中文生圖提示詞，含指定色彩、風格、白底與長寬比例]' x='250' y='300' width='300' height='200'><div xmlns='http://www.w3.org/1999/xhtml' class='math-content' style='width:100% !important; height:100% !important; border:2px dashed #3498db !important; background:#f0f8ff !important; display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:center !important; color:#2980b9 !important; font-size:14px !important; font-weight:bold !important; box-sizing:border-box !important; text-align:center !important; overflow:hidden !important; white-space:normal !important;'>🖼️ 實物配圖<br/><span style='font-size:11px; color:#e67e22; margin-top:5px; display:block;'>(右鍵複製咒語)</span><span class='prompt-text' style='display:none;'>[詳細繁體中文生圖提示詞]</span></div></foreignObject>
@@ -159,12 +160,12 @@ Default geometry style: `fill='none' stroke='black' stroke-width='2'`.
      <path class='shape smart-function' data-tool='function' data-func-mode='standard' data-func-type='quadratic_gen' data-params='{"a":1,"b":0,"c":-5}' fill='none' stroke='#2980b9' stroke-width='2.5' />
 
 4. [MARKERS_AND_LABELS]:
-   - **Math Labels & Variables (with `$ ... $`)**:
-     NEVER put `$ ... $` inside `<text>`. Always use `<foreignObject>`:
-     <foreignObject x='130' y='220' width='60' height='40' class='shape math-obj' data-tool='math' data-font-size='16' fill='#000000'>
-         <div xmlns='http://www.w3.org/1999/xhtml' class='math-content' style='font-size:16px !important; color:#000000; width:100% !important; height:100% !important; display:flex !important; justify-content:center !important; align-items:center !important;'>$a$</div>
+   - **Math Labels, Radicals, Fractions, Exponents & Variables (CRITICAL — NO PLAIN-TEXT MATH IN `<text>`!)**:
+     NEVER put `$ ... $` OR plain-text Unicode math symbols (`√`, `ⁿ√`, `²`, `³`, `ᵐ`, `^`, `/`, `±`, `π`, `≤`, `≥`, `×`, `÷`, `∠`) inside `<text>` (e.g., NEVER write `<text>√(a+b)</text>` or `<text>a^(m/n) = ⁿ√(aᵐ)</text>`). Always use `<foreignObject class='shape math-obj' data-tool='math'>` with `$ ... $` LaTeX and sufficient `width`/`height` so radicals and fractions do not clip:
+     <foreignObject x='130' y='220' width='120' height='40' class='shape math-obj' data-tool='math' data-font-size='16' fill='#000000'>
+         <div xmlns='http://www.w3.org/1999/xhtml' class='math-content' style='font-size:16px !important; color:#000000; width:100% !important; height:100% !important; display:flex !important; justify-content:center !important; align-items:center !important;'>$\\sqrt{a}+\\sqrt{b}$</div>
      </foreignObject>
-   - **Plain Vertex Labels (pure letters A, B, C without `$`)**:
+   - **Plain Vertex Labels (ONLY for pure single-letter vertex names A, B, C or plain integers without `$`)**:
      <text x='293.7' y='230.0' class='shape' data-tool='text' font-size='16' fill='#000000' font-weight='bold' font-family='Arial' text-anchor='middle' dominant-baseline='central'>A</text>
    - **Smart Angle Mark System (HIGHEST PRIORITY)**:
      Always use `<circle class='ai-angle-mark'>` at the vertex `(cx, cy)`. The system automatically computes the exact interior angle bisector and draws the arc (or right-angle square if 90°) and label:

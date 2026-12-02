@@ -41,7 +41,7 @@ When `window.CustomStageRenderers[gameType](container, qData, api)` is invoked:
 ---
 
 ## 3. Built-in `gameType` Schemas (No `customRenderers` Needed)
-If a stage uses one of the 7 built-in `gameType`s, the Master Shell renders the 3D stage automatically. You only need to supply `pool` items matching its schema:
+If a stage uses one of the 9 built-in `gameType`s, the Master Shell renders the 3D stage automatically. You only need to supply `pool` items matching its schema:
 
 1. **`whack_a_mole`** (3D 立體打地鼠 - 單選題, 8 options per question):
    `{ "q": "Stem ($LaTeX$)", "options": ["Ans", "D1", "D2", "D3", "D4", "D5", "D6", "D7"], "ans": "Ans", "exp": "Step-by-step solution" }`
@@ -59,11 +59,13 @@ If a stage uses one of the 7 built-in `gameType`s, the Master Shell renders the 
    `{ "q": "Ordering prompt", "steps": ["Step 1", "Step 2", "Step 3", "Step 4"], "exp": "Explanation" }`
 8. **`balloon_pop`** (3D 星際隕石射擊 - 多選題, >=8 options, 4~5 correct in `ans`, `reqAnsCount: 3`):
    `{ "q": "Multi-select stem", "options": ["C1", "C2", "C3", "C4", "W1", "W2", "W3", "W4"], "ans": ["C1", "C2", "C3", "C4"], "reqAnsCount": 3, "exp": "Explanation" }`
+9. **`brick_cannon`** (3D 霓虹光炮打磚塊 - 填充/計算題, 3-layer face-down mystery bricks containing all characters of `ans` + distractors from `charPool`, wide stage margins with a compact movable 3D hover-carrier pod having N empty slots matching `ans.length` & center plasma cannon; `Space` / Left Click fires upward to break bricks into falling ringed letter orbs or destroy unwanted falling orbs; empty slots catch aligned orbs while filled slots reject them):
+   `{ "q": "Fill-in/calculation stem ($LaTeX$, ans must be the pure answer itself without prefix like x=)", "ans": "144", "charPool": ["1", "4", "0", "2", "3", "5", "6", "7", "8", "9", "+", "-"], "exp": "Step-by-step solution" }`
 
 ---
 
 ## 4. Custom Game Module Specification (`docType: "game"`)
 When creating a brand-new custom game template or stage:
-1. **Visual Style**: Pure CSS 3D Flat Design (`perspective: 700px`, tactile `box-shadow: 0 6px 0 ...`, vibrant gradients) + large expressive Emojis. Strictly NO external image URLs.
+1. **Visual Style**: Pure CSS 3D Flat Design (`perspective: 700px`, tactile `box-shadow: 0 6px 0 ...`, vibrant gradients) or HTML5 `<canvas>` 3D graphics + expressive Emojis. Strictly NO external image URLs.
 2. **Anti-Guessing Mechanics**: Never allow simple 50/50 blind clicking. Use multi-distractor pools (8 options), batch verification, sequential reveals, or moving targets.
 3. **LaTeX Escaping**: Inside JSON strings or JS strings, ALWAYS double-escape LaTeX backslashes (`"\\\\times"`, `"\\\\frac{a}{b}"`, `"\\\\sqrt{2}"`, `"\\\\overline{AB}"`).
