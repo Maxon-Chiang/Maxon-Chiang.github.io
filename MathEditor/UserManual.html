@@ -66,6 +66,7 @@
     border-radius: 4px; box-shadow: 0 10px 30px rgba(15,23,42,0.16);
     padding: 15mm 16mm 16mm 16mm; position: relative; display: flex; flex-direction: column; gap: 11px;
     page-break-after: always; break-after: page; overflow: hidden;
+    content-visibility: auto; contain-intrinsic-size: 210mm 297mm;
   }
   body.single-mode .a4-page { display: none; }
   body.single-mode .a4-page.current-page { display: flex; }
@@ -118,7 +119,7 @@
     body, html { background: #fff !important; }
     .app-topbar, .toc-sidebar, .single-nav { display: none !important; }
     .main-stage { margin: 0 !important; padding: 0 !important; gap: 0 !important; display: block !important; }
-    .a4-page { display: flex !important; box-shadow: none !important; border-radius: 0 !important; margin: 0 !important; width: 210mm; height: 297mm; }
+    .a4-page { display: flex !important; box-shadow: none !important; border-radius: 0 !important; margin: 0 !important; width: 210mm; height: 297mm; content-visibility: visible !important; contain-intrinsic-size: auto !important; }
     * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
   }
   .sr-wrap { position: relative; display: flex; align-items: center; }
@@ -2830,7 +2831,7 @@ function renderManual() {
       lastCh = item.ch;
       tocHtml += `<div class="toc-chapter">${item.ch}</div>`;
     }
-    tocHtml += `<div class="toc-item ${item.p === currentSinglePage ? 'active' : ''}" data-p="${item.p}" data-kw="${(item.ch + ' ' + item.title + ' ' + item.src).toLowerCase()}" onclick="jumpToPage(${item.p})">
+    tocHtml += `<div class="toc-item ${item.p === currentSinglePage ? 'active' : ''}" data-p="${item.p}" data-kw="${(item.ch + ' ' + item.title).toLowerCase()}" onclick="jumpToPage(${item.p})">
       <span class="toc-num">P.${String(item.p).padStart(2,'0')}</span>
       <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${item.title}</span>
     </div>`;
@@ -2848,7 +2849,6 @@ function renderManual() {
         <div>
           <div class="pg-header">
             <span class="pg-ch-tag">${item.ch}</span>
-            <span class="pg-src-tag">模組來源：${item.src}</span>
           </div>
           <h2 class="pg-title">${item.title}</h2>
         </div>
@@ -2861,8 +2861,13 @@ function renderManual() {
     }
   });
   stageEl.innerHTML = stageHtml;
-  buildSearchIndex();
   updateSingleNav();
+  // 延後至畫面繪製完的空閒時間才建立搜尋索引，不阻塞首屏顯示
+  if (window.requestIdleCallback) {
+    requestIdleCallback(() => { if (!window.MANUAL_SEARCH_INDEX.length) buildSearchIndex(); });
+  } else {
+    setTimeout(() => { if (!window.MANUAL_SEARCH_INDEX.length) buildSearchIndex(); }, 300);
+  }
 }
 
 // ── 全文段落索引與點擊直跳高亮引擎 ──
@@ -2974,6 +2979,9 @@ function filterTocAndJump(q) {
     if (panel) { panel.classList.remove('open'); panel.innerHTML = ''; }
     return;
   }
+
+  // 若背景尚未建立完索引，於首次搜尋時立即建立
+  if (!window.MANUAL_SEARCH_INDEX.length) buildSearchIndex();
 
   // 全文比對所有段落（支援空格 = AND 多關鍵字）
   const hits = window.MANUAL_SEARCH_INDEX.filter(entry =>
