@@ -1,0 +1,2367 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>告別 AI 備課卡關！智慧教材製作與學習系統｜教師研習簡報 (40頁)</title>
+<style>
+  :root {
+    --bg-cinema: #0f172a;
+    --slide-bg: #f8fafc;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --primary: #2980b9;
+    --primary-dark: #1e3a5f;
+    --teal: #16a085;
+    --purple: #8e44ad;
+    --orange: #e67e22;
+    --red: #c0392b;
+    --green: #27ae60;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    overflow: hidden; background: var(--bg-cinema);
+    font-family: "Microsoft JhengHei", "Segoe UI", system-ui, sans-serif;
+    color: var(--ink);
+    user-select: none;
+  }
+
+  /* 頂部控制列 */
+  .pres-topbar {
+    position: fixed; top: 0; left: 0; right: 0; height: 44px; z-index: 500;
+    background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 16px; color: #f8fafc; font-size: 13px;
+    transition: transform 0.25s ease;
+  }
+  body.hide-chrome .pres-topbar { transform: translateY(-100%); }
+  .tb-left, .tb-right { display: flex; align-items: center; gap: 8px; }
+  .tb-title { font-weight: 800; color: #fde047; font-size: 14px; letter-spacing: 0.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 42vw; }
+  .tb-btn {
+    background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s; white-space: nowrap;
+  }
+  .tb-btn:hover { background: rgba(255,255,255,0.24); }
+  .tb-btn.active { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
+  .tb-btn.green { background: #16a34a; border-color: #22c55e; }
+
+  /* 舞台容器 (自動置中並縮放 1280x720) */
+  .stage-viewport {
+    position: fixed; inset: 44px 0 46px 0;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; transition: inset 0.25s ease;
+  }
+  body.show-notes .stage-viewport { bottom: 152px; }
+  body.hide-chrome .stage-viewport { inset: 0; }
+
+  .slide-scaler {
+    width: 1280px; height: 720px; position: relative;
+    transform-origin: center center; flex-shrink: 0;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.65); border-radius: 10px; overflow: hidden;
+  }
+
+  .slide {
+    position: absolute; inset: 0; width: 1280px; height: 720px;
+    background: var(--slide-bg); color: var(--ink);
+    display: none; flex-direction: column; padding: 16px 32px 12px 32px;
+    overflow: hidden;
+  }
+  .slide.active { display: flex; animation: slideFade 0.24s ease-out; }
+  @keyframes slideFade {
+    from { opacity: 0.4; transform: translateX(18px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  /* 投影片通用標頭與頁尾（高可視度投影字級） */
+  .s-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    border-bottom: 2.5px solid #cbd5e1; padding-bottom: 7px; margin-bottom: 10px; flex-shrink: 0;
+  }
+  .s-tags { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .tag-act  { font-size: 16.5px; font-weight: 800; padding: 3px 12px; border-radius: 14px; background: #1e3a5f; color: #fff; }
+  .tag-pain { font-size: 16.5px; font-weight: 800; padding: 3px 12px; border-radius: 14px; background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+  .tag-need { font-size: 16.5px; font-weight: 800; padding: 3px 12px; border-radius: 14px; background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+  .tag-eco  { font-size: 16.5px; font-weight: 800; padding: 3px 12px; border-radius: 14px; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+  .s-title { margin: 0; font-size: 36px; font-weight: 900; color: #0f172a; line-height: 1.18; letter-spacing: 0.3px; }
+  .s-sub { margin: 4px 0 0 0; font-size: 21px; color: #475569; font-weight: 700; line-height: 1.3; }
+  .s-pnum { font-size: 19px; font-weight: 900; color: #1e3a5f; background: #e2e8f0; padding: 5px 15px; border-radius: 20px; white-space: nowrap; }
+
+  .s-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 11px; overflow: hidden; }
+  .s-footer {
+    margin-top: auto; padding-top: 6px; border-top: 1px solid #e2e8f0;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 16.5px; color: #64748b; flex-shrink: 0; font-weight: 700;
+  }
+
+  /* 版型系統 */
+  .cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; min-height: 0; }
+  .cols-left-narrow { display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 16px; flex: 1; min-height: 0; }
+  .cols-right-narrow { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 16px; flex: 1; min-height: 0; }
+  .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; flex: 1; min-height: 0; }
+  .cols-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; flex: 1; min-height: 0; }
+  .stack { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+
+  /* 卡片元件（主內文大幅放大至 21.5px） */
+  .card {
+    background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 12px;
+    padding: 12px 15px; box-shadow: 0 4px 12px rgba(15,23,42,0.05);
+    display: flex; flex-direction: column; gap: 6px; font-size: 21.5px; line-height: 1.42;
+  }
+  .card h3 { margin: 0; font-size: 24.5px; font-weight: 900; display: flex; align-items: center; gap: 7px; color: #0f172a; line-height: 1.24; }
+  .card ul { margin: 2px 0 0 0; padding-left: 24px; }
+  .card li { margin-bottom: 5px; }
+  .card.blue { background: #eff6ff; border-color: #93c5fd; } .card.blue h3 { color: #1e40af; }
+  .card.green { background: #ecfdf5; border-color: #6ee7b7; } .card.green h3 { color: #065f46; }
+  .card.amber { background: #fffbeb; border-color: #fcd34d; } .card.amber h3 { color: #92400e; }
+  .card.purple { background: #f5f3ff; border-color: #c4b5fd; } .card.purple h3 { color: #5b21b6; }
+  .card.red { background: #fef2f2; border-color: #fca5a5; } .card.red h3 { color: #991b1b; }
+  .card.teal { background: #f0fdfa; border-color: #5eead4; } .card.teal h3 { color: #0f766e; }
+
+  .pain-box {
+    background: linear-gradient(135deg, #fff1f2, #ffe4e6); border: 1.5px solid #fb7185; border-left: 6px solid #e11d48;
+    border-radius: 10px; padding: 9px 15px; font-size: 20px; color: #881337; line-height: 1.4;
+  }
+  .solve-box {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1.5px solid #34d399; border-left: 6px solid #059669;
+    border-radius: 10px; padding: 9px 15px; font-size: 20px; color: #064e3b; line-height: 1.4;
+  }
+  .tip-banner {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 1.5px solid #f59e0b; border-left: 6px solid #d97706;
+    border-radius: 10px; padding: 9px 15px; font-size: 20px; color: #78350f; line-height: 1.4; font-weight: 700;
+  }
+
+  /* 擬真系統介面視窗 (UI Mockup) */
+  .ui-win {
+    background: #ffffff; border: 2px solid #94a3b8; border-radius: 12px;
+    box-shadow: 0 10px 28px rgba(15,23,42,0.14); overflow: hidden;
+    display: flex; flex-direction: column; flex: 1; min-height: 0;
+  }
+  .ui-bar {
+    background: #2c3e50; color: #fff; padding: 7px 14px; font-size: 17.5px; font-weight: 800;
+    display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+  }
+  .ui-bar.teal { background: #16a085; }
+  .ui-bar.purple { background: #8e44ad; }
+  .ui-bar.orange { background: linear-gradient(135deg, #d35400, #e67e22); }
+  .ui-bar.grad { background: linear-gradient(135deg, #16a085, #2980b9); }
+  .ui-body { flex: 1; min-height: 0; padding: 10px; background: #f5f6fa; display: flex; flex-direction: column; gap: 8px; overflow: hidden; position: relative; font-size: 17px; }
+
+  .pill-btn {
+    display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 6px;
+    font-size: 16px; font-weight: 800; border: 1px solid #cbd5e1; background: #fff; color: #1e293b; white-space: nowrap;
+  }
+  .pill-btn.blue { background: #2980b9; color: #fff; border-color: #2980b9; }
+  .pill-btn.green { background: #27ae60; color: #fff; border-color: #27ae60; }
+  .pill-btn.purple { background: #8e44ad; color: #fff; border-color: #8e44ad; }
+  .pill-btn.orange { background: #e67e22; color: #fff; border-color: #e67e22; }
+  .pill-btn.red { background: #c0392b; color: #fff; border-color: #c0392b; }
+  .pill-btn.gold { background: #f1c40f; color: #1e293b; border-color: #f39c12; }
+
+  .kbd {
+    display: inline-block; padding: 2px 8px; font-family: monospace; font-size: 17px; font-weight: 900;
+    background: #f1f5f9; border: 1px solid #94a3b8; border-bottom-width: 2.5px; border-radius: 5px; color: #0f172a;
+  }
+
+  .step-chain { display: flex; align-items: stretch; gap: 8px; }
+  .step-box {
+    flex: 1; background: #fff; border: 2px solid #2980b9; border-radius: 10px; padding: 10px 8px;
+    text-align: center; font-size: 19px; line-height: 1.38; display: flex; flex-direction: column; justify-content: center;
+  }
+  .step-num { display: inline-block; background: #2980b9; color: #fff; font-weight: 900; font-size: 14px; padding: 2px 10px; border-radius: 12px; margin: 0 auto 5px auto; }
+  .step-arr { display: flex; align-items: center; color: #2980b9; font-weight: 900; font-size: 24px; }
+
+  /* 封面與結語特殊樣式 */
+  .slide.cover {
+    background: linear-gradient(140deg, #0f172a 0%, #1e3a5f 55%, #115e59 100%);
+    color: #fff; padding: 40px 52px; justify-content: space-between;
+  }
+  .cover-badge { display: inline-block; background: rgba(253,224,71,0.18); border: 1.5px solid #fde047; color: #fde047; padding: 6px 18px; border-radius: 24px; font-size: 18px; font-weight: 800; }
+  .cover-h1 { font-size: 52px; font-weight: 900; line-height: 1.22; margin: 14px 0 12px 0; letter-spacing: 1px; }
+  .cover-desc { font-size: 23px; color: #bae6fd; line-height: 1.58; max-width: 860px; margin: 0; }
+
+  /* 底部導覽列 */
+  .pres-bottombar {
+    position: fixed; bottom: 0; left: 0; right: 0; height: 46px; z-index: 500;
+    background: rgba(15, 23, 42, 0.94); border-top: 1px solid rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 18px; color: #e2e8f0;
+    transition: transform 0.25s ease;
+  }
+  body.hide-chrome .pres-bottombar { transform: translateY(100%); }
+  .prog-track { flex: 1; height: 6px; background: rgba(255,255,255,0.15); border-radius: 4px; margin: 0 16px; overflow: hidden; cursor: pointer; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #34d399); width: 2.5%; transition: width 0.2s ease; }
+
+  /* 講者備忘稿抽屜 */
+  .notes-drawer {
+    position: fixed; left: 0; right: 0; bottom: 46px; height: 112px; z-index: 480;
+    background: #1e293b; border-top: 2px solid #f59e0b; color: #f8fafc;
+    padding: 10px 24px; display: none; flex-direction: column; gap: 4px; overflow-y: auto;
+  }
+  body.show-notes .notes-drawer { display: flex; }
+  .notes-label { font-size: 14px; font-weight: 900; color: #fbbf24; display: flex; justify-content: space-between; }
+  .notes-text { font-size: 16.5px; line-height: 1.55; color: #e2e8f0; user-select: text; }
+
+  /* 總覽模式 */
+  .grid-overlay {
+    position: fixed; inset: 44px 0 0 0; z-index: 600;
+    background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(10px);
+    display: none; flex-direction: column; padding: 20px 28px; overflow-y: auto;
+  }
+  .grid-overlay.open { display: flex; }
+  .grid-act-title { color: #38bdf8; font-size: 18px; font-weight: 900; margin: 16px 0 8px 0; border-bottom: 1.5px solid rgba(56,189,248,0.3); padding-bottom: 4px; }
+  .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+  .g-card {
+    background: #1e293b; border: 1.5px solid #475569; border-radius: 10px; padding: 12px 14px;
+    cursor: pointer; transition: all 0.15s; color: #f1f5f9; display: flex; flex-direction: column; gap: 5px;
+  }
+  .g-card:hover { border-color: #38bdf8; transform: translateY(-2px); background: #26354d; }
+  .g-card.current { border-color: #fde047; background: #2c3e50; box-shadow: 0 0 0 2px rgba(253,224,71,0.35); }
+  .g-num { font-size: 13.5px; font-weight: 900; color: #38bdf8; font-family: monospace; }
+  .g-title { font-size: 15.5px; font-weight: 800; line-height: 1.35; }
+
+  /* 表格 */
+  table.p-table { width: 100%; border-collapse: collapse; font-size: 19px; background: #fff; }
+  table.p-table th { background: #1e3a5f; color: #fff; padding: 8px 12px; text-align: left; }
+  table.p-table td { border: 1px solid #cbd5e1; padding: 6px 12px; vertical-align: middle; line-height: 1.35; }
+  table.p-table tr:nth-child(even) td { background: #f8fafc; }
+
+  /* 列印 / 存 PDF */
+  @media print {
+    @page { size: 1280px 720px; margin: 0; }
+    html, body { width: auto; height: auto; overflow: visible !important; background: #fff !important; }
+    .pres-topbar, .pres-bottombar, .notes-drawer, .grid-overlay { display: none !important; }
+    .stage-viewport { position: static !important; display: block !important; overflow: visible !important; }
+    .slide-scaler { width: auto !important; height: auto !important; transform: none !important; box-shadow: none !important; border-radius: 0 !important; }
+    .slide {
+      display: flex !important; position: relative !important;
+      width: 1280px !important; height: 720px !important;
+      page-break-after: always; break-after: page; animation: none !important;
+    }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="pres-topbar">
+  <div class="tb-left">
+    <span class="tb-title">📘 智慧教材製作與學習系統｜教師研習簡報</span>
+    <select id="slide-jump-select" onchange="goToSlide(Number(this.value))" style="background:#1e293b; color:#fff; border:1px solid #475569; border-radius:6px; padding:3px 8px; font-size:12px; max-width:260px;"></select>
+  </div>
+  <div class="tb-right">
+    <button class="tb-btn" id="btn-grid" onclick="toggleGrid()" title="全部 40 頁縮圖總覽 (G)">🗂️ 總覽 (G)</button>
+    <button class="tb-btn" id="btn-notes" onclick="toggleNotes()" title="顯示/隱藏講者備忘稿 (N)">📝 備忘稿 (N)</button>
+    <button class="tb-btn" onclick="toggleChrome()" title="隱藏上下工具列專心投影 (H)">👁️ 純淨投影</button>
+    <button class="tb-btn" onclick="toggleFullscreen()" title="全螢幕 (F)">⛶ 全螢幕</button>
+    <button class="tb-btn green" onclick="window.print()" title="列印或存為 16:9 PDF">🖨️ 存 PDF</button>
+  </div>
+</div>
+
+<main class="stage-viewport" id="stage-viewport">
+  <div class="slide-scaler" id="slide-scaler"></div>
+</main>
+
+<div class="notes-drawer" id="notes-drawer">
+  <div class="notes-label">
+    <span>🎙️ 講者備忘稿（研習口語引導）</span>
+    <span style="color:#94a3b8; font-weight:normal;">按 N 鍵收合</span>
+  </div>
+  <div class="notes-text" id="notes-text"></div>
+</div>
+
+<div class="pres-bottombar">
+  <div style="display:flex; align-items:center; gap:8px;">
+    <button class="tb-btn" onclick="stepSlide(-1)">◀ 上一頁</button>
+    <span id="page-indicator" style="font-weight:800; font-family:monospace; min-width:86px; text-align:center;">1 / 40</span>
+    <button class="tb-btn" onclick="stepSlide(1)">下一頁 ▶</button>
+  </div>
+  <div class="prog-track" onclick="jumpByProgressClick(event)" title="點擊進度條快速跳頁">
+    <div class="prog-fill" id="prog-fill"></div>
+  </div>
+  <div style="font-size:11.5px; color:#94a3b8;">快捷鍵：← → 翻頁 ｜ G 總覽 ｜ N 備忘稿 ｜ F 全螢幕</div>
+</div>
+
+<div class="grid-overlay" id="grid-overlay">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+    <h2 style="margin:0; color:#fde047; font-size:22px;">🗂️ 全套 40 頁簡報架構總覽（點擊任一頁立即跳轉）</h2>
+    <button class="tb-btn" onclick="toggleGrid()" style="background:#e11d48; border-color:#fb7185;">✕ 關閉總覽 (Esc)</button>
+  </div>
+  <div id="grid-content"></div>
+</div>
+
+<script>
+window.SLIDES = [];
+function addSlide(s) { window.SLIDES.push(s); }
+
+// ══════════════════════════════════════════════════
+// 序幕：老師的共鳴 (P.01 – P.05)
+// ══════════════════════════════════════════════════
+addSlide({
+  act: '序幕｜老師的共鳴',
+  isCover: true,
+  title: '封面：告別 AI 備課卡關！',
+  notes: '開場先問現場老師：大家用過 ChatGPT 或 Gemini 備課嗎？是不是常常覺得「聊天問問題很快，但真的要變成一張能發給學生、能印出來、能上課用的教材，還是要自己調半天」？今天這套系統，就是為了解決這個最後一哩路。',
+  html: `
+    <div>
+      <span class="cover-badge">👩‍🏫 教師研習與教學推廣簡報｜零程式門檻・免費起步</span>
+      <h1 class="cover-h1">告別 AI 備課卡關！<br>給老師的「智慧教材製作與學習系統」</h1>
+      <p class="cover-desc">不用背指令、不怕排版亂、不用買付費軟體。<br>從出圖、編輯、跨科素材，到講義、試卷、互動測驗與批改，一站完成。</p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px;">
+      <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.22); border-radius:14px; padding:18px;">
+        <div style="font-size:32px; margin-bottom:6px;">🤖</div>
+        <div style="font-size:22px; font-weight:900; color:#fde047;">一鍵生成快編</div>
+        <div style="font-size:18px; color:#e2e8f0; margin-top:6px; line-height:1.45;">免寫落落長指令，產出後還能像簡報一樣拖拉改</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.22); border-radius:14px; padding:18px;">
+        <div style="font-size:32px; margin-bottom:6px;">📐</div>
+        <div style="font-size:22px; font-weight:900; color:#7dd3fc;">跨科精準圖庫</div>
+        <div style="font-size:18px; color:#e2e8f0; margin-top:6px; line-height:1.45;">國小到高中全科素材，幾何、理化、人文圖表隨插即用</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.22); border-radius:14px; padding:18px;">
+        <div style="font-size:32px; margin-bottom:6px;">📝</div>
+        <div style="font-size:22px; font-weight:900; color:#6ee7b7;">紙本數位雙軌</div>
+        <div style="font-size:18px; color:#e2e8f0; margin-top:6px; line-height:1.45;">一鍵印 PDF/Word，或轉成防弊測驗與互動闖關</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.22); border-radius:14px; padding:18px;">
+        <div style="font-size:32px; margin-bottom:6px;">🎁</div>
+        <div style="font-size:22px; font-weight:900; color:#f9a8d4;">免費起步共創</div>
+        <div style="font-size:18px; color:#e2e8f0; margin-top:6px; line-height:1.45;">外部 AI 免費即用，投稿送審再領系統 AI 點數！</div>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:space-between; font-size:17.5px; color:#cbd5e1; border-top:1px solid rgba(255,255,255,0.2); padding-top:14px;">
+      <span>適用對象：國小・國中・高中職 各科教師</span>
+      <span>按 → 或空白鍵開始簡報（共 40 頁）</span>
+    </div>
+  `
+});
+
+addSlide({
+  act: '序幕｜老師的共鳴',
+  tag: { type: 'pain', text: '💥 現場共鳴' },
+  title: '用 AI 做教材，你遇過哪幾個崩潰瞬間？',
+  sub: 'AI 很會「聊天」，但離「真正能發給學生、能上課」總差最後幾步',
+  notes: '讓現場老師舉手或點頭共鳴：通常我們跟 AI 要了一份講義，結果要嘛複製貼上格式全跑掉、要嘛幾何圖畫得像抽象畫、要嘛只想改一個字卻得叫 AI 整份重寫。',
+  html: `
+    <div class="cols-3" style="grid-template-rows:1fr 1fr;">
+      <div class="card red">
+        <h3>😫 1. 提示語寫到心累</h3>
+        <p style="margin:0;">每次都要重寫年級、課綱範圍與配分，漏講一句 AI 就出錯。</p>
+      </div>
+      <div class="card red">
+        <h3>🎨 2. 版面每次長不同</h3>
+        <p style="margin:0;">上週藍色、這週綠色又換排版，整學期講義毫無一致性。</p>
+      </div>
+      <div class="card red">
+        <h3>🧱 3. 做出來卻改不動</h3>
+        <p style="margin:0;">只差一個框或錯字卻不會改，叫 AI 重生其他地方又歪掉。</p>
+      </div>
+      <div class="card red">
+        <h3>📐 4. 數理圖形不精確</h3>
+        <p style="margin:0;">直角三角形角度兜不攏；插圖常帶超醜的白色方塊背景。</p>
+      </div>
+      <div class="card red">
+        <h3>📄 5. 舊圖轉檔兩頭燒</h3>
+        <p style="margin:0;">掃描舊圖文字與圖黏死；轉進 Word 後數學公式全變圖片。</p>
+      </div>
+      <div class="card red">
+        <h3>🛡️ 6. 線上測驗易作弊</h3>
+        <p style="margin:0;">怕學生切分頁查答案、瞎猜通關，收卷改分還要自己登錄。</p>
+      </div>
+    </div>
+  `
+});
+
+addSlide({
+  act: '序幕｜老師的共鳴',
+  tag: { type: 'need', text: '✨ 解題藍圖' },
+  title: '我們的解方：把 AI 接進「專為老師打造的教學工作台」',
+  sub: '不是再給你一個聊天框，而是把備課、出圖、編修、出卷、測驗、批改串成一條龍',
+  notes: '這張圖是整場研習的地圖：左邊是老師的痛點與需求，右邊告訴老師系統如何一站解決，免去在 Word、Canva、小畫家、Google 表單之間跳來跳去的痛苦。',
+  html: `
+    <table class="p-table" style="flex:1; font-size:23.5px;">
+      <thead>
+        <tr style="font-size:22px;">
+          <th style="width:315px;">老師痛點 / 教學需求</th>
+          <th style="width:485px;">本系統如何直接解決</th>
+          <th>現場教學帶來的改變</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><b>1. 提示語煩、格式壞</b></td><td><b>AI精靈6步驟</b>＋<b>極速版</b>＋<b>淨化</b></td><td>填需求秒產指令，貼回直接排版</td></tr>
+        <tr><td><b>2. 版面亂、做完難改</b></td><td><b>六科預設</b>＋<b>自建版面</b>＋<b>視覺快編</b></td><td>像調簡報一樣直接拖曳與改字</td></tr>
+        <tr><td><b>3. 白底醜、舊圖黏死</b></td><td><b>佔位框去白底</b>＋<b>識圖轉圖雙軌</b></td><td>去字底圖＋獨立文字，舊圖變考題</td></tr>
+        <tr><td><b>4. 幾何歪、跨域缺圖</b></td><td><b>幾何引擎</b>＋<b>AI作圖</b>＋<b>253+全科庫</b></td><td>國小到高中齊備，助陣素養題</td></tr>
+        <tr><td><b>5. Word壞、算分累</b></td><td><b>Word原生公式</b>＋<b>13題型模板</b></td><td>雙欄考卷與可改公式一鍵完成</td></tr>
+        <tr><td><b>6. 難懂、線上易作弊</b></td><td><b>動畫(嵌QR)</b>＋<b>防弊</b>＋<b>繳交匣</b></td><td>紙本掃碼看動畫；線上防弊收卷</td></tr>
+        <tr><td><b>7. 重印QR、付費門檻</b></td><td><b>固定連結</b>＋<b>免費外部AI</b>＋<b>送審點</b></td><td>改題免重印 QR；免付費全功能用</td></tr>
+      </tbody>
+    </table>
+  `
+});
+
+addSlide({
+  act: '序幕｜老師的共鳴',
+  tag: { type: 'need', text: '🏠 第一印象' },
+  title: '打開就上手：首頁三大角色分流與動態展示牆',
+  sub: '依不同備課情境直接進入口，背景即時輪播教學動畫與經典教材示範',
+  notes: '帶老師認識系統首頁：上面全功能進畫布、中間給老師出各種教材、下面給學生練題看動畫。標題列還可以拖開或縮小，讓老師直接看看背景展示牆的範例！',
+  html: `
+    <div class="cols-left-narrow">
+      <div class="stack" style="justify-content:center;">
+        <div class="card blue">
+          <h3>① 🛠️ 全功能工具區</h3>
+          <p style="margin:0;">進全功能畫布、一鍵<b>識圖轉圖</b>、<b>請 AI 作圖</b>、經典教材、我的資源庫。</p>
+        </div>
+        <div class="card amber">
+          <h3>② 👨‍🏫 老師教材製作</h3>
+          <p style="margin:0;">右上切「<b>📄 列印 / 🌐 網頁</b>」，直達講義、試卷、學習單、闖關或<b>⚡ 快速生成</b>。</p>
+        </div>
+        <div class="card green">
+          <h3>③ 🧑‍🎓 學生練習與自學</h3>
+          <p style="margin:0;">直達動畫、主題練習與魔王題；標題列可<b>拖曳</b>與<b>➖ 縮小</b>看展示牆。</p>
+        </div>
+      </div>
+      <div class="ui-win">
+        <div class="ui-bar">
+          <div style="display:flex;gap:5px;"><span class="pill-btn" style="background:rgba(255,255,255,0.2);color:#fff;border:none;">➖縮小</span><span class="pill-btn" style="background:rgba(255,255,255,0.2);color:#fde047;border:none;">🎲換圖</span></div>
+          <span>🌟 智慧教材製作與學習系統</span>
+          <span class="pill-btn blue">📖 手冊</span>
+        </div>
+        <div class="ui-body" style="background:#dde4f0; padding:10px; gap:8px;">
+          <div style="background:#fff; border:1.5px solid #2980b9; border-radius:8px; padding:9px;">
+            <div style="font-weight:900; color:#2980b9; font-size:17px; margin-bottom:5px;">🛠️ 全功能工具區</div>
+            <div style="display:grid; grid-template-columns:1.2fr 1fr 1fr 1fr; gap:5px;">
+              <div class="pill-btn" style="background:linear-gradient(135deg,#2980b9,#8e44ad);color:#fff;border:none;justify-content:center;">📐 全功能</div>
+              <div class="pill-btn purple" style="background:#f4ecf7;color:#6c3483;border-color:#d2b4de;justify-content:center;">📸 識圖</div>
+              <div class="pill-btn" style="background:#eff6ff;color:#581c87;border-color:#a855f7;justify-content:center;">🤖 AI作圖</div>
+              <div class="pill-btn" style="justify-content:center;">📚 資源庫</div>
+            </div>
+          </div>
+          <div style="background:#fffaf5; border:1.5px solid #e67e22; border-radius:8px; padding:9px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span style="font-weight:900; color:#d35400; font-size:17px;">👨‍🏫 老師製作 <span class="pill-btn orange">⚡ 快速生成</span></span>
+              <span style="background:#fdf2e9; border:1px solid #f5cba7; border-radius:12px; padding:2px 8px; font-size:15px; font-weight:800;">● 📄列印 ○ 🌐網頁</span>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:5px;">
+              <div class="pill-btn" style="justify-content:center;">🎬 動畫</div>
+              <div class="pill-btn" style="justify-content:center;">⚡ 練習</div>
+              <div class="pill-btn" style="justify-content:center;">📑 重點</div>
+              <div class="pill-btn" style="justify-content:center;">📄 講義</div>
+              <div class="pill-btn" style="justify-content:center;">📝 試卷</div>
+              <div class="pill-btn" style="justify-content:center;">📋 學習單</div>
+              <div class="pill-btn" style="justify-content:center;">🎒 任務</div>
+              <div class="pill-btn" style="justify-content:center;">🖥️ 簡報</div>
+              <div class="pill-btn orange" style="grid-column:span 2;background:#fff7ed;color:#c2410c;border-color:#f97316;justify-content:center;">🎮 遊戲闖關</div>
+            </div>
+          </div>
+          <div style="background:#f0fdf4; border:1.5px solid #27ae60; border-radius:8px; padding:9px;">
+            <div style="font-weight:900; color:#166534; font-size:17px; margin-bottom:5px;">🧑‍🎓 學生練習與自學</div>
+            <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:5px;">
+              <div class="pill-btn" style="justify-content:center;">🎬 動畫</div>
+              <div class="pill-btn" style="justify-content:center;">📑 重點</div>
+              <div class="pill-btn" style="justify-content:center;">🎯 練習</div>
+              <div class="pill-btn" style="justify-content:center;">😈 魔王</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `
+});
+
+addSlide({
+  act: '序幕｜老師的共鳴',
+  tag: { type: 'need', text: '🔄 雙模式引擎' },
+  title: '同一張畫布，切換兩種專業工作流',
+  sub: '上課當白板演示（👨‍🏫 教學模式），下課秒變排考卷神器（📄 排版模式）',
+  notes: '強調老師不需要在兩套軟體間搬圖！同一個檔案，頂部按一下就能切換工作區：教學模式給你全科圖形、尺規與吸附；排版模式給你A4紙張、對齊邊界與暫存區。',
+  html: `
+    <div class="ui-win" style="flex:none;">
+      <div class="ui-bar" style="font-size:15.5px;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="pill-btn red">🏠 首頁</span>
+          <span style="background:rgba(0,0,0,0.3);padding:3px 8px;border-radius:6px;">模式：<span class="pill-btn blue" style="padding:1px 7px;">👨‍🏫</span> <span class="pill-btn" style="padding:1px 7px;background:transparent;color:#ccc;border:none;">📄</span></span>
+          <span class="pill-btn purple">☁️ 交流▼</span>
+          <span class="pill-btn" style="background:#95a5a6;color:#fff;border:none;">👤 登入</span>
+        </div>
+        <span style="background:rgba(0,0,0,0.25);padding:3px 14px;border-radius:12px;color:#cbd5e1;">🔍 搜尋功能...</span>
+        <div style="display:flex;gap:5px;">
+          <span class="pill-btn gold">📁 檔案▼</span>
+          <span class="pill-btn" style="background:#34495e;color:#fff;border-color:#64748b;">📸▼</span>
+          <span class="pill-btn blue">📖 手冊</span>
+        </div>
+      </div>
+    </div>
+    <div class="cols-2">
+      <div class="card blue" style="border-width:2px;">
+        <h3>👨‍🏫 教學演示模式（課堂白板）</h3>
+        <div style="background:#fff; border:1px solid #bfdbfe; border-radius:8px; padding:14px; font-size:19px; line-height:1.5; flex:1;">
+          <b>左側欄（出圖）</b>：<b>國小／國中／高中</b>頁籤 ＋ <b>分科書籤</b>（數/自/社/國/英）＋ <b>📸識圖 / 🤖AI作圖</b>。<br><br>
+          <b>右側欄（作圖）</b>：依科目切換！數學給鎖邊角、吸附、標記與尺規；自然換成構造引線、箭頭與反應式。
+        </div>
+      </div>
+      <div class="card purple" style="border-width:2px;">
+        <h3>📄 排版出卷模式（講義考卷）</h3>
+        <div style="background:#fff; border:1px solid #d8b4fe; border-radius:8px; padding:14px; font-size:19px; line-height:1.5; flex:1;">
+          <b>左側欄（暫存）</b>：文字/公式/圖片/動畫QR、四大專區、<b>PDF與匯出Word</b>，及<b>跨頁／本頁暫存區</b>。<br><br>
+          <b>右側欄（對齊）</b>：畫布邊界對齊、均分、<b>水平垂直接連</b>、鎖定 <b>X/Y/W/H</b> 與數值定位。
+        </div>
+      </div>
+    </div>
+  `
+});
+
+// ══════════════════════════════════════════════════
+// 第一幕：解痛① 提示語好難寫、格式老是壞 (P.06 – P.10)
+// ══════════════════════════════════════════════════
+addSlide({
+  act: '第一幕｜解痛① 指令與格式',
+  tag: { type: 'pain', text: '💥 痛點破解' },
+  title: '痛點：每次用 AI 都要重寫落落長的提示語？',
+  sub: 'AI 教材製作精靈 6 步驟：把課綱規範、題型結構與防呆規則通通幫你寫好',
+  notes: '老師不用再背什麼「請幫我用標準格式、國中不要出現三角函數」這種指令了！精靈已經依照國小、國中、高中把規則內建好，只要點選設定，最後一鍵複製提示語即可。',
+  html: `
+    <div class="pain-box"><b>😣 痛點：</b>叫 AI 出國中幾何題卻用到高中公式；忘記講留作答空白，AI 直接把答案寫在題目旁…</div>
+    <div class="step-chain">
+      <div class="step-box"><span class="step-num">步驟 1</span><b>載入紀錄</b><br><span style="color:#64748b;font-size:15.5px;">重用慣用配置</span></div>
+      <div class="step-arr">➔</div>
+      <div class="step-box"><span class="step-num">步驟 2</span><b>階段／科／型</b><br><span style="color:#64748b;font-size:15.5px;">三學段×七類教材</span></div>
+      <div class="step-arr">➔</div>
+      <div class="step-box"><span class="step-num">步驟 3</span><b>版面與題數</b><br><span style="color:#64748b;font-size:15.5px;">風格與配分結構</span></div>
+      <div class="step-arr">➔</div>
+      <div class="step-box"><span class="step-num">步驟 4</span><b>紙張與批改</b><br><span style="color:#64748b;font-size:15.5px;">A4/簡報/防弊</span></div>
+      <div class="step-arr">➔</div>
+      <div class="step-box"><span class="step-num">步驟 5</span><b>主題與配圖</b><br><span style="color:#64748b;font-size:15.5px;">18種風格＋附件</span></div>
+      <div class="step-arr">➔</div>
+      <div class="step-box" style="background:#ecfdf5;border-color:#16a085;"><span class="step-num" style="background:#16a085;">步驟 6</span><b>產碼與貼回</b><br><span style="color:#065f46;font-size:15.5px;">預覽／快編／入庫</span></div>
+    </div>
+    <div class="cols-2" style="flex:none;">
+      <div class="card amber">
+        <h3>🛡️ 內建台灣課綱防呆保護</h3>
+        <ul style="margin:0;">
+          <li><b>國小</b>：字級 ≥ 20px、禁用代數 <code>x, y</code> 改用 <code>□</code>。</li>
+          <li><b>國中</b>：限定畢氏/相似形，<b>嚴禁</b>擅用高中公式。</li>
+        </ul>
+      </div>
+      <div class="card blue">
+        <h3>🎨 18 種教學配圖風格一鍵指定</h3>
+        <ul style="margin:0;">
+          <li>國文歷史選「<b>水墨國畫／版畫</b>」；試卷選「<b>簡潔線條</b>」。</li>
+          <li>切至國語文自動預設水墨風，講義簡報可選繪本插畫！</li>
+        </ul>
+      </div>
+    </div>
+  `
+});
+
+addSlide({
+  act: '第一幕｜解痛① 指令與格式',
+  tag: { type: 'need', text: '⚡ 極速備課' },
+  title: '明早就要上課！一頁極速版「⚡ 快速教材生成」',
+  sub: '免走 6 步驟！選好學科與格式、填一句主題需求，3 秒複製提示語並貼回預覽',
+  notes: '很多老師平常很忙，沒有時間慢慢設定 6 個步驟。所以我們做了「⚡ 快速教材生成」一頁極速版：它幫你自動套用最常用的標準題數與系統預設版面，甚至連從版面庫挑好的版面都能直接帶入！',
+  html: `
+    <div class="cols-right-narrow">
+      <div class="ui-win">
+        <div class="ui-bar grad"><span>⚡ 快速教材生成 (一頁極速版)</span><span>✕</span></div>
+        <div class="ui-body" style="gap:8px;">
+          <div style="background:#fef9e7; border:1.5px solid #f39c12; border-radius:8px; padding:9px; display:flex; flex-direction:column; gap:7px;">
+            <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:5px; font-size:15.5px; font-weight:800;">
+              <div style="background:#fff;border:1px solid #cbd5e1;padding:4px 6px;border-radius:4px;color:#2980b9;">1. 國中▼</div>
+              <div style="background:#fff;border:1px solid #cbd5e1;padding:4px 6px;border-radius:4px;color:#8e44ad;">2. 數學▼</div>
+              <div style="background:#fff;border:1px solid #cbd5e1;padding:4px 6px;border-radius:4px;color:#16a085;">3. 列印▼</div>
+              <div style="background:#fff;border:1px solid #cbd5e1;padding:4px 6px;border-radius:4px;color:#d35400;">4. 講義▼</div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:stretch;">
+              <div style="flex:1; display:flex; flex-direction:column; gap:6px;">
+                <div style="background:#fff; border:1.5px solid #e67e22; border-radius:5px; padding:7px 9px; font-size:16px; color:#334155;">國二「畢氏定理應用」，含斜邊高與摺紙問題...</div>
+                <div style="display:flex; gap:5px;">
+                  <span class="pill-btn" style="flex:1.3;justify-content:center;background:linear-gradient(135deg,#2980b9,#8e44ad);color:#fff;border:none;">📋 1.複製指令</span>
+                  <span class="pill-btn orange" style="flex:1;justify-content:center;">🌐 Gemini</span>
+                  <span class="pill-btn green" style="flex:1;justify-content:center;">🤖 GPT</span>
+                </div>
+              </div>
+              <div style="width:165px; background:#fff; border:2px solid #f39c12; border-radius:6px; padding:6px; font-size:15.5px; display:flex; flex-direction:column; justify-content:center;">
+                <b style="color:#b45309;">✨ 系統預設版面</b>
+                <span style="color:#2980b9;margin-top:3px;">🔍 點擊放大檢視</span>
+              </div>
+            </div>
+          </div>
+          <div style="background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:8px; flex:1; display:flex; flex-direction:column; gap:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:16px; font-weight:800; color:#0f766e;">🏷️ 畢氏定理應用</span>
+              <div style="display:flex; gap:4px;"><span class="pill-btn blue">📋 2.貼碼</span><span class="pill-btn purple">📥入庫</span><span class="pill-btn green">➕入畫布</span></div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1.2fr; gap:8px; flex:1;">
+              <div style="border:1.5px solid #16a085; border-radius:6px; padding:8px; font-size:15.5px; color:#64748b;">貼上 AI 回傳碼...</div>
+              <div style="border:1.5px dashed #94a3b8; border-radius:6px; padding:8px; display:flex; align-items:center; justify-content:center; font-size:16.5px; color:#16a085; font-weight:800;">👁️ 即時分頁預覽</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card amber">
+          <h3>⚙️ 自動套用標準結構</h3>
+          <ul style="font-size:18px;">
+            <li><b>📖 講義</b>：6 重點 ＋ 1 範例 ＋ 1 練習</li>
+            <li><b>📋 學習單</b>：4 重點填空 ＋ 2 演練</li>
+            <li><b>📝 測驗卷</b>：單選15＋填充5＋計算2</li>
+            <li><b>📑 重點整理</b>：8 知識卡 ＋ 檢核表</li>
+            <li><b>🎒 活動任務</b>：4 關情境闖關任務</li>
+            <li><b>🖥️ 簡報</b>：16:9・6 觀念 ＋ 範例</li>
+          </ul>
+        </div>
+        <div class="tip-banner">💡 在版面專區看到喜歡風格，點「⚡ 製作教材」直接帶入！</div>
+      </div>
+    </div>
+  `
+});
+
+addSlide({
+  act: '第一幕｜解痛① 指令與格式',
+  tag: { type: 'pain', text: '💥 痛點破解' },
+  title: '痛點：調好的慣用設定每次都要重選？',
+  sub: '「⭐ 設定紀錄」一鍵重用，搭配智慧跳步直接出題！',
+  notes: '如果老師已經習慣自己九年級考卷的配分或特定版面風格，在精靈最後一步點「⭐ 加入設定紀錄」，下次打開第一頁直接載入，還能按「🎯 直接跳至主題出題」，連中間步驟都省了。',
+  html: `
+    <div class="cols-2">
+      <div class="stack">
+        <div class="card amber">
+          <h3>⭐ 專屬設定紀錄：把完美配方存下來</h3>
+          <ul>
+            <li>保存<b>階段、學科、版面、紙張、配分與批改開關</b>。</li>
+            <li>精靈最後一步可隨時儲存（支援同名覆蓋與改名）。</li>
+            <li>離開精靈若尚未存檔，系統會貼心彈窗提醒！</li>
+          </ul>
+        </div>
+        <div class="card green">
+          <h3>🚀 角色專屬「智慧跳步路徑」</h3>
+          <ul>
+            <li>載入紀錄後點「<b>🎯 直接跳至主題出題</b>」直達輸入主題。</li>
+            <li><b>教學動畫</b>從步驟 2 直跳步驟 5；<b>練習/遊戲</b>從步驟 3 直跳 5。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ui-win">
+        <div class="ui-bar teal"><span>📝 教材製作精靈</span><span class="pill-btn" style="background:rgba(0,0,0,0.25);color:#fff;border:none;">步驟 1 / 6</span></div>
+        <div class="ui-body" style="justify-content:center; gap:14px;">
+          <div style="text-align:center;">
+            <div style="font-size:36px;">📝</div>
+            <div style="font-size:22px; font-weight:900; color:#16a085;">歡迎使用 AI 全能教材精靈</div>
+          </div>
+          <div style="background:#fdf2e9; border:1.5px solid #f39c12; border-radius:10px; padding:14px; display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-weight:900; color:#d35400; font-size:16.5px;">⭐ 紀錄：</span>
+              <div style="flex:1; background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:6px 10px; font-size:16.5px; display:flex; justify-content:space-between;">
+                <span><span class="pill-btn" style="background:#e8f8f5;color:#16a085;border-color:#a3e4d7;">📄 列印·試卷</span> <b>八上段考配分</b></span><span>▼</span>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px dashed #fad7a1; padding-top:8px;">
+              <span style="color:#27ae60; font-weight:800; font-size:16px;">✅ 已載入設定</span>
+              <div style="display:flex; gap:6px;">
+                <span class="pill-btn blue">⚙️ 微調步驟</span>
+                <span class="pill-btn orange">🎯 直跳出題 ▶</span>
+              </div>
+            </div>
+          </div>
+          <div style="background:#e8f8f5; border:1px solid #a3e4d7; border-radius:8px; padding:10px 14px; font-size:17px; color:#0f766e;">
+            <b>🌟 快捷跳轉：</b>底部隨時附「<b>⏮ 第一步</b>」與「<b>最後一步 ⏭</b>」！
+          </div>
+        </div>
+      </div>
+    </div>
+  `
+});
+
+addSlide({
+  act: '第一幕｜解痛① 指令與格式',
+  tag: { type: 'pain', text: '💥 痛點破解' },
+  title: '痛點：AI 回傳夾雜亂碼、引用標籤或壞格式？',
+  sub: '「📥 貼入碼」智慧讀取器：一鍵自動識別 4 種教材並強力容錯淨化！',
+  notes: '老師常遇到 AI 回覆裡夾了一堆引用標記、格式符號，或複製錯地方。系統的「貼入碼」不管你手上拿到哪一種 AI 教材代碼，點一下剪貼簿自動識別，還會自動幫你清理雜訊與修復數學公式。',
+  html: `
+    <div class="cols-2">
+      <div class="stack">
+        <div class="pain-box"><b>😣 痛點：</b>複製 AI 回答常夾帶引用標記 <code>[cite: 1]</code>、多餘反斜線或符號，一貼上去就錯亂…</div>
+        <div class="card teal">
+          <h3>🧹 系統自動容錯與防汙染引擎</h3>
+          <ul>
+            <li><b>自動清除引用雜訊</b>：強制剔除各種 AI 誤加的引用標籤。</li>
+            <li><b>自動修復數學式</b>：自動補齊標準數學上下標與 <code>⇒</code> 格式。</li>
+            <li><b>網頁安全保護</b>：嚴禁干擾防弊的彈窗，切換頁面保留作答狀態。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ui-win">
+        <div class="ui-bar purple"><span>📥 智慧讀取器（自動辨識類型）</span><span>貼碼模式</span></div>
+        <div class="ui-body" style="justify-content:space-between;">
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="pill-btn" style="background:linear-gradient(135deg,#2980b9,#8e44ad);color:#fff;border:none;padding:7px 14px;font-size:16.5px;">📋 一鍵貼上並自動識別</span>
+            <span style="font-size:16px; color:#64748b; font-weight:700;">自動抓標題</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; flex:1;">
+            <div class="card teal" style="padding:11px;">
+              <h3 style="font-size:19px;">📄 靜態列印教材</h3>
+              <p style="margin:0;font-size:17px;">即時分頁預覽，單頁／全頁「入庫」、「取代」或「加入畫布」。</p>
+            </div>
+            <div class="card blue" style="padding:11px;">
+              <h3 style="font-size:19px;">🌐 互動網頁教材</h3>
+              <p style="margin:0;font-size:17px;">自動切換「預覽網頁」、「🛠️ 視覺快編」與「存入資源庫」。</p>
+            </div>
+            <div class="card amber" style="padding:11px;">
+              <h3 style="font-size:19px;">🎮 遊戲闖關題庫</h3>
+              <p style="margin:0;font-size:17px;">貼入純題庫即<b>自動編譯</b>成完整可玩的 3D 互動闖關網頁！</p>
+            </div>
+            <div class="card purple" style="padding:11px;">
+              <h3 style="font-size:19px;">⚡ 動態題型 / 🎬 動畫</h3>
+              <p style="margin:0;font-size:17px;">辨識互動腳本，跳出試玩預覽、儲存與分享 QR Code。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `
+});
+
+addSlide({
+  act: '第一幕｜解痛① 指令與格式',
+  tag: { type: 'eco', text: '🎁 零門檻與獎勵' },
+  title: '門檻歸零！免費外部 AI 起步 ⇄ 內建雲端 AI 獎勵生態',
+  sub: '不綁定付費訂閱也能用全套功能；願意分享自製教材，系統免費送你雲端 AI 點數！',
+  notes: '這頁非常關鍵！很多老師怕要自己付錢買 API 或綁信用卡。先告訴大家：選「外部 AI」複製提示語貼給免費的 Gemini 或 ChatGPT，完全零成本、無上限！而如果想一鍵在系統內直接生成，只要登入 Google 帳號有內建額度，且只要把做好的動畫、題型、經典教材或版面按「送審」，通過就送 AI 點數！',
+  html: `
+    <div class="cols-2">
+      <div class="card blue" style="border-width:2.5px;">
+        <h3>🌐 方案 A：外部 AI（推薦・免費無上限）</h3>
+        <div style="background:#fff; border:1px solid #bfdbfe; border-radius:8px; padding:14px; flex:1;">
+          <p style="margin:0 0 8px 0;"><b>適合：</b>想把講義 PDF 或截圖直接丟給 Gemini / ChatGPT 的老師。</p>
+          <ul>
+            <li><b>零費用、不扣點</b>：一鍵複製指令貼給免費 Gemini 即可。</li>
+            <li><b>免申請金鑰</b>：不需設定 API Key 或綁定信用卡。</li>
+            <li><b>同步最新模型</b>：外部 AI 越強，你的教材免費同步升級！</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card purple" style="border-width:2.5px;">
+        <h3>☁️ 方案 B：系統內建 AI ＋「送審賺點數」</h3>
+        <div style="background:#fff; border:1px solid #d8b4fe; border-radius:8px; padding:14px; flex:1;">
+          <p style="margin:0 0 8px 0;"><b>適合：</b>登入 Google 帳號後，想直接在系統內上傳圖片自動生成的老師。</p>
+          <ul>
+            <li><b>開通即贈基本額度</b>，無需切換視窗即可一鍵產出。</li>
+            <li><b>🏛️ 投稿送審賺點數</b>：自製<b>動畫、練習題型、經典教材、版面</b>送審通過即贈點數並於「📬 訊息匣」通知！</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="tip-banner" style="text-align:center;">
+      🌟 共創循環：免費外部 AI 做教材 ➔ 投稿送審 ➔ 免費領系統 AI 點數 ➔ 全台老師共享優質教材庫！
+    </div>
+  `
+});
+
+// ══════════════════════════════════════════════════
+// 第二幕：解痛② 版面沒一致性、做出來不能改 (P.11 – P.16)
+// ══════════════════════════════════════════════════
+addSlide({
+  act: '第二幕｜解痛② 版面與編修',
+  tag: { type: 'pain', text: '💥 痛點破解' },
+  title: '痛點：每次做出來的講義都像不同人排的？',
+  sub: '六大學科內建「系統預設版面」體系：字型、配色、題框結構專業一致',
+  notes: '老師最在意整本講義或不同單元之間風格有沒有統一。我們為國語、英語、數學、自然、社會與通用領域都量身打造了系統預設版面，國文自動用標楷體，數學內建面積拼圖與十字交乘藍圖，自然社會還能即時預覽不同子科目範例！',
+  html: `
+    <div class="cols-3" style="grid-template-rows:1fr 1fr;">
+      <div class="card red">
+        <h3>📕 國語文（強制標楷體）</h3>
+        <p style="margin:0;">內建形音義辨析、一字多義表、PIRLS 三層次提問與文學密室闖關。</p>
+      </div>
+      <div class="card blue">
+        <h3>📘 英語文（雙語公式）</h3>
+        <p style="margin:0;">強化搭配詞、句型公式（<code>S+have+p.p.</code>）、克漏字與中英對照任務。</p>
+      </div>
+      <div class="card purple">
+        <h3>📐 數學（精準圖框）</h3>
+        <p style="margin:0;">內建面積拼圖、十字交乘藍圖、獨立幾何配圖框與完整公式排版。</p>
+      </div>
+      <div class="card green">
+        <h3>🔬 自然科學（子科動態預覽）</h3>
+        <p style="margin:0;">涵蓋生物／物理／化學／地科，切換子科目立即預覽對應範例！</p>
+      </div>
+      <div class="card amber">
+        <h3>🌍 社會科學（時空法政比較）</h3>
+        <p style="margin:0;">涵蓋歷史／地理／公民，內建史料判讀、雨溫圖與法律位階比較表。</p>
+      </div>
+      <div class="card teal">
+        <h3>🎨 通用版面 &amp; ⭐ 我的最愛</h3>
+        <p style="margin:0;">「<b>內建版面專區</b>」含 6 列印＋6 網頁版型，可加 <b>⭐最愛</b>或一鍵「<b>⚡製作教材</b>」！</p>
+      </div>
+    </div>
+  `
+});
+
+addSlide({
+  act: '第二幕｜解痛② 版面與編修',
+  tag: { type: 'need', text: '🎨 專屬風格' },
+  title: '想要有自己班級或科目的專屬風格？「自建專屬版面」',
+  sub: '輸入一句風格描述，一次生成 1～5 組空間架構截然不同的專屬版面！',
+  notes: '如果內建版面還不夠，點「➕ 自建版面」輸入「海洋探險風」或「偵探手帳風」，系統規定 AI 不准只換顏色，一次生成 2～5 組必須套用完全不同的空間原型！還可以存起來自己用或送審分享。',
+  html: `
+    <div class="cols-right-narrow">
+      <div class="stack">
+        <div class="card purple">
+          <h3>🏗️ 強制空間多樣化：5 大排版原型</h3>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; font-size:17px;">
+            <div style="background:#fff;border:1px solid #d8b4fe;border-radius:6px;padding:8px;"><b>A｜康乃爾側欄</b><br>不對稱雙欄分割</div>
+            <div style="background:#fff;border:1px solid #d8b4fe;border-radius:6px;padding:8px;"><b>B｜2×2 模組網格</b><br>四象限對比知識卡</div>
+            <div style="background:#fff;border:1px solid #d8b4fe;border-radius:6px;padding:8px;"><b>C｜故事步驟鏈</b><br>橫向 1➔2➔3 列車</div>
+            <div style="background:#fff;border:1px solid #d8b4fe;border-radius:6px;padding:8px;"><b>D｜雜誌三欄膠囊</b><br>主視覺橫幅＋Z字型</div>
+          </div>
+          <div style="background:#fff;border:1px solid #d8b4fe;border-radius:6px;padding:8px;font-size:17px;"><b>E｜微傾便條剪貼簿</b>：拍立得圖框＋票根練習區</div>
+        </div>
+        <div class="solve-box"><b>⚡ 一鍵批次匯入：</b>貼上 AI 包即自動拆解 1～5 組存入「👤 使用者修改」區！</div>
+      </div>
+      <div class="ui-win">
+        <div class="ui-bar orange"><span>🎨 自建專屬教材版面樣式</span><span>✕</span></div>
+        <div class="ui-body" style="gap:9px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:16px;">
+            <div style="background:#fff;border:1px solid #cbd5e1;padding:6px 8px;border-radius:5px;"><b>階段：</b>🧑‍🎓 國中 ▼</div>
+            <div style="background:#fff;border:1px solid #cbd5e1;padding:6px 8px;border-radius:5px;"><b>領域：</b>🔬 自然 ▼</div>
+          </div>
+          <div style="background:#fff; border:1.5px dashed #e67e22; border-radius:6px; padding:10px; font-size:16px; flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="font-weight:800; color:#d35400; margin-bottom:4px;">✨ 版面風格需求：</div>
+              <div style="background:#f8fafc; border:1px solid #cbd5e1; padding:8px; border-radius:4px; color:#334155;">太空實驗室深藍科技風，搭配實驗步驟時間軸與警語框...</div>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              <span class="pill-btn" style="background:#fef3c7;border-color:#f59e0b;color:#b45309;">☑ ✍️手寫筆記</span>
+              <span class="pill-btn" style="background:#f0fdfa;border-color:#14b8a6;color:#0f766e;">☑ 🖼️預留插圖</span>
+              <span class="pill-btn">3組</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <span class="pill-btn orange" style="flex:1;justify-content:center;">🤖 1.複製指令</span>
+            <span class="pill-btn purple" style="flex:1;justify-content:center;">⚡ 2.智慧貼入</span>
+            <span class="pill-btn green" style="flex:1;justify-content:center;">💾 3.儲存</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  `
+});
+
+addSlide({
+  act: '第二幕｜解痛② 版面與編修',
+  tag: { type: 'need', text: '✍️ 亮點版面' },
+  title: '讓重點整理像「學霸手帳」一樣：手寫塗鴉筆記模式',
+  sub: '突破單頁死板方格，產出含 12～16 種元素的百寶箱，且生成多頁絕不重複排版！',
+  notes: '老師如果想做超吸睛的「考前重點整理」或「班級小報」，只要在自建版面勾選「✍️ 手寫塗鴉筆記」，AI 就會幫你準備米白點陣紙、三色原子筆、半高螢光筆、紙膠帶便條紙和吉祥物插圖，而且生成多頁講義時每一頁的版面動線都會不一樣！',
+  html: `
+    <div class="cols-2">
+      <div class="card amber" style="border-width:2px;">
+        <h3>✍️ 6 大手帳元素（8 / 12 / 16+ 種）</h3>
+        <ul style="font-size:18px;">
+          <li><b>① 紙張紋理</b>：米白點陣／方格筆記紙與活頁孔。</li>
+          <li><b>② 三色筆＋螢光筆</b>：藍筆筆記、紅筆畫圈＋半高螢光畫線。</li>
+          <li><b>③ 手繪框與紙膠帶</b>：波浪框、半透明紙膠帶、斜便利貼。</li>
+          <li><b>④ S 曲線動線</b>：心智圖分支與手繪彎曲箭頭。</li>
+          <li><b>⑤ 圖中寫重點</b>：留白卷軸插圖，把口訣寫在圖中央！</li>
+          <li><b>⑥ 療癒小圖</b>：<b>1/2 趴框吉祥物</b> ＋ 角落喝珍奶加油圖！</li>
+        </ul>
+      </div>
+      <div style="background:#fdfbf7; border:2px solid #cbd5e1; border-radius:12px; padding:18px; position:relative; box-shadow:0 8px 20px rgba(0,0,0,0.08); background-image:radial-gradient(#cbd5e1 1px, transparent 1px); background-size:16px 16px; display:flex; flex-direction:column; justify-content:space-between;">
+        <div style="position:absolute; top:-10px; left:50%; transform:translateX(-50%) rotate(-2deg); width:110px; height:24px; background:rgba(251,191,36,0.6); border-left:2px dashed rgba(0,0,0,0.15); border-right:2px dashed rgba(0,0,0,0.15);"></div>
+        <div style="text-align:center; font-size:25px; font-weight:900; color:#1e293b; margin-top:4px;">
+          <span style="background:linear-gradient(transparent 55%, rgba(253,224,71,0.85) 45%); padding:0 8px;">★ 畢氏定理手帳重點 ★</span>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+          <div style="background:#fff; border:2.5px solid #1e293b; border-radius:20px 8px 18px 10px; padding:14px; position:relative; transform:rotate(-1deg);">
+            <div style="position:absolute; top:-16px; right:8px; background:#fffbeb; border:1.5px dashed #f59e0b; border-radius:10px; padding:2px 8px; font-size:15px; color:#b45309; font-weight:800;">🐾 趴框吉祥物</div>
+            <div style="color:#e11d48; font-weight:900; font-size:18px;">⚠️ 口訣必背：</div>
+            <div style="font-size:18px; color:#1e293b; margin-top:6px; line-height:1.45;">兩股平方和＝斜邊平方<br><b style="color:#0d9488; font-size:21px;">a² + b² = c²</b></div>
+          </div>
+          <div style="background:#fef9c3; border:1.5px solid #eab308; padding:14px; transform:rotate(1.5deg); box-shadow:2px 4px 8px rgba(0,0,0,0.1);">
+            <div style="font-weight:900; color:#854d0e; font-size:18px;">📌 常見直角邊比</div>
+            <div style="font-size:17.5px; color:#334155; margin-top:6px; line-height:1.5;">(3,4,5)・(5,12,13)<br>(7,24,25)・(8,15,17)</div>
+          </div>
+        </div>
+        <div style="background:#fff; border:2px dashed #0d9488; border-radius:14px; padding:12px; text-align:center;">
+          <span style="font-size:17px; color:#0f766e; font-weight:800;">📜 圖中寫重點區（將口訣寫在插圖空白中央）</span>
+        </div>
+        <div style="text-align:right; font-size:16.5px; color:#e11d48; font-weight:800;">☕ 休息一下，繼續加油！</div>
+      </div>
+    </div>
+  `
+});
+
+addSlide({
+  act: '第二幕｜解痛② 版面與編修',
+  tag: { type: 'pain', text: '💥 痛點破解' },
+  title: '痛點：做出來的網頁教材只差一點卻改不動？',
+  sub: 'HTML 視覺快編器：免看任何程式碼，直接「點選、拖曳、縮放、雙擊改字」',
+  notes: '老師最怕 AI 產出網頁版講義後，發現其中一張小圖太擠、有個錯字或想把卡片放大，以前只能不會改或叫 AI 重生。現在點一下「🛠️ 視覺快編」，就像在編輯簡報一樣直接拉動！',
+  html: `
+    <div class="cols-left-narrow">
+      <div class="stack">
+        <div class="card blue">
+          <h3>🖱️ 五大無痛微調絕招</h3>
+          <ul style="font-size:17.5px;">
+            <li><b>左鍵拖曳</b>：卡片、文字、甚至<b>配圖內的標籤與線條</b>都能移動。</li>
+            <li><b>藍點縮放</b>：拖曳右下角藍點直接拉寬拉高，自動解除拉伸限制。</li>
+            <li><b>雙擊改字</b>：雙擊文字即刻改寫，支援 <code>^</code>/<code>_</code> 自動轉上下標。</li>
+            <li><b>🎯 佔位框定位</b>：下拉一選即捲動至該框並閃爍橘紅聚光框！</li>
+            <li><b>圖層穿透保護</b>：退至底層的浮水印自動穿透，不擋住文字點選！</li>
+          </ul>
+        </div>
+        <div class="tip-banner">📑 <b>預覽直接切：</b>看第 3 頁想改，點「🛠️ 切換至視覺快編」秒跳第 3 頁！</div>
+      </div>
+      <div class="ui-win">
+        <div class="ui-bar" style="background:#1e293b; font-size:14.5px; padding:6px 10px;">
+          <div style="display:flex; gap:5px; align-items:center;">
+            <span class="pill-btn purple">元素選取</span>
+            <span class="pill-btn orange">↩️復原</span>
+            <span class="pill-btn blue">◀ 2.觀念 ▼ ▶</span>
+            <span class="pill-btn" style="background:#0f766e;color:#fff;border-color:#2dd4bf;">🎯佔位框(3)</span>
+          </div>
+          <div style="display:flex; gap:4px;">
+            <span class="pill-btn" style="background:#334155;color:#fff;border-color:#475569;">寬/高▲▼</span>
+            <span class="pill-btn" style="background:#334155;color:#fff;border-color:#475569;">圖層▲▼</span>
+            <span class="pill-btn red">🗑️</span>
+          </div>
+        </div>
+        <div class="ui-body" style="background:#e8eaed; align-items:center; justify-content:center;">
+          <div style="width:92%; background:#fff; border-radius:10px; padding:22px; box-shadow:0 6px 20px rgba(0,0,0,0.12); position:relative;">
+            <div style="font-weight:900; color:#1e40af; font-size:21px; margin-bottom:14px;">📌 範例卡片：二次函數頂點式</div>
+            <div style="border:3px solid #7c3aed; border-radius:8px; padding:16px; position:relative; background:#faf5ff;">
+              <div style="font-size:19px; color:#1e293b; line-height:1.5;"><b>可點選拖曳的文字或子圖形區塊</b><br>雙擊就地改字；或點「⬆️ 選取外框」拉大整張卡片！</div>
+              <div style="position:absolute; right:-9px; bottom:-9px; width:18px; height:18px; background:#2563eb; border:2.5px solid #fff; border-radius:50%; box-shadow:0 2px 6px rgba(0,0,0,0.4);"></div>
+              <div style="position:absolute; right:-4px; bottom:-32px; font-size:16px; font-weight:900; color:#1d4ed8;">↖ 藍點拖曳調整寬高</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `
+});
+
+addSlide({
+  act: '第二幕｜解痛② 版面與編修',
+  tag: { type: 'pain', text: '💥 痛點破解' },
+  title: '痛點：AI 配圖白底超醜、存檔還塞爆空間？',
+  sub: '五合一佔位框工具列：生圖、自動去白底、雲端轉短網址一氣呵成！',
+  notes: '很多老師用 Gemini 或 Bing 生了可愛配圖，貼進講義卻是一塊死白方框，把原本的彩色背景或格子線全擋住。本系統只要選取佔位框按 Ctrl+V 貼上，立刻自動去白底，還幫你上傳轉成雲端短網址！',
+  html: `
+    <div style="background:#0f172a; border:2px solid #38bdf8; border-radius:36px; padding:11px 18px; display:flex; align-items:center; justify-content:space-between; box-shadow:0 8px 24px rgba(15,23,42,0.35);">
+      <span style="color:#bae6fd; font-size:16.5px; font-weight:800;">點佔位框浮出 ➔</span>
+      <span class="pill-btn" style="background:#0284c7;color:#fff;border:none;border-radius:16px;padding:6px 12px;font-size:16px;">📋 複製咒語</span>
+      <span class="pill-btn" style="background:#0d9488;color:#fff;border:none;border-radius:16px;padding:6px 12px;font-size:16px;">🎨 Bing ↗</span>
+      <span class="pill-btn" style="background:#8b5cf6;color:#fff;border:none;border-radius:16px;padding:6px 12px;font-size:16px;">✨ Gemini ↗</span>
+      <span class="pill-btn" style="background:#16a34a;color:#fff;border:none;border-radius:16px;padding:6px 12px;font-size:16px;">📥 貼上圖片 (Ctrl+V)</span>
+      <span class="pill-btn" style="background:#e11d48;color:#fff;border:none;border-radius:16px;padding:6px 12px;font-size:16px;">🔄 還原框</span>
+    </div>
+    <div class="cols-3">
+      <div class="card green">
+        <h3>🪄 貼入即「自動去白底」</h3>
+        <p style="margin:0;">從四邊智慧偵測純白與近白背景轉為透明，並柔化邊緣抗鋸齒。</p>
+        <div style="background:#fef3c7; border:1px dashed #d97706; border-radius:8px; padding:12px; text-align:center; margin-top:auto;">
+          <b style="color:#92400e;">貼在彩色卡／方格紙上<br>毫無死白邊框！</b>
+        </div>
+      </div>
+      <div class="card blue">
+        <h3>☁️ 雲端短網址＋防破圖</h3>
+        <p style="margin:0;">存檔或送審自動上傳轉為輕量雲端短網址，檔案不肥大！</p>
+        <div style="background:#eff6ff; border:1px solid #93c5fd; border-radius:8px; padding:12px; text-align:center; margin-top:auto;">
+          <b style="color:#1e40af;">舊圖失效自動標紅框提醒，一鍵還原重貼！</b>
+        </div>
+      </div>
+      <div class="card purple">
+        <h3>🖼️ 三端介面完全一致</h3>
+        <p style="margin:0;">在「<b>主畫布</b>」、「<b>視覺快編</b>」與「<b>網頁預覽</b>」都能直接貼圖！</p>
+        <div style="background:#f5f3ff; border:1px solid #c4b5fd; border-radius:8px; padding:12px; text-align:center; margin-top:auto;">
+          <b style="color:#5b21b6;">不需預建佔位框，直接 Ctrl+V 也能貼！</b>
+        </div>
+      </div>
+    </div>
+  `
+});
+
+addSlide({
+  act: '第二幕｜解痛② 版面與編修',
+  tag: { type: 'pain', text: '💥 痛點破解' },
+  title: '痛點：同事要 Word 檔修改、學校要印雙欄考卷？',
+  sub: '智慧匯出整本至 Word（原生可編輯公式＋重建雙欄）與高解析多頁 PDF',
+  notes: '最後一定要能把成果帶進學校體系！本系統的「匯出整本至 Word」不是整頁貼一張大圖片，而是真正把文字、雙欄表格、去背插圖跟 Word 原生可編輯方程式分開重建，拿給同科老師在 Word 裡改數字也完全沒問題！',
+  html: `
+    <div class="step-chain">
+      <div class="step-box"><span class="step-num">1</span><b>圖文智慧拆解</b><br><span style="color:#64748b;font-size:15.5px;">分離文字、卡片與圖</span></div>
+      <div class="step-arr">➔</div>
+      <div class="step-box"><span class="step-num">2</span><b>依底色去背</b><br><span style="color:#64748b;font-size:15.5px;">柔化邊緣離線內嵌</span></div>
+      <div class="step-arr">➔</div>
+      <div class="step-box"><span class="step-num">3</span><b>公式轉 Word 原生</b><br><span style="color:#64748b;font-size:15.5px;">分數根號皆可再改</span></div>
+      <div class="step-arr">➔</div>
+      <div class="step-box"><span class="step-num">4</span><b>重建得分欄與雙欄</b><br><span style="color:#64748b;font-size:15.5px;">自動偵測直橫向</span></div>
+      <div class="step-arr">➔</div>
+      <div class="step-box" style="background:#eff6ff;"><span class="step-num">5</span><b>下載 .doc 文件</b><br><span style="color:#1e40af;font-size:15.5px;">同仁用 Word 接手</span></div>
+    </div>
+    <div class="cols-2">
+      <div class="card blue">
+        <h3>📋 智慧剪貼簿：畫布 ⇄ Word 直接複製</h3>
+        <ul>
+          <li>全選純文字或數學式按 <span class="kbd">Ctrl+C</span>，貼到 Word 就是<b>原生可編輯公式</b>！</li>
+          <li>複製含圖形物件時保留向量編輯資料，貼回畫布依然能拉動變形。</li>
+        </ul>
+      </div>
+      <div class="card green">
+        <h3>🖨️ 專業列印 PDF 與高清去背圖檔</h3>
+        <ul>
+          <li><b>列印 / 存 PDF</b>：選全部／目前／特定頁（如 <code>1,3,5-7</code>）與留白，自動藏控制點。</li>
+          <li><b>匯出圖片</b>：JPG、去背 PNG 與不失真向量圖（最高 <code>3.125×</code> 倍率）。</li>
+        </ul>
+      </div>
+    </div>
+  `
+});
+
+// ══════════════════════════════════════════════════
+// 第三幕：解痛③ 數學圖精確、理工式子、素養跨域 (P.17 – P.24)
+// ══════════════════════════════════════════════════
+addSlide({
+  act: '第三幕｜精準繪圖與素養跨域',
+  tag: { type: 'pain', text: '💥 痛點破解' },
+  title: '痛點：AI 畫的幾何圖總是歪掉、角度兜不攏？',
+  sub: '內建精準幾何參數引擎：左鍵直繪、右鍵設參數、雙擊定錨精準落點',
+  notes: '如果考卷需要 3:4:5 直角三角形、等腰底角 70° 或指定扇形圓心角，不用自己用滑鼠慢慢對！左鍵點一下直接畫出標準圖，按右鍵（平板長按）就能輸入精確比例與角度，系統還會自動記住你的偏好。',
+  html: `
+    <div class="cols-2">
+      <div class="stack">
+        <div class="card blue">
+          <h3>🎯 三種高效率精準繪圖操作</h3>
+          <ul>
+            <li><b>左鍵直繪</b>：立即在畫面（或紅點定錨處）生成標準圖，記憶上次設定。</li>
+            <li><b>右鍵（長按）設參數</b>：精確設定三邊比、內角、格數或挖空。</li>
+            <li><b>雙擊既有圖形重編</b>：統計圖、文氏圖、齒輪皆可雙擊重改數據！</li>
+          </ul>
+        </div>
+        <div class="card amber">
+          <h3>📏 參數畫布必備黑科技</h3>
+          <ul>
+            <li><b>自動等面積標準化</b>：不管輸入什麼比例，圖形大小恰到好處。</li>
+            <li><b>黑白考卷紋理</b>：斜線、網格、點點、交叉填滿，影印依然清楚！</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ui-win">
+        <div class="ui-bar"><span>📐 全數學參數幾何群組</span><span>右鍵設參數</span></div>
+        <div class="ui-body" style="display:grid; grid-template-columns:1fr 1fr; gap:9px;">
+          <div class="card" style="padding:11px; font-size:17px;">
+            <h3 style="font-size:19.5px; color:#2980b9;">點線角與三角形</h3>
+            <span>圓點、箭頭、折線、不等式、任意／等腰／直角（邊比與銳角）</span>
+          </div>
+          <div class="card" style="padding:11px; font-size:17px;">
+            <h3 style="font-size:19.5px; color:#8e44ad;">四邊形、多邊與圓</h3>
+            <span>矩/菱/平行/梯/箏形、正多邊形(對角線)、星形、圓/扇形/弧/弓形</span>
+          </div>
+          <div class="card" style="padding:11px; font-size:17px;">
+            <h3 style="font-size:19.5px; color:#16a085;">立體與三視圖積木</h3>
+            <span>柱體/錐體（<span class="kbd">Space</span>切填色）；積木點格增高➔<b>生三視圖＋純淨模式</b></span>
+          </div>
+          <div class="card" style="padding:11px; font-size:17px;">
+            <h3 style="font-size:19.5px; color:#d35400;">統計圖與應用數學</h3>
+            <span>長條/直方/折線/盒鬚/圓餅/文氏、齒輪、時鐘、天平、滑梯、光反射、摺紙</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  `
+});
+
+addSlide({
+  act: '第三幕｜精準繪圖與素養跨域',
+  tag: { type: 'need', text: '∑ 專業排版' },
+  title: '需求：數學與理工專業式子怎麼打最快？',
+  sub: '雙模公式編輯器（文字 / 視覺）＋ 三學段公式庫與全科特殊符號面板',
+  notes: '不會打 LaTeX 語法的老師完全不用擔心！切換到「👁️ 視覺編輯」就像手機按鍵盤一樣點選分數、根號、聯立方程式；如果本來就有習慣用的特殊符號，參數視窗還自動幫你把本圖常用符號置頂！',
+  html: `
+    <div class="cols-right-narrow">
+      <div class="ui-win">
+        <div class="ui-bar purple"><span>∑ 雙模公式編輯器 ＋ 浮動面板</span><span>同步三學段</span></div>
+        <div class="ui-body" style="gap:9px;">
+          <div style="background:#fff; border:2px solid #6c5ce7; border-radius:8px; padding:10px; display:flex; gap:10px; align-items:center;">
+            <div style="display:flex; flex-direction:column; gap:6px; width:165px;">
+              <div style="display:flex; background:#e2e8f0; border-radius:4px; padding:2px; font-size:15px; font-weight:800;">
+                <span style="flex:1;text-align:center;padding:3px;">📝 文字</span>
+                <span style="flex:1;text-align:center;padding:3px;background:#6c5ce7;color:#fff;border-radius:3px;">👁️ 視覺</span>
+              </div>
+              <div style="display:flex; gap:4px;"><span class="pill-btn">🕒 最近</span><span class="pill-btn">24▼</span></div>
+            </div>
+            <div style="flex:1; border:1.5px solid #a855f7; border-radius:6px; padding:10px; text-align:center; font-family:'Times New Roman',serif; font-size:24px; background:#faf5ff;">
+              <i>x</i> = <span style="display:inline-flex;flex-direction:column;vertical-align:middle;font-size:19px;"><span style="border-bottom:1.5px solid #1e293b;">−b ± √(b² − 4ac)</span><span>2a</span></span>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:9px; flex:1;">
+            <div style="background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:10px;">
+              <div style="font-weight:900; color:#6c3483; font-size:17px; margin-bottom:6px;">📚 數學公式庫（3學段）</div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
+                <div class="pill-btn">國小：帶分數</div>
+                <div class="pill-btn">國小：□/比值</div>
+                <div class="pill-btn">國中：聯立/解</div>
+                <div class="pill-btn">國中：距離/弧</div>
+                <div class="pill-btn">高中：微積分</div>
+                <div class="pill-btn">高中：矩陣</div>
+              </div>
+            </div>
+            <div style="background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:10px;">
+              <div style="font-weight:900; color:#2980b9; font-size:17px; margin-bottom:6px;">⌨️ 5 分頁特殊符號表</div>
+              <div style="font-size:16px; color:#334155; line-height:1.48;">
+                • 自動置頂「<b>⭐ 本圖符號</b>」<br>
+                • 5分頁：上下標/數/科/注音/圖<br>
+                • 附「<b>↺ 還原此格</b>」預設鈕
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card purple">
+          <h3>✨ 教學現場超實用細節</h3>
+          <ul style="font-size:18px;">
+            <li><b>底色與外框</b>：公式與文字可加底色與實/虛框，支援<b>直排書寫</b>。</li>
+            <li><b>最近公式紀錄</b>：剛打過的複雜式子按「🕒 最近」直接重插。</li>
+            <li><b>三學段視覺鍵盤</b>：國小、國中、高中專屬按鍵，平板超好按。</li>
+          </ul>
+        </div>
+        <div class="card green">
+          <h3>⚗️ 理化最愛：化學反應式精靈</h3>
+          <p style="margin:0; font-size:18px;">內建 <b>17 顆離子/條件/物態快捷鈕＋即時預覽</b>，直輸 <code>Ca^2+ + 2(OH)^-</code> 即自動排版，還能切視覺編輯器！</p>
+        </div>
+      </div>
+    </div>
+  `
+});
+
+addSlide({
+  act: '第三幕｜精準繪圖與素養跨域',
+  tag: { type: 'need', text: '🤖 AI 向量繪圖' },
+  title: '需求：特殊應用題的圖怎麼畫？「請 AI 作圖」',
+  sub: '不是生一張改不動的點陣圖，而是產出頂點、圓心與文字皆可拖曳的向量圖！',
+  notes: '如果教材庫沒有你要的「圓拱橋」、「羊吃草扇形」或特殊幾何應用圖，點左下角「🤖 請 AI 作圖」。系統會附上嚴格規格書，要求 AI 畫出完整多邊形與可拖曳圓形，放進畫布後你還能繼續用尺規加輔助線！',
+  html: `
+    <div class="step-chain">
+      <div class="step-box"><span class="step-num">STEP 1</span><b>文字描述需求</b><br><span style="color:#64748b;font-size:15.5px;">圓拱橋跨度240拱高60</span></div>
+      <div class="step-arr">➔</div>
+      <div class="step-box"><span class="step-num">STEP 2</span><b>複製規格書指令</b><br><span style="color:#64748b;font-size:15.5px;">貼給 Gemini / ChatGPT</span></div>
+      <div class="step-arr">➔</div>
+      <div class="step-box"><span class="step-num">STEP 3</span><b>貼回即時預覽</b><br><span style="color:#64748b;font-size:15.5px;">自動補精準角標弧線</span></div>
+      <div class="step-arr">➔</div>
+      <div class="step-box" style="background:#f5f3ff;border-color:#7c3aed;"><span class="step-num" style="background:#7c3aed;">STEP 4</span><b>入畫布或送審</b><br><span style="color:#5b21b6;font-size:15.5px;">頂點可拉／入應用圖形</span></div>
+    </div>
+    <div class="cols-2">
+      <div class="ui-win">
+        <div class="ui-bar purple"><span>🤖 請 AI 作圖（可編輯向量幾何）</span><span>✕</span></div>
+        <div class="ui-body" style="gap:8px;">
+          <div style="background:#fdf2e9; border:1px solid #f5cba7; border-radius:6px; padding:8px; display:flex; gap:8px;">
+            <div style="flex:1; background:#fff; border:1px solid #e67e22; border-radius:4px; padding:7px; font-size:16px;">畫一個圓拱橋，跨度弦AB=240，拱高CD=60，標示圓心O、半徑R與垂直符號...</div>
+            <div style="display:flex; flex-direction:column; gap:4px;"><span class="pill-btn purple">📋 1.複製指令</span><span class="pill-btn blue" style="justify-content:center;">🌐 Gemini</span></div>
+          </div>
+          <div style="flex:1; background:#fff; border:1.5px dashed #16a085; border-radius:6px; display:flex; align-items:center; justify-content:center;">
+            <svg viewBox="0 0 360 150" width="330" height="135">
+              <path d="M 60 100 A 130 130 0 0 1 300 100 Z" fill="rgba(56,189,248,0.12)" stroke="#0f172a" stroke-width="2.2"/>
+              <line x1="180" y1="50" x2="180" y2="140" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="4,3"/>
+              <line x1="180" y1="140" x2="60" y2="100" stroke="#2563eb" stroke-width="1.6"/>
+              <polyline points="180,90 190,90 190,100" fill="none" stroke="#e11d48" stroke-width="1.5"/>
+              <circle cx="180" cy="140" r="3.5" fill="#0f172a"/><text x="163" y="146" font-size="16" font-weight="bold">O</text>
+              <text x="41" y="104" font-size="16" font-weight="bold">A</text><text x="306" y="104" font-size="16" font-weight="bold">B</text>
+              <text x="184" y="45" font-size="16" font-weight="bold">C</text><text x="106" y="116" font-size="16" fill="#2563eb" font-weight="bold">R</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="card blue">
+        <h3>✨ 為什麼比一般 AI 生圖好用？</h3>
+        <ul style="font-size:18.5px;">
+          <li><b>禁止破碎線段</b>：強制輸出完整多邊形與圓形，放上畫布就能拖頂點！</li>
+          <li><b>自動補齊角標</b>：匯入時自動計算並畫出精準弧線與直角符號。</li>
+          <li><b>白底深色高對比</b>：印成黑白考卷也清晰銳利。</li>
+          <li><b>一鍵入庫送審</b>：送審至「🧩 應用圖形」，通過賺免費 AI 點數！</li>
+        </ul>
+      </div>
+    </div>
+  `
+});
+
+addSlide({
+  act: '第三幕｜精準繪圖與素養跨域',
+  tag: { type: 'pain', text: '💥 痛點破解' },
+  title: '痛點：舊講義截圖的文字和圖黏死，想挖空好痛苦？',
+  sub: '📸 AI 識圖轉圖雙軌引擎：數學轉可拉頂點幾何 ⇄ 全科去字底圖＋標示分離',
+  notes: '老師手邊一定有很多舊考卷圖片或解剖圖、歷史地圖，想把上面的文字改成繁體中文或挖空成考題，以前只能用小畫家塗白！本系統會依照你左邊選擇的學科自動切換兩種識圖引擎。',
+  html: `
+    <div class="cols-2">
+      <div class="card purple" style="border-width:2px;">
+        <h3>📐 數學頁籤 ➔ 幾何向量重建</h3>
+        <div style="background:#fff; border:1px solid #d8b4fe; border-radius:8px; padding:12px;">
+          <div style="font-size:17.5px; color:#334155; margin-bottom:8px;">複製指令連同幾何截圖貼給 AI ➔「<b>⚡ 貼上直入畫布</b>」</div>
+          <div style="display:flex; align-items:center; justify-content:space-around; padding:10px; background:#faf5ff; border-radius:6px;">
+            <span style="font-size:18px; font-weight:900; color:#6b21a8;">🖼️ 模糊截圖</span>
+            <span style="font-size:24px; color:#8e44ad;">➔</span>
+            <span style="font-size:18px; font-weight:900; color:#059669;">📐 頂點/線/圓皆可拉</span>
+          </div>
+        </div>
+        <ul>
+          <li>免傳規格書，支援輸入補充（例：正三角形、陰影塗淡藍）。</li>
+          <li>可選「疊加入畫布」或「取代目前畫布」。</li>
+        </ul>
+      </div>
+      <div class="card teal" style="border-width:2px;">
+        <h3>✨ 自然／社會／國英 ➔ 去字底圖＋標示分離</h3>
+        <div style="background:#fff; border:1px solid #5eead4; border-radius:8px; padding:12px;">
+          <div style="font-size:17.5px; color:#334155; margin-bottom:8px;">兩階段產出：<b>2-1 去字底圖</b> ＋ <b>2-2 標示位置資料</b></div>
+          <div style="display:flex; align-items:center; justify-content:space-around; padding:10px; background:#f0fdfa; border-radius:6px;">
+            <span style="font-size:18px; font-weight:900; color:#b91c1c;">圖文黏死原圖</span>
+            <span style="font-size:24px; color:#16a085;">➔</span>
+            <span style="font-size:18px; font-weight:900; color:#0f766e;">乾淨底圖＋獨立改字</span>
+          </div>
+        </div>
+        <ul>
+          <li>支援<b>字級縮放 (50%–200%)、白底融合、文字白邊、📌鎖定底圖</b>。</li>
+          <li>對畫布舊圖按右鍵可「<b>♻️ 原位取代該圖</b>」，雙視窗一鍵互切！</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tip-banner">💡 若 AI 漏掉其中一項，視窗貼心內建「💬 補要圖」與「💬 補要標示資料」一鍵追問指令！</div>
+  `
+});
+
+addSlide({
+  act: '第三幕｜精準繪圖與素養跨域',
+  tag: { type: 'need', text: '🌍 素養與跨域' },
+  title: '需求：素養導向與跨領域命題，去哪找跨科配圖？',
+  sub: '國小／國中／高中三學段 × 全學科繪圖引擎（253+ 項專屬圖形，無須切換軟體）',
+  notes: '108 課綱最強調素養與跨領域閱讀，數學考題常融入自然實驗、地理氣候、公民經濟或閱讀文本。只要切換左側頂部的「國小／國中／高中」和右緣「直排分科書籤」，所有學科圖形都能直接畫在同一張畫布上互相搭配！側欄還會依螢幕高度自動展開全部或前 9/6/3 項，並記錄最近使用的 30 個圖形！',
+  html: `
+    <div class="cols-left-narrow">
+      <div class="ui-win">
+        <div class="ui-bar teal"><span>三學段 × 分科動態工具列</span><span>自動適配</span></div>
+        <div class="ui-body" style="flex-direction:row; gap:8px; padding:10px; background:#e2e8f0;">
+          <div style="flex:1; background:#fff; border-radius:8px; padding:10px; display:flex; flex-direction:column; gap:8px; border:1px solid #cbd5e1;">
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:5px; text-align:center; font-size:17px; font-weight:800;">
+              <div style="background:#ecf0f1;padding:5px;border-radius:4px;">國小</div>
+              <div style="background:#2980b9;color:#fff;padding:5px;border-radius:4px;">國中</div>
+              <div style="background:#8e44ad;color:#fff;padding:5px;border-radius:4px;">高中</div>
+            </div>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:10px; flex:1; font-size:16.5px; color:#334155; line-height:1.48;">
+              <b style="color:#0f766e;">依學段與科目自動載入專屬群組</b><br>
+              • 依螢幕高度自動展開 <b>全部 / 9 / 6 / 3</b> 項<br>
+              • 支援「<b>直繪 / 拖繪</b>」與 <b>🕒最近 30 個</b><br>
+              • 雙擊圖內文字改寫<b>永不覆蓋</b>！
+            </div>
+            <div style="display:flex; flex-direction:column; gap:5px;">
+              <div class="pill-btn purple" style="justify-content:center; padding:6px;">📸 識圖轉圖</div>
+              <div class="pill-btn blue" style="justify-content:center; padding:6px;">🤖 請 AI 作圖</div>
+            </div>
+          </div>
+          <div style="width:42px; display:flex; flex-direction:column; gap:4px; font-size:15px; font-weight:900; text-align:center;">
+            <div style="background:#2980b9;color:#fff;padding:6px 2px;border-radius:0 6px 6px 0;">數<br>學</div>
+            <div style="background:#16a085;color:#fff;padding:6px 2px;border-radius:0 6px 6px 0;">自<br>然</div>
+            <div style="background:#d97706;color:#fff;padding:6px 2px;border-radius:0 6px 6px 0;">社<br>會</div>
+            <div style="background:#c0392b;color:#fff;padding:6px 2px;border-radius:0 6px 6px 0;">國<br>文</div>
+            <div style="background:#7c3aed;color:#fff;padding:6px 2px;border-radius:0 6px 6px 0;">英<br>文</div>
+            <div style="background:#475569;color:#fff;padding:6px 2px;border-radius:0 6px 6px 0;">通<br>用</div>
+          </div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card green">
+          <h3>🧒 國小（6 科｜含 34 項專屬教具）</h3>
+          <p style="margin:0;">數學、國語、英語、自然、社會、生活。十格陣、短除法、注音田字格、溫度計一次到位。</p>
+        </div>
+        <div class="card blue">
+          <h3>🧑‍🎓 國中（6 科｜132 項跨科圖形）</h3>
+          <p style="margin:0;">數學、自然（49 項＋反應式）、社會（29 項）、國文（18 項）、英文（18 項）、通用（18 項）。</p>
+        </div>
+        <div class="card purple">
+          <h3>🎓 高中（11 科｜87 項進階＋復用基礎）</h3>
+          <p style="margin:0;">自然拆<b>物理／化學／生物／地科</b>、社會拆<b>歷史／地理／公民</b>，搭配 <b>3D 空間曲面</b>！</p>
+        </div>
+      </div>
+    </div>
+  `
+});
+
+addSlide({
+  act: '第三幕｜精準繪圖與素養跨域',
+  tag: { type: 'need', text: '🔬 跨域引用①' },
+  title: '跨域引用案例①：數理實驗、物理光路與化學反應',
+  sub: '自然科 49 項專屬圖形 ＋ 構造引線 ＋ 多款「可拖曳把手」互動儀器',
+  notes: '例如數學考「體積與液面水位」、自然考「凸透鏡成像或滴定實驗」，這些圖都能直接拉黃/橘色把手改變液位或物體距離，試管旋轉傾斜時裡面液面還會自動保持水平！',
+  html: `
+    <div class="cols-4">
+      <div class="card green">
+        <div style="background:#fff; border:1px solid #86efac; border-radius:8px; padding:4px; display:flex; justify-content:center;">
+          <svg viewBox="0 0 180 78" width="100%" height="76">
+            <rect x="26" y="4" width="128" height="68" fill="#fff" stroke="#15803d" stroke-width="1.5"/>
+            <rect x="26" y="4" width="128" height="23" fill="#dcfce7"/><rect x="26" y="4" width="42" height="68" fill="#dcfce7"/>
+            <line x1="26" y1="27" x2="154" y2="27" stroke="#15803d"/><line x1="26" y1="50" x2="154" y2="50" stroke="#15803d"/>
+            <line x1="68" y1="4" x2="68" y2="72" stroke="#15803d"/><line x1="111" y1="4" x2="111" y2="72" stroke="#15803d"/>
+            <g font-size="13" font-weight="bold" text-anchor="middle" fill="#1e293b">
+              <text x="90" y="20">A</text><text x="132" y="20">a</text><text x="47" y="43">A</text><text x="47" y="65">a</text>
+              <text x="90" y="43" fill="#c0392b">AA</text><text x="132" y="43" fill="#2563eb">Aa</text><text x="90" y="65" fill="#2563eb">Aa</text><text x="132" y="65" fill="#64748b">aa</text>
+            </g>
+          </svg>
+        </div>
+        <h3>🧬 生物（11 項）</h3>
+        <ul style="font-size:17px; padding-left:20px;">
+          <li>遺傳棋盤方格</li>
+          <li>動植物細胞(挖空)</li>
+          <li>心臟循環／反射弧</li>
+          <li>顯微鏡／氣孔開閉</li>
+          <li>能量塔／食物網</li>
+        </ul>
+      </div>
+      <div class="card blue">
+        <div style="background:#fff; border:1px solid #93c5fd; border-radius:8px; padding:4px; display:flex; justify-content:center;">
+          <svg viewBox="0 0 180 78" width="100%" height="76">
+            <line x1="8" y1="44" x2="172" y2="44" stroke="#94a3b8" stroke-dasharray="3,2"/>
+            <path d="M90 10 Q103 44 90 74 Q77 44 90 10 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="1.6"/>
+            <line x1="28" y1="44" x2="28" y2="20" stroke="#1e293b" stroke-width="2.6"/><polygon points="28,16 24,23 32,23" fill="#1e293b"/>
+            <polyline points="28,18 90,18 152,64" fill="none" stroke="#ea580c" stroke-width="1.6"/>
+            <line x1="28" y1="18" x2="152" y2="64" stroke="#2563eb" stroke-width="1.5"/>
+            <circle cx="28" cy="18" r="4" fill="#f1c40f" stroke="#d97706"/>
+            <line x1="152" y1="44" x2="152" y2="62" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="3,2"/>
+          </svg>
+        </div>
+        <h3>⚡ 物理（14 項）</h3>
+        <ul style="font-size:17px; padding-left:20px;">
+          <li>透鏡（✋拖物算像）</li>
+          <li>電路（<span class="kbd">Space</span>切）</li>
+          <li>斜面／槓桿／滑輪</li>
+          <li>浮力／折射全反射</li>
+          <li>電磁鐵／連通管</li>
+        </ul>
+      </div>
+      <div class="card purple">
+        <div style="background:#fff; border:1px solid #d8b4fe; border-radius:8px; padding:4px; display:flex; justify-content:center;">
+          <svg viewBox="0 0 180 78" width="100%" height="76">
+            <g transform="translate(42,42) rotate(28)">
+              <path d="M-8,-28 L8,-28 L8,18 A8,8 0 0 1 -8,18 Z" fill="#fff" stroke="#334155" stroke-width="1.8"/>
+            </g>
+            <path d="M23,48 L52,48 L43,63 A8,8 0 0 1 29,61 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2"/>
+            <text x="64" y="25" font-size="13" font-weight="bold" fill="#6b21a8">液面自動水平!</text>
+            <text x="66" y="48" font-size="13" font-weight="bold" fill="#1e293b">Ca²⁺ + 2OH⁻</text>
+            <text x="66" y="66" font-size="13" font-weight="bold" fill="#7c3aed">⇌ Ca(OH)₂↓</text>
+          </svg>
+        </div>
+        <h3>⚗️ 化學（14 項）</h3>
+        <ul style="font-size:17px; padding-left:20px;">
+          <li>反應式（自動對齊）</li>
+          <li><b>水平液面傾斜試管</b></li>
+          <li>波耳／微觀粒子圖</li>
+          <li>酒精燈（<span class="kbd">Space</span>點）</li>
+          <li>滴定／電解／過濾</li>
+        </ul>
+      </div>
+      <div class="card amber">
+        <div style="background:#fff; border:1px solid #fcd34d; border-radius:8px; padding:4px; display:flex; justify-content:center;">
+          <svg viewBox="0 0 180 78" width="100%" height="76">
+            <rect x="14" y="10" width="152" height="19" fill="#fde68a" stroke="#334155" stroke-width="1.2"/>
+            <rect x="14" y="29" width="152" height="19" fill="#fdba74" stroke="#334155" stroke-width="1.2"/>
+            <rect x="14" y="48" width="152" height="19" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
+            <line x1="112" y1="5" x2="72" y2="72" stroke="#dc2626" stroke-width="2.6"/>
+            <text x="122" y="24" font-size="12.5" font-weight="bold" fill="#92400e">砂岩</text>
+            <text x="122" y="43" font-size="12.5" font-weight="bold" fill="#9a3412">頁岩</text>
+            <text x="20" y="62" font-size="12.5" font-weight="bold" fill="#dc2626">斷層剖面</text>
+          </svg>
+        </div>
+        <h3>🌏 地科（10 項）</h3>
+        <ul style="font-size:17px; padding-left:20px;">
+          <li>斷層／褶皺／岩脈</li>
+          <li>月相（✋拖農曆）</li>
+          <li>鋒面與高低氣壓</li>
+          <li>板塊／地球四季</li>
+          <li>日月食／自流井</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tip-banner">🏷️ 自然科右側欄提供「<b>🏷️ 構造引線</b>」、「<b>➔ 流向箭頭</b>」與「<b>⚗️ 反應式</b>」，雙擊引線即可改部位名稱！</div>
+  `
+});
+
+addSlide({
+  act: '第三幕｜精準繪圖與素養跨域',
+  tag: { type: 'need', text: '🌍 跨域引用②' },
+  title: '跨域引用案例②：人文圖表、一鍵挖空與思考鷹架',
+  sub: '社會 29 項 ＋ 國文 18 項 ＋ 英文 18 項 ＋ 通用思考圖表 18 項，一秒變測驗學習單',
+  notes: '老師在出一份素養考題或國語文閱讀學習單時，幾乎每一張社會與語文圖表都內建「挖空測驗（甲/乙/丙）」或「描紅留白」開關！例如供需曲線直接拖把手移動幅度，音節拼讀盒會自動用紅字標出母音！',
+  html: `
+    <div class="cols-2">
+      <div class="card green" style="gap:8px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; background:#fff; border:1px solid #86efac; border-radius:8px; padding:7px;">
+          <svg viewBox="0 0 180 86" width="100%" height="84">
+            <rect x="20" y="6" width="140" height="58" fill="#fff" stroke="#334155" stroke-width="1.2"/>
+            <rect x="28" y="34" width="12" height="30" fill="#60a5fa"/><rect x="50" y="22" width="12" height="42" fill="#60a5fa"/><rect x="72" y="46" width="12" height="18" fill="#60a5fa"/>
+            <rect x="94" y="52" width="12" height="12" fill="#60a5fa"/><rect x="116" y="32" width="12" height="32" fill="#60a5fa"/><rect x="138" y="18" width="12" height="46" fill="#60a5fa"/>
+            <polyline points="34,40 56,30 78,18 100,16 122,28 144,40" fill="none" stroke="#e74c3c" stroke-width="2.2"/>
+            <text x="90" y="81" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e293b">雙軸氣候圖 (可藏名)</text>
+          </svg>
+          <svg viewBox="0 0 180 86" width="100%" height="84">
+            <line x1="26" y1="64" x2="158" y2="64" stroke="#334155" stroke-width="1.6"/><line x1="26" y1="64" x2="26" y2="8" stroke="#334155" stroke-width="1.6"/>
+            <line x1="42" y1="58" x2="110" y2="14" stroke="#2980b9" stroke-width="2.2"/><line x1="42" y1="14" x2="110" y2="58" stroke="#e74c3c" stroke-width="2.2"/>
+            <line x1="66" y1="14" x2="134" y2="58" stroke="#e74c3c" stroke-width="2" stroke-dasharray="3,2"/>
+            <circle cx="100" cy="36" r="4.5" fill="#f39c12"/><text x="140" y="56" font-size="13" font-weight="bold" fill="#c0392b">D'</text>
+            <text x="90" y="81" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e293b">供需 S-D (✋拖移位)</text>
+          </svg>
+        </div>
+        <h3>🗺️⏳⚖️ 社會科（29 項・可挖空）</h3>
+        <ul style="font-size:17px;">
+          <li><b>地理 (11)</b>：氣候圖、人口塔、等高線、經緯(✋)、時區、台灣分區、風系等壓線。</li>
+          <li><b>歷史 (9)</b>：時間軸、雙軌年表、階級金字塔、三角貿易、古代官制與條約比較。</li>
+          <li><b>公民 (9)</b>：供需曲線、法律位階、權力分立、<b>機會成本自動算分工</b>。</li>
+        </ul>
+      </div>
+      <div class="card red" style="gap:8px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; background:#fff; border:1px solid #fca5a5; border-radius:8px; padding:7px;">
+          <svg viewBox="0 0 180 86" width="100%" height="84">
+            <rect x="10" y="8" width="54" height="54" fill="#fff" stroke="#c0392b" stroke-width="1.5"/>
+            <line x1="37" y1="8" x2="37" y2="62" stroke="#fca5a5" stroke-dasharray="2,2"/><line x1="10" y1="35" x2="64" y2="35" stroke="#fca5a5" stroke-dasharray="2,2"/>
+            <rect x="64" y="8" width="16" height="54" fill="#fdf2f2" stroke="#c0392b" stroke-width="1"/>
+            <text x="37" y="44" text-anchor="middle" font-size="28" fill="#94a3b8" font-family="serif">詩</text>
+            <g transform="translate(92,20)" font-size="13.5" font-weight="bold" text-anchor="middle">
+              <rect x="0" y="0" width="26" height="28" fill="#f8fafc" stroke="#334155"/><text x="13" y="19">ch</text>
+              <rect x="26" y="0" width="20" height="28" fill="#fee2e2" stroke="#334155"/><text x="36" y="19" fill="#c0392b">o</text>
+              <rect x="46" y="0" width="28" height="28" fill="#f8fafc" stroke="#334155"/><text x="60" y="19">co</text>
+            </g>
+            <text x="90" y="81" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#991b1b">米字格 / 音節盒</text>
+          </svg>
+          <svg viewBox="0 0 180 86" width="100%" height="84">
+            <line x1="16" y1="36" x2="124" y2="36" stroke="#334155" stroke-width="2.4"/>
+            <polygon points="124,22 162,36 124,50" fill="#e74c3c" stroke="#922b21"/>
+            <text x="141" y="41" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">問題</text>
+            <line x1="54" y1="36" x2="38" y2="12" stroke="#2980b9" stroke-width="1.8"/><line x1="94" y1="36" x2="78" y2="12" stroke="#16a34a" stroke-width="1.8"/>
+            <line x1="54" y1="36" x2="38" y2="60" stroke="#d35400" stroke-width="1.8"/><line x1="94" y1="36" x2="78" y2="60" stroke="#8e44ad" stroke-width="1.8"/>
+            <text x="90" y="81" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e293b">魚骨圖・心智圖</text>
+          </svg>
+        </div>
+        <h3>📖🔤🧩 國英與跨科（54 項）</h3>
+        <ul style="font-size:17px;">
+          <li><b>國文 (18)</b>：稿紙、米字格+注音、詩詞格律、信封、故事山、六書、文白對照。</li>
+          <li><b>英文 (18)</b>：時態軸、SVOC 積木、音節拼讀盒、四線格、<b>英語報讀時鐘(✋拖)</b>。</li>
+          <li><b>通用 (18)</b>：心智圖、魚骨圖、九宮格、SWOT、康乃爾筆記、Rubric 規準。</li>
+        </ul>
+      </div>
+    </div>
+  `
+});
+
+addSlide({
+  act: '第三幕｜精準繪圖與素養跨域',
+  tag: { type: 'need', text: '🎓 全學段銜接' },
+  title: '跨域引用案例③：國小具象教具 ➔ 高中進階函數與 3D 曲面',
+  sub: '從低年級的十格陣、短除法，到高中的三角單位圓、黎曼積分與 3D 空間曲面',
+  notes: '不論你教國小、國中還是高中，切換學段頁籤就看到完全符合該年段需求的教具！國小有十格陣、質因數樹狀分解、短除法自動算公因公倍、注音田字格與溫度計；高中數學還有 21 種 2D 函數與完整的 3D 空間函數曲面引擎，拖曳橘色把手就能即時旋轉 3D 視角。',
+  html: `
+    <div class="cols-3">
+      <div class="card amber" style="gap:8px;">
+        <div style="background:#fff; border:1px solid #fcd34d; border-radius:8px; padding:5px;">
+          <svg viewBox="0 0 210 78" width="100%" height="74">
+            <rect x="6" y="10" width="96" height="38" fill="#fff" stroke="#334155" stroke-width="1.4"/>
+            <line x1="6" y1="29" x2="102" y2="29" stroke="#334155"/><line x1="25" y1="10" x2="25" y2="48" stroke="#334155"/><line x1="44" y1="10" x2="44" y2="48" stroke="#334155"/><line x1="63" y1="10" x2="63" y2="48" stroke="#334155"/><line x1="82" y1="10" x2="82" y2="48" stroke="#334155"/>
+            <circle cx="15.5" cy="19.5" r="6" fill="#e74c3c"/><circle cx="34.5" cy="19.5" r="6" fill="#e74c3c"/><circle cx="53.5" cy="19.5" r="6" fill="#e74c3c"/><circle cx="72.5" cy="19.5" r="6" fill="#3498db"/><circle cx="91.5" cy="19.5" r="6" fill="#3498db"/>
+            <text x="54" y="68" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">十格陣：3+2=5</text>
+            <polyline points="134,10 134,27 196,27" fill="none" stroke="#334155" stroke-width="1.5"/>
+            <polyline points="134,27 134,44 196,44" fill="none" stroke="#334155" stroke-width="1.5"/>
+            <text x="126" y="23" font-size="13" font-weight="bold" fill="#c0392b" text-anchor="end">2</text><text x="148" y="23" font-size="13" font-weight="bold">12</text><text x="176" y="23" font-size="13" font-weight="bold">18</text>
+            <text x="126" y="40" font-size="13" font-weight="bold" fill="#c0392b" text-anchor="end">3</text><text x="150" y="40" font-size="13" font-weight="bold">6</text><text x="178" y="40" font-size="13" font-weight="bold">9</text>
+            <text x="150" y="60" font-size="13" font-weight="bold" fill="#2980b9">2</text><text x="178" y="60" font-size="13" font-weight="bold" fill="#2980b9">3</text>
+          </svg>
+        </div>
+        <h3>🧒 國小教具（34 項）</h3>
+        <ul style="font-size:17px;">
+          <li><b>數與量</b>：十格陣、積木、位值表、<b>質因數樹</b>、<b>短除法</b>、分數圓餅。</li>
+          <li><b>測量生活</b>：斷尺、電子鐘、錢幣、磅秤、線對稱、正字表。</li>
+          <li><b>國語自然</b>：注音田字格、溫度計(✋)、指北針(✋)。</li>
+        </ul>
+      </div>
+      <div class="card blue" style="gap:8px;">
+        <div style="background:#fff; border:1px solid #93c5fd; border-radius:8px; padding:5px;">
+          <svg viewBox="0 0 210 78" width="100%" height="74">
+            <line x1="12" y1="36" x2="100" y2="36" stroke="#94a3b8"/><line x1="56" y1="6" x2="56" y2="62" stroke="#94a3b8"/>
+            <circle cx="56" cy="36" r="22" fill="rgba(52,152,219,0.08)" stroke="#334155" stroke-width="1.5"/>
+            <line x1="56" y1="36" x2="72" y2="20" stroke="#1e293b" stroke-width="1.8"/>
+            <line x1="56" y1="36" x2="72" y2="36" stroke="#2563eb" stroke-width="2"/><line x1="72" y1="20" x2="72" y2="36" stroke="#e11d48" stroke-width="2"/>
+            <circle cx="72" cy="20" r="4" fill="#f39c12"/>
+            <path d="M114 36 Q136 8 158 36 T202 36" fill="none" stroke="#8e44ad" stroke-width="2.2"/>
+            <line x1="110" y1="36" x2="204" y2="36" stroke="#94a3b8"/>
+            <text x="56" y="74" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e40af">單位圓 (✋)</text>
+            <text x="158" y="74" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#6b21a8">三角 / 極坐標</text>
+          </svg>
+        </div>
+        <h3>📈 21 種 2D 函數</h3>
+        <ul style="font-size:17px;">
+          <li><b>代數</b>：一次、二次(拉桿/標點)、三次、反比、絕對值。</li>
+          <li><b>指對統計</b>：指數、對數、高斯鐘形曲線。</li>
+          <li><b>三角極坐標</b>：6三角、3反三角、玫瑰線、心臟線、利薩如。</li>
+        </ul>
+      </div>
+      <div class="card purple" style="gap:8px;">
+        <div style="background:#fff; border:1px solid #d8b4fe; border-radius:8px; padding:5px;">
+          <svg viewBox="0 0 210 78" width="100%" height="74">
+            <rect x="20" y="38" width="14" height="22" fill="rgba(52,152,219,0.35)" stroke="#2980b9"/>
+            <rect x="34" y="29" width="14" height="31" fill="rgba(52,152,219,0.35)" stroke="#2980b9"/>
+            <rect x="48" y="17" width="14" height="43" fill="rgba(52,152,219,0.35)" stroke="#2980b9"/>
+            <path d="M12 52 Q46 44 76 12" fill="none" stroke="#c0392b" stroke-width="2"/>
+            <line x1="8" y1="60" x2="88" y2="60" stroke="#334155" stroke-width="1.3"/>
+            <text x="48" y="74" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#5b21b6">黎曼和 ∫</text>
+            <g transform="translate(152,35)">
+              <path d="M-36,12 Q-18,-22 0,2 T36,-10 L26,22 Q6,10 -12,24 Z" fill="rgba(139,92,246,0.28)" stroke="#7c3aed" stroke-width="1.5"/>
+              <path d="M-26,6 Q-8,-14 10,4 T32,-2" fill="none" stroke="#0ea5e9" stroke-width="1.3"/>
+              <circle cx="28" cy="-16" r="4" fill="#f39c12"/>
+            </g>
+            <text x="152" y="74" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#5b21b6">3D 曲面 (✋旋)</text>
+          </svg>
+        </div>
+        <h3>🧊 高中 (87 項)＋3D曲面</h3>
+        <ul style="font-size:17px;">
+          <li><b>高中數(22)</b>：空間三軸、三垂線、二面角、圓錐曲線、常態分佈。</li>
+          <li><b>3D 空間曲面</b>：8 大預設＋自訂 <code>z=f(x,y)</code>、4 色階、✋旋視角+<span class="kbd">Space</span>線框。</li>
+          <li><b>高中物/化/生/地/史地公</b> 64 項。</li>
+        </ul>
+      </div>
+    </div>
+  `
+});
+
+// ══════════════════════════════════════════════════
+// 第四幕：滿足教學現場：好教、看得懂、活潑生動 (P.25 – P.30)
+// ══════════════════════════════════════════════════
+addSlide({
+  act: '第四幕｜課堂演示與互動教材',
+  tag: { type: 'need', text: '👨‍🏫 課堂實戰' },
+  title: '課堂演示好幫手：防誤拖鎖定、四重吸附與智慧標記',
+  sub: '上課拖動講解不再怕散掉，陰影面積一鍵填滿，頂點角度與座標皆可精確鎖定',
+  notes: '老師用大屏或平板上課最怕講一講手滑把圖形拉歪！畫布上有「🔒 鎖圖」與「📌 鎖位置」；考題常要塗「重疊陰影區」，右鍵用智慧填滿連虛線邊界都會自動防漏填色；右鍵靠近頂點還能直接輸入指定角度或邏輯座標(x,y)鎖定！',
+  html: `
+    <div class="cols-2">
+      <div class="card blue">
+        <h3>🛡️ 鎖定防護 ＋ 🧲 四重精準吸附</h3>
+        <ul style="font-size:18px;">
+          <li><b>三層防護鎖</b>：<b>🔒 鎖圖</b>（僅可平移）、<b>📌 鎖位置</b>（禁移改字）、<b>🛑 暫停動畫</b>。</li>
+          <li><b>四重吸附（右鍵切強弱，按 <span class="kbd">Ctrl</span> 脫離）</b>：交點、軌道、正交、圖邊磁吸（共邊貼齊／圓相切）。</li>
+          <li><b>指定鎖定與對稱拖</b>：右鍵頂點<b>指定角度</b>或<b>鎖座標 (x,y)</b>；拖點按 <span class="kbd">Shift+Ctrl</span> 沿中垂線對稱移動！</li>
+        </ul>
+      </div>
+      <div class="card amber">
+        <h3>🏷️ 智慧標記 ＋ 🪣 陰影區智慧填滿</h3>
+        <ul style="font-size:18px;">
+          <li><b>線標 / 角標 (各 8 種)</b>：<code>90°</code> 自動畫直角方塊、交點角標與 <b>↔️ 智慧距離</b>；按 <span class="kbd">Space</span> 切換樣式！</li>
+          <li><b>動態比例尺長度</b>：遇交點自動分段，縮放圖形即時換算數值。</li>
+          <li><b>🪣 智慧填滿（虛線防漏）</b>：點重疊空白區一鍵上色或斜線紋理，邊界有虛線也絕不漏色！</li>
+        </ul>
+      </div>
+    </div>
+  `
+});
+
+addSlide({
+  act: '第四幕｜課堂演示與互動教材',
+  tag: { type: 'need', text: '📐 抽象具象化' },
+  title: '讓抽象幾何看得見：尺規作圖、虛擬教具與物理軌跡',
+  sub: '鈍角畫高自動長出延長虛線，還能喚出量角器／圓規、即時對稱、手繪切割與滾動模擬',
+  notes: '教幾何作圖、鈍角三角形的高、兩圓公切線或圖形摺疊滾動時，老師直接在全班面前實作：三心自動畫好等長刻度與內外接圓，拖拉頂點全部即時連動；甚至能把任何平面多邊形一鍵立體化 3D！',
+  html: `
+    <div class="cols-3">
+      <div class="card purple">
+        <h3>📐 尺規作圖 &amp; 虛擬教具</h3>
+        <ul style="font-size:17px;">
+          <li><b>10 種線角作圖</b>：中點、中垂線、垂線、中線、<b>畫高(自動生延長線)</b>、等分線角。</li>
+          <li><b>全連動三心與圓</b>：外心/內心/重心、<b>兩圓公切線</b>（<span class="kbd">Space</span>切輔助線）、相切圓。</li>
+          <li><b>三大虛擬教具</b>：右鍵喚出<b>量角器、三角尺、圓規</b>現場畫弧！</li>
+        </ul>
+      </div>
+      <div class="card blue">
+        <h3>✂️ 對稱、拼貼與立體化</h3>
+        <ul style="font-size:17px;">
+          <li><b>即時動態對稱</b>：拖過對稱軸自動生成／移除，原側新增物件也鏡射！</li>
+          <li><b>共邊與拼貼陣列</b>：1～30 個鏡像或 180° 密鋪自動群組。</li>
+          <li><b>切折與手繪切割</b>：手繪一刀剪開圖形，或布林交/聯/差集。</li>
+          <li><b>🧊 一鍵立體化</b>：任意平面圖拉伸成可旋轉 3D 柱體！</li>
+        </ul>
+      </div>
+      <div class="card amber">
+        <h3>🏃 物理滾動運動軌跡</h3>
+        <ul style="font-size:17px;">
+          <li>支援<b>平移</b>與<b>物理滾動</b>（依凸包頂點翻滾，圓形畫標準擺線！）。</li>
+          <li>支援任意斜坡角度，進度條左右無限制拖曳。</li>
+          <li>關閉面板自動固化「<b>原位置虛線殘影＋軌跡＋地面</b>」，直接印考題！</li>
+        </ul>
+      </div>
+    </div>
+  `
+});
+
+addSlide({
+  act: '第四幕｜課堂演示與互動教材',
+  tag: { type: 'need', text: '🖥️ 上課超順手' },
+  title: '板書推導寫不夠、投影講解更順手',
+  sub: '「♾️ 無邊界編輯」無限白板 ＋ 中鍵無縫平移 ＋ 導航小地圖 ＋ 整頁簡報紅筆批註',
+  notes: '上課解題寫到一半紙張不夠怎麼辦？按底部「♾️ 無邊界編輯」，整個視窗立刻變成無限延伸的白色白板，按住滑鼠中鍵或 Alt+左鍵就能像地圖一樣任意平移，右下角還有導航小地圖讓你不會迷路；或是按主工具列「▶️」進入深色劇院簡報模式，支援自動輪播與現場紅筆批註！',
+  html: `
+    <div class="cols-2">
+      <div class="card teal">
+        <h3>♾️ 無邊界白板 ＋ 🗺️ 導航小地圖</h3>
+        <ul>
+          <li>解除固定紙張限制，適合長篇推導與課堂心智圖展開。</li>
+          <li>按 <span class="kbd">中鍵</span> 或 <span class="kbd">Alt+左鍵</span> 平移；<span class="kbd">Ctrl</span>+滾輪縮放，點 <code>100%</code> 歸位。</li>
+          <li>右下角浮出<b>導航小地圖</b>，紅虛線標原紙張、藍框標視野，拖拉秒跳！</li>
+        </ul>
+      </div>
+      <div class="card blue">
+        <h3>▶️ 整頁簡報 ＋ 紅筆現場批註</h3>
+        <ul>
+          <li>隱藏編輯側欄進入劇院投影模式，方向鍵／滾輪流暢翻頁。</li>
+          <li>內建「<b>▶ 自動輪播</b>」（5秒 / 3秒 / 1.5秒 / 0.8秒）與循環播放。</li>
+          <li>懸浮列直接切換<b>手寫批註（6 色、線型、粗細）</b>，按 <span class="kbd">ESC</span> 恢復編輯。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tip-banner" style="text-align:center;">
+      👇 底部工具列點「<b>▼ 隱藏底部</b>」一鍵收合，筆電小螢幕也能爭取最大教學視野！
+    </div>
+  `
+});
+
+addSlide({
+  act: '第四幕｜課堂演示與互動教材',
+  tag: { type: 'need', text: '🎬 教學動畫' },
+  title: '需求：讓學生看懂定理原理！「教學動畫專區」',
+  sub: '自動演示亦可拖曳「拖拉把手」探索變化，支援調速、字幕收合、批註與定格放入畫布',
+  notes: '靜態課本很難解釋為什麼「圓周角等於圓心角的一半」或「等積變形」。教學動畫專區可以自動播放，老師也能按暫停直接拖拉圖上的黃色控制點給學生看！最棒的是講到重點畫面時，按「📥 放入畫布」連同手寫批註一起截下來放進講義裡！',
+  html: `
+    <div class="cols-right-narrow">
+      <div class="ui-win">
+        <div class="ui-bar" style="background:#1e272e;"><span>🎬 教學動畫演示舞台</span><span class="pill-btn red">✕ 結束</span></div>
+        <div class="ui-body" style="background:#1e272e; color:#fff; gap:8px;">
+          <div style="background:#fff; color:#1e293b; border:2px solid #3498db; border-radius:8px; padding:7px 12px; display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:800; font-size:16px;">💡 圓周角 = ½ 圓心角（拖動把手觀察角度不變）</span>
+            <span class="pill-btn blue">▲ 收合</span>
+          </div>
+          <div style="display:flex; gap:10px; flex:1; align-items:center;">
+            <div style="flex:1; height:100%; background:#fff; border-radius:8px; display:flex; align-items:center; justify-content:center;">
+              <svg viewBox="0 0 260 170" width="245" height="160">
+                <circle cx="130" cy="88" r="62" fill="none" stroke="#1e293b" stroke-width="2"/>
+                <line x1="130" y1="88" x2="82" y2="127" stroke="#e11d48" stroke-width="2" stroke-dasharray="4,3"/>
+                <line x1="130" y1="88" x2="178" y2="127" stroke="#e11d48" stroke-width="2" stroke-dasharray="4,3"/>
+                <line x1="158" y1="33" x2="82" y2="127" stroke="#2563eb" stroke-width="2.2"/>
+                <line x1="158" y1="33" x2="178" y2="127" stroke="#2563eb" stroke-width="2.2"/>
+                <circle cx="130" cy="88" r="4" fill="#e11d48"/><text x="136" y="84" font-size="15" fill="#e11d48" font-weight="bold">O</text>
+                <circle cx="158" cy="33" r="7.5" fill="#f1c40f" stroke="#e67e22" stroke-width="2"/>
+                <text x="170" y="34" font-size="15" fill="#d35400" font-weight="bold">拖拉把手</text>
+              </svg>
+            </div>
+            <div style="width:66px; background:rgba(44,62,80,0.95); border:1.5px solid #3498db; border-radius:16px; padding:10px 4px; text-align:center; font-size:15px;">
+              <div>速度</div><b style="color:#38bdf8;">x0.5</b>
+              <div style="height:75px; width:4px; background:#64748b; margin:8px auto; border-radius:2px; position:relative;"><div style="width:14px;height:14px;border-radius:50%;background:#38bdf8;position:absolute;left:-5px;top:48px;"></div></div>
+            </div>
+          </div>
+          <div style="background:rgba(44,62,80,0.95); border:1.5px solid #8e44ad; border-radius:20px; padding:6px 10px; display:flex; justify-content:center; gap:6px;">
+            <span class="pill-btn">⏮重置</span><span class="pill-btn green">⏸暫停</span><span class="pill-btn">🔗分享</span><span class="pill-btn">✏️批註</span><span class="pill-btn orange">📥放回畫布</span>
+          </div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card purple">
+          <h3>🎛️ 專為課堂設計的播放器</h3>
+          <ul style="font-size:17.5px;">
+            <li><b>「拖拉把手」提示＋調速 (x0.1~2.0)</b>：預設 x0.5 慢速好講解。</li>
+            <li><b>字幕收合 &amp; 直跳練習</b>：卡片附「實戰練習」鈕，看完秒刷題！</li>
+            <li><b>定格放回畫布</b>：含手寫批註自動濾除控制鈕，可選新增頁／疊加／覆蓋！</li>
+          </ul>
+        </div>
+        <div class="card blue">
+          <h3>🖱️ 畫布物件「右鍵直演」</h3>
+          <p style="margin:0; font-size:17.5px;">對直線、角、三角形、四邊形或圓按右鍵直接啟動定理動畫，結束自動恢復原畫布！</p>
+        </div>
+      </div>
+    </div>
+  `
+});
+
+addSlide({
+  act: '第四幕｜課堂演示與互動教材',
+  tag: { type: 'need', text: '📱 紙本數位整合' },
+  title: '讓紙本講義也「會動」：一鍵嵌入動畫 QR Code',
+  sub: '排版模式點「🎬 動畫QR」，學生掃碼回家重看動態推導；支援 7 大雙媒介教材類型',
+  notes: '很多老師希望發下去的紙本講義也能有數位輔助！只要在排版模式點左側「🎬 動畫QR」，挑選單元動畫，系統就幫你生出帶標題與網址的 QR Code 群組貼在講義角落。同時系統也支援 7 大教材類型，紙本、網頁都能做。',
+  html: `
+    <div class="cols-left-narrow">
+      <div class="card green" style="justify-content:space-between;">
+        <div>
+          <h3>🎬 紙本講義 × 教學動畫 QR</h3>
+          <p style="margin:4px 0;">學生回家忘記怎麼推導？掃描講義角落的 QR Code，手機直接開啟全螢幕動畫探索！</p>
+        </div>
+        <div style="background:#fff; border:2px dashed #16a085; border-radius:10px; padding:12px; display:flex; align-items:center; gap:12px;">
+          <div style="width:82px; height:82px; background:#0f172a; border-radius:6px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:16px; font-weight:900; text-align:center;">QR<br>CODE</div>
+          <div style="font-size:17px; color:#1e293b;">
+            <b>掃描：三角形三心性質</b><br>
+            <span style="font-size:15.5px; color:#2980b9; font-family:monospace;">?anim=tri_centers</span><br>
+            <span style="font-size:15.5px; color:#64748b;">(自動帶標題說明群組)</span>
+          </div>
+        </div>
+        <div class="tip-banner">免登入、免裝 App，相機一掃立刻學！</div>
+      </div>
+      <div class="card">
+        <h3>📚 7 大教材 × 雙媒介（📄 列印 / 🌐 網頁）</h3>
+        <table class="p-table" style="flex:1; font-size:18.5px;">
+          <thead><tr><th style="width:142px;">教材類型</th><th>📄 列印畫布版</th><th>🌐 線上網頁版</th></tr></thead>
+          <tbody>
+            <tr><td><b>📖 重點講義</b></td><td>觀念➔範例➔無答案練習</td><td>一講一頁＋互動自檢</td></tr>
+            <tr><td><b>📋 學習單</b></td><td>重點挖空＋步驟演練</td><td>互動填空＋結算報告</td></tr>
+            <tr><td><b>📝 測驗卷</b></td><td>得分欄＋簡答詳解頁</td><td>一頁一題＋防弊批改</td></tr>
+            <tr><td><b>📑 重點整理</b></td><td>高密度知識卡(禁練題)</td><td>翻閱圖卡＋自檢核表</td></tr>
+            <tr><td><b>🎒 活動任務</b></td><td>分組集章＋多元任務</td><td><b>闖關鎖關</b>(答對解鎖)</td></tr>
+            <tr><td><b>🖥️ 教學簡報</b></td><td>16:9大字＋50%大配圖</td><td>點擊展開詳解好帶讀</td></tr>
+            <tr><td><b>🎮 遊戲闖關</b></td><td>（網頁互動專屬）</td><td>1~5關＋2倍題庫防猜</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `
+});
+
+addSlide({
+  act: '第四幕｜課堂演示與互動教材',
+  tag: { type: 'need', text: '🎮 活潑網頁教材' },
+  title: '需求：讓學生願意主動打開！活潑互動與防瞎猜闖關',
+  sub: '重點概念配對「慢速可暫停」互動圖解；遊戲化測驗內建「3 顆愛心＋2 倍題庫防亂猜」',
+  notes: '網頁教材不只是把紙本搬到螢幕上：重點部分配有可調速 (0.25x~2.0x) 與「⏸️ 暫停」的互動示意圖，題目則維持精準靜態圖。如果想做遊戲闖關，老師只要選 1～5 種現成或自訂玩法（打地鼠、太空射擊、迷宮門、輸送帶機械臂等），系統會強制要求 2 倍題庫，學生亂猜耗盡 3 顆愛心就整關重洗，真正達到寓教於樂！',
+  html: `
+    <div class="cols-2">
+      <div class="card purple">
+        <h3>🧊 網頁互動重點（護眼慢速＋可暫停）</h3>
+        <ul style="font-size:18px;">
+          <li><b>只用於概念重點，考題維持 100% 靜態精準</b>：不干擾讀圖判讀。</li>
+          <li><b>依學科客製</b>：自由落體、分子模型、DNA、軌道與立體截面。</li>
+          <li><b>貼心控制</b>：預設 <code>0.5x</code> 慢速觀察，頂部必附「<b>⏸️ 暫停</b>」與 4 段調速！</li>
+        </ul>
+      </div>
+      <div class="card amber">
+        <h3>🎮 多元題型闖關（標準防亂猜機制）</h3>
+        <ul style="font-size:18px;">
+          <li><b>1～5 關自由排序</b>：打地鼠、星際戰機、迷宮門、機械臂輸送帶、俄羅斯方塊、打磚塊、摩天輪配對、環狀列車排序。</li>
+          <li><b>公平讀題閘門</b>：算完點「▶️ 開始本題」才啟動動態舞台。</li>
+          <li><b>防亂猜設計</b>：答錯扣 1 心<b>立即換新題</b>；3 心耗盡從 <b>2 倍題庫</b>重洗！</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ui-win" style="flex:none;">
+      <div class="ui-bar" style="background:#0f172a; font-size:16.5px;">
+        <span>🟣 關卡進度：🟡✓ 🟣2 ⚪3</span>
+        <span>🔵 本關題號：🟢✓ 🔵2 ⚪3</span>
+        <span>⚡ 速度：[1x] 1.5x 2x</span>
+        <span>❤️❤️❤️</span>
+      </div>
+    </div>
+  `
+});
+
+// ══════════════════════════════════════════════════
+// 第五幕：快速出卷、公平測驗、輕鬆收卷批改 (P.31 – P.35)
+// ══════════════════════════════════════════════════
+addSlide({
+  act: '第五幕｜出卷與防弊批改',
+  tag: { type: 'need', text: '📝 快速出試卷' },
+  title: '需求：段考排大題、算配分算到眼花？「試卷配分模板」',
+  sub: '13 種專業題型一鍵新增、總分即時紅綠燈檢查，常用配置還能存雲端全校共用',
+  notes: '出考卷最麻煩的就是「幾大題、每題幾分、總分有沒有剛好 100 分、素養題佔幾題」。系統提供完整的試卷結構設定視窗，支援 13 種題型與進階細節（例如作圖題預留高度與方格背景），設定好存進雲端模板，下次段考直接載入！',
+  html: `
+    <div class="cols-right-narrow">
+      <div class="ui-win">
+        <div class="ui-bar blue"><span>⚙️ 測驗卷大題與配分設定</span><span style="color:#86efac;">總分：100 分</span></div>
+        <div class="ui-body" style="gap:8px;">
+          <div style="background:#eaf2f8; border:1px solid #bce0fd; border-radius:6px; padding:8px 10px; font-size:15.5px; line-height:1.4;">
+            <b>💡 支援 13 種大題型：</b>單選/多選/是非/填充/簡答/閱讀題組/圖表題組/配合/連連看/排序/計算問答/尺規作圖/幾何證明
+          </div>
+          <div style="display:flex; flex-direction:column; gap:7px; flex:1;">
+            <div style="background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:8px 12px; display:flex; justify-content:space-between; align-items:center; font-size:16.5px;">
+              <span><b>一、單選題</b>（15 題×4分｜素養≥2｜易&gt;中&gt;難）</span>
+              <span style="color:#16a34a; font-weight:900;">60 分</span>
+            </div>
+            <div style="background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:8px 12px; display:flex; justify-content:space-between; align-items:center; font-size:16.5px;">
+              <span><b>二、填充題</b>（5 題×4分｜素養≥1｜易&gt;中&gt;難）</span>
+              <span style="color:#16a34a; font-weight:900;">20 分</span>
+            </div>
+            <div style="background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:8px 12px; display:flex; justify-content:space-between; align-items:center; font-size:16.5px;">
+              <span><b>三、尺規作圖題</b> ⚙️（2 題×10分｜方格背景）</span>
+              <span style="color:#16a34a; font-weight:900;">20 分</span>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; background:#f8fafc; padding:7px 10px; border-radius:6px; border:1px solid #e2e8f0;">
+            <span style="font-size:15.5px; color:#0f766e; font-weight:800;">☁️ 雲端同步紙張＋邊界＋配分</span>
+            <div style="display:flex; gap:6px;"><span class="pill-btn green">💾 儲存</span><span class="pill-btn purple">📂 載入</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card blue">
+          <h3>✨ 試卷出題四大貼心設計</h3>
+          <ul style="font-size:18px;">
+            <li><b>滿分紅綠燈</b>：剛好 100 分亮綠燈，否則即時亮紅警示。</li>
+            <li><b>8 種難易曲線</b>：指定「易&gt;中&gt;難」或平均分配。</li>
+            <li><b>自動藏標籤</b>：素養與難度只給 AI 看，<b>不印給學生看</b>！</li>
+            <li><b>另附簡答／詳解頁</b>：勾選即自動附於考卷末頁。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  `
+});
+
+addSlide({
+  act: '第五幕｜出卷與防弊批改',
+  tag: { type: 'need', text: '📐 考卷完稿術' },
+  title: '從零散題庫拼出漂亮考卷：「📄 排版模式」實戰',
+  sub: '跨頁與本頁雙暫存區 ＋ 相對邊界對齊 ＋ 接連間距 ＋ 獨立鎖定 X/Y/W/H',
+  notes: '如果老師想從「我的資源庫」挑第1題、「經典教材」挑第2題、「主題練習」挑第3題拼成一張新考卷，切換到📄排版模式就對了！插入單題會自動縮小成 1/3 方便並排；左邊有跨頁暫存區，右邊能一鍵緊密接連與鎖定位置寬高。',
+  html: `
+    <div class="cols-2">
+      <div class="card purple">
+        <h3>🗂️ 左側：跨頁／本頁暫存區</h3>
+        <ul style="font-size:18px;">
+          <li><b>四大專區直達</b>：從資源庫、經典、練習、魔王插題，單題自動縮小方便並排。</li>
+          <li><b>跨頁暫存區</b>：第 1 頁多出的題目先移入暫存槽，翻頁再取回（不縮小、不遺失！）。</li>
+          <li><b>本頁暫存 ＋ ✨同類物件</b>：智慧依「同字級/同框線文字」、群組或圖形一鍵全選，統一考卷樣式。</li>
+        </ul>
+      </div>
+      <div class="card blue">
+        <h3>📏 右側：精密對齊與鎖定矩陣</h3>
+        <ul style="font-size:18px;">
+          <li><b>畫布邊界對齊</b>：自訂四周安全留白，一鍵靠左、置中、均分。</li>
+          <li><b>水平／垂直接連</b>：緊密靠攏（預設間距 <code>2px</code>，右鍵可改）。</li>
+          <li><b>獨立鎖定 X / Y / W / H</b>：單軸鎖定或鎖寬高防手誤拉歪。</li>
+          <li><b>設定位置 / 位移 / 寬高</b>：輸入精確數字統一座標尺寸。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tip-banner" style="text-align:center;">
+      💡 小撇步：點「<b>📁 檔案 ➔ 文字取代</b>」可一鍵將整本考卷的「七年級」批次改成「八年級」！
+    </div>
+  `
+});
+
+addSlide({
+  act: '第五幕｜出卷與防弊批改',
+  tag: { type: 'need', text: '🎯 刷題與拔尖' },
+  title: '需求：讓學生回家自主練刷題！「主題練習與魔王挑戰」',
+  sub: '無限隨機換數（支援填充＋圖形單選）＋ 三級難度 ＋ 雙欄浮動步驟詳解與輔助圖',
+  notes: '給學生的練習不該只有死背同一題的數字！在「主題練習」與「魔王挑戰」中，每一次點「⏭️ 下一題」數字都會隨機重算，而且同時支援數值輸入與選項按鈕（甚至圖形選項）！點「💡 解說」還會同時彈出左邊文字步驟詳解和右邊畫好紅色輔助線的幾何圖！',
+  html: `
+    <div class="cols-right-narrow">
+      <div class="ui-win">
+        <div class="ui-bar orange">
+          <span>✍️ 實戰練習 — 畢氏定理應用</span>
+          <div style="display:flex;gap:5px;"><span class="pill-btn green">🟢基礎</span><span class="pill-btn">🔥進階</span><span class="pill-btn">🌍素養</span></div>
+        </div>
+        <div class="ui-body" style="gap:8px;">
+          <div style="background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:8px 12px; font-size:17px; font-weight:800;">已知直角三角形兩股長為 6 與 8，求斜邊上的高？</div>
+          <div style="display:grid; grid-template-columns:1.05fr 0.95fr; gap:8px; flex:1;">
+            <div style="background:#fff; border:1px solid #fed7aa; border-radius:6px; display:flex; align-items:center; justify-content:center;">
+              <svg viewBox="0 0 220 130" width="210" height="125">
+                <polygon points="30,105 190,105 70,25" fill="rgba(251,146,60,0.12)" stroke="#1e293b" stroke-width="2"/>
+                <line x1="70" y1="25" x2="70" y2="105" stroke="#e11d48" stroke-width="2" stroke-dasharray="4,3"/>
+                <polyline points="70,95 80,95 80,105" fill="none" stroke="#e11d48" stroke-width="1.5"/>
+                <text x="40" y="62" font-size="16" font-weight="bold">6</text><text x="132" y="62" font-size="16" font-weight="bold">8</text><text x="76" y="74" font-size="16" fill="#e11d48" font-weight="bold">h=?</text>
+              </svg>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <div style="background:#eff6ff; border:1px solid #2980b9; border-radius:6px; padding:9px; flex:1;">
+                <div style="font-size:16px; font-weight:900; color:#1e40af;">💡 解題說明（左浮窗）</div>
+                <div style="font-size:15.5px; color:#334155; margin-top:4px; line-height:1.4;">先求斜邊 = 10<br>面積法 6×8÷10 = <b>4.8</b></div>
+              </div>
+              <div style="background:#ecfdf5; border:1px solid #16a085; border-radius:6px; padding:8px 9px;">
+                <div style="font-size:16px; font-weight:900; color:#065f46;">✏️ 圖形輔助（右浮窗）</div>
+                <div style="font-size:15px; color:#475569;">自動疊加紅色輔助線</div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; background:#ecf0f1; padding:6px 10px; border-radius:6px;">
+            <span style="font-size:15.5px; font-weight:800;">答案：[ 4.8 ] <span class="pill-btn green">送出</span></span>
+            <div style="display:flex; gap:4px;"><span class="pill-btn">🔗分享</span><span class="pill-btn purple">📥入畫布</span><span class="pill-btn" style="background:#16a085;color:#fff;">💡解說</span><span class="pill-btn blue">⏭️下一題</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card amber">
+          <h3>🎯 主題練習 vs. 😈 魔王挑戰</h3>
+          <ul style="font-size:17.5px;">
+            <li><b>雙作答型態</b>：支援數值輸入與 4 選 1（含圖形選項）。</li>
+            <li><b>多題打包分享</b>：勾選多題按 <code>🔗 分享</code>，學生左右箭頭刷題！</li>
+            <li><b>😈 魔王挑戰</b>：高難度題型，支援空格＝AND 多重篩選。</li>
+            <li><b>📥 放入畫布</b>：直接把這題轉成紙本考卷題目！</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  `
+});
+
+addSlide({
+  act: '第五幕｜出卷與防弊批改',
+  tag: { type: 'pain', text: '💥 痛點破解' },
+  title: '痛點：線上考試怕作弊，又怕學生手繪題沒法交？',
+  sub: '防弊保護（7 類偵測＋2 次誤觸寬限）＋ 學生考卷「📐 呼叫繪圖」＋ 雙碼續作查分',
+  notes: '這頁有很多老師最驚豔的教室設計！第一，按 Esc 或右鍵給 2 次誤觸警告，第 3 次才判定違規並截圖蒐證，避免誤殺；但切換分頁、失焦或截圖鍵就立刻攔截。第二，如果線上考「尺規作圖題」，學生可以直接按右下角「📐 呼叫繪圖」，系統把題目畫面當底圖帶進畫布，畫完自動貼回考卷一起交！第三，學生交卷拿到 6 碼查詢碼，老師批改發佈後就能回來查詳解。',
+  html: `
+    <div class="cols-2">
+      <div class="card red">
+        <h3>🛡️ 防弊監控（7 類＋寬限保護）</h3>
+        <ul style="font-size:17.5px;">
+          <li><b>立即中斷蒐證</b>：視窗失焦、切換分頁、截圖快捷鍵、複製 (<span class="kbd">Ctrl+C</span>)、開發者工具。</li>
+          <li><b>2 次誤觸寬限</b>：<span class="kbd">Esc</span> 離全螢幕或誤按右鍵，前 2 次警告提示，<b>第 3 次才判定違規</b>並截圖上傳！</li>
+          <li><b>彈性開關</b>：回家練習可關；段考小考再開啟。</li>
+        </ul>
+      </div>
+      <div class="card blue">
+        <h3>🧑‍🎨 學生端：考卷呼叫繪圖＋雙碼</h3>
+        <ul style="font-size:17.5px;">
+          <li><b>📐 呼叫繪圖作答</b>：考題當底圖進畫布作圖，按完成貼回考卷（最多 <b>7 張</b>可重編）。</li>
+          <li><b>💾 暫存繳交 (6碼)</b>：沒寫完？領 6 碼代碼下次接續作答！</li>
+          <li><b>🔍 批改查詢碼 (6碼)</b>：教師發佈後隨時查分數、評語與詳解！</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ui-win" style="flex:none;">
+      <div class="ui-bar" style="background:#1e293b; font-size:15.5px;">
+        <span>學生懸浮列：</span>
+        <div style="display:flex; gap:7px;">
+          <span class="pill-btn purple">🔄 還原進度</span>
+          <span class="pill-btn orange">📐 呼叫繪圖</span>
+          <span class="pill-btn blue">💾 暫存繳交</span>
+          <span class="pill-btn green">📤 提交測驗</span>
+          <span class="pill-btn red">🚪 離開</span>
+        </div>
+      </div>
+    </div>
+  `
+});
+
+addSlide({
+  act: '第五幕｜出卷與防弊批改',
+  tag: { type: 'pain', text: '💥 痛點破解' },
+  title: '痛點：收卷散落各地、改考卷改到半夜？',
+  sub: '教師測驗繳交匣：違規一鍵篩選、直接點擊報告批註、批次發佈查分與匯出 ZIP/CSV',
+  notes: '學生交卷後不用收 Email、不用去雲端硬碟一個個開資料夾！直接在資源庫點擊該份測驗的「📥 繳交匣」，全班幾十份作答報告、學生畫的幾何附圖、手寫計算截圖、分數與違規明細全部排排站好，老師確認批改並按下發佈，學生才能用查詢碼看到答案與評語！',
+  html: `
+    <div class="ui-win" style="flex:1.22;">
+      <div class="ui-bar purple">
+        <span>📥 測驗繳交匣 — 國二數學第三次段考</span>
+        <div style="display:flex;gap:6px;"><span class="pill-btn blue">📥 匯入ZIP</span><span class="pill-btn orange">📦 打包ZIP</span><span class="pill-btn green" style="background:#16a085;">📊 下載CSV</span></div>
+      </div>
+      <div class="ui-body" style="gap:7px;">
+        <div style="background:#f4ecf7; border:1px solid #d2b4de; border-radius:6px; padding:6px 10px; display:flex; align-items:center; gap:8px; font-size:15.5px; flex-wrap:wrap;">
+          <b style="color:#8e44ad;">收到 32 份</b>
+          <span class="pill-btn">🔄重整</span>
+          <span style="background:#fff;border:1px solid #d2b4de;padding:2px 6px;border-radius:4px;">查舊卷：[代碼] <span class="pill-btn green" style="padding:1px 6px;">切換</span></span>
+          <span style="background:#fdedec;border:1px solid #f5b7b1;padding:2px 8px;border-radius:4px;color:#c0392b;font-weight:800;">☑ 違規：[📑切換分頁▼]</span>
+          <span class="pill-btn green">✅ 批次確認批改</span>
+        </div>
+        <table class="p-table" style="font-size:17.5px;">
+          <thead><tr><th>☐</th><th>班級</th><th>座號</th><th>姓名</th><th>分數</th><th>時間</th><th>上傳內容 / 狀態</th><th>教師批改</th></tr></thead>
+          <tbody>
+            <tr><td>☑</td><td>801</td><td>01</td><td><b>陳小明</b></td><td style="color:#16a34a;font-weight:900;">92</td><td>10:24</td><td>🌐 報告 ＋ 📐手繪附圖</td><td><span class="pill-btn green">✅ 已發佈</span></td></tr>
+            <tr style="background:#fef2f2;"><td>☑</td><td>801</td><td>08</td><td><b>林大華</b></td><td style="color:#dc2626;font-weight:900;">64</td><td>10:26</td><td><b style="color:#dc2626;">🚨 違規(📑切頁)</b>＋🖼️圖</td><td><span class="pill-btn orange">✏️ 待批改</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="cols-3" style="flex:0.48;">
+      <div class="card green" style="padding:10px 13px;"><p style="margin:0;font-size:18px;"><b>⏳ 防洩題＋直接改：</b>發佈前僅見待批改；可<b>點擊報告文字加批註與總評語</b>！</p></div>
+      <div class="card blue" style="padding:10px 13px;"><p style="margin:0;font-size:18px;"><b>🔍 高解析截圖附圖：</b>支援 <span class="kbd">Ctrl</span>+滾輪縮放，看手繪幾何與算式超清楚。</p></div>
+      <div class="card amber" style="padding:10px 13px;"><p style="margin:0;font-size:18px;"><b>📦 雙向備份 (ZIP/CSV)：</b>打包整班報告圖片保存，或匯出 CSV 登成績。</p></div>
+    </div>
+  `
+});
+
+// ══════════════════════════════════════════════════
+// 第六幕：分享、共備、永續與零門檻上手 (P.36 – P.40)
+// ══════════════════════════════════════════════════
+addSlide({
+  act: '第六幕｜分享、共備與永續生態',
+  tag: { type: 'need', text: '🔗 永久固定連結' },
+  title: '需求：發出去的 QR Code 改題目不用重印！',
+  sub: '永久固定分享代碼 ＋ 網頁雙模式分享（純網頁 vs. 防弊測驗）＋ 免進編輯器 PDF',
+  notes: '老師印了一疊講義給學生，發下去才發現第 3 題有錯字！在一般網站重新分享會換一個新網址，但本系統採用「永久固定連結」：你在資源庫改好題目後重按一次分享，雲端直接覆寫新版，原本印出去的 QR Code 完全不用改！而且網頁教材卡片還貼心分成「🌐 純網頁（免填身分輕鬆讀）」和「🔗 學生測驗（防弊與收卷）」兩種按鈕！',
+  html: `
+    <div class="step-chain">
+      <div class="step-box"><span class="step-num">1</span><b>編輯資源庫題目</b><br><span style="color:#64748b;font-size:15.5px;">隨時修正錯字或換題</span></div>
+      <div class="step-arr">➔</div>
+      <div class="step-box"><span class="step-num">2</span><b>重按 🔗 分享連結</b><br><span style="color:#64748b;font-size:15.5px;">自動壓縮覆寫雲端版</span></div>
+      <div class="step-arr">➔</div>
+      <div class="step-box"><span class="step-num">3</span><b>網址與 QR 不變</b><br><span style="color:#64748b;font-size:15.5px;">原印出講義免重印</span></div>
+      <div class="step-arr">➔</div>
+      <div class="step-box" style="background:#eff6ff;"><span class="step-num">4</span><b>匯聚同一繳交匣</b><br><span style="color:#1e40af;font-size:15.5px;">各班成績集中管理</span></div>
+    </div>
+    <div class="cols-2">
+      <div class="card green">
+        <h3>🌐 網頁教材雙分享鈕 × 純淨模式</h3>
+        <ul style="font-size:18px;">
+          <li><b>🌐 純網頁連結</b>：免填班級座號、無防弊，適合回家看講義或闖關！</li>
+          <li><b>🔗 測驗分享連結</b>：依設定啟動身分登入、防弊監考與成績上傳。</li>
+          <li><b>多題合集分享</b>：勾選多道主題練習打包成單一短網址，左右箭頭刷題！</li>
+        </ul>
+      </div>
+      <div class="card blue">
+        <h3>📄 靜態與經典教材：PDF / WEB 雙 QR</h3>
+        <ul style="font-size:18px;">
+          <li><b>📄 PDF 連結（免進編輯器）</b>：掃碼後自動合成高畫質全彩 PDF 直接下載！</li>
+          <li><b>🖼️ 複製 QR Code 圖片</b>：一鍵複製貼入 Word 或聯絡簿，免登入掃碼即用。</li>
+        </ul>
+      </div>
+    </div>
+  `
+});
+
+addSlide({
+  act: '第六幕｜分享、共備與永續生態',
+  tag: { type: 'need', text: '👥 團隊共備' },
+  title: '資源不散落 USB，校內科內共同備課超輕鬆',
+  sub: '我的資源庫（含教材版面專區＆最愛捷徑）＋ 經典 15 類 ＋ 公共大廳與 6 碼私密社群',
+  notes: '全校同科老師或自己班級想交流講義與題目怎麼辦？左邊「我的資源庫」幫你收好靜態題、動態題、教學動畫、網頁測驗，最底下還有獨立的「🎨 教材版面專區」與「⭐ 我的最愛捷徑」；放進畫布時資源庫會自動縮小成底部橘色膠囊，隨時展開繼續取題！登入後還能到「公共大廳」或用 6 碼代碼建「私密社群」共同備課！',
+  html: `
+    <div class="cols-2">
+      <div class="stack">
+        <div class="card teal">
+          <h3>📚 我的資源庫 ＋ 🎨 版面專區</h3>
+          <ul style="font-size:17.5px;">
+            <li><b>全類型收錄</b>：靜態、動態、動畫、網頁（支援 <code>⚡快速暫存</code> 與 <code>💡題文圖分離</code>）。</li>
+            <li><b>教材版面專區</b>：管理自建版面與 <b>⭐我的最愛捷徑</b>，一鍵 <code>⚡製作教材</code>。</li>
+            <li><b>➖ 縮小對照畫布</b>：放入畫布時自動縮小至底部橘色返回列！</li>
+          </ul>
+        </div>
+        <div class="card purple">
+          <h3>🌍 公共大廳 ＆ 👥 私密社群（6碼）</h3>
+          <ul style="font-size:17.5px;">
+            <li><b>經典教材 15 類</b>：列印(8類)＋網頁(7類)，空格＝AND 檢索。</li>
+            <li><b>公共大廳與私密社群</b>：6 碼代碼建科內/班級社群，討論可寫公式＋附多頁畫布！</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ui-win">
+        <div class="ui-bar purple"><span>📚 我的資源庫 &amp; 🌍 社群共備</span><span>➖縮小 ✕</span></div>
+        <div class="ui-body" style="gap:8px;">
+          <div style="display:grid; grid-template-columns:158px 1fr; gap:8px; flex:1;">
+            <div style="background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:7px; font-size:15px; display:flex; flex-direction:column; gap:5px;">
+              <b style="color:#475569;">📂 資源分類</b>
+              <div style="background:#3498db;color:#fff;padding:3px 6px;border-radius:4px;font-weight:bold;">未分類 (12)</div>
+              <div style="padding:3px 6px;">精靈排版 (8)</div>
+              <div style="background:linear-gradient(135deg,#d35400,#8e44ad);color:#fff;padding:4px 6px;border-radius:4px;font-weight:bold;margin-top:4px;">🎨 版面專區</div>
+              <div style="border-left:3px solid #f39c12;background:#fffaf5;padding:3px 6px;">⭐ 我的最愛</div>
+              <div style="border-left:3px solid #16a085;background:#fffaf5;padding:3px 6px;">📄 列印版面</div>
+              <div style="border-left:3px solid #2980b9;background:#fffaf5;padding:3px 6px;">🌐 網頁版面</div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:7px;">
+              <div style="background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:9px; font-size:15.5px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <b>🌐 八上畢氏定理評量</b>
+                  <span class="pill-btn" style="background:#34495e;color:#fff;">網頁測驗</span>
+                </div>
+                <div style="display:flex; gap:4px; margin-top:7px; flex-wrap:wrap;">
+                  <span class="pill-btn teal" style="background:#16a085;color:#fff;">🏛️送審</span>
+                  <span class="pill-btn green">💡解答</span>
+                  <span class="pill-btn purple">📥繳交匣</span>
+                  <span class="pill-btn blue">🌐純網頁</span>
+                  <span class="pill-btn orange">🔗防弊</span>
+                </div>
+              </div>
+              <div style="background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:10px; font-size:16px; flex:1; line-height:1.45;">
+                <b style="color:#5b21b6;">🌍 公共大廳／私密社群貼文：</b><br>
+                預覽多頁分享包、點讚推推、數學式回覆討論，一鍵「📥 存入資料庫」或「🖼️ 放入畫布」！
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `
+});
+
+addSlide({
+  act: '第六幕｜分享、共備與永續生態',
+  tag: { type: 'eco', text: '🛡️ 安心與獎勵' },
+  title: '安心守護 × 永續共創：自動備份、雲端同步與送審賺點數',
+  sub: '不怕當機、不怕換電腦，更不怕沒有 AI 點數——好教材越分享越好用！',
+  notes: '這頁給老師最大的安心感：編輯到一半停電或當機，有 30 秒自動快照和 50 步復原；換電腦只要登入 Google 帳號就智慧雙向同步（存放在你自己 Google 雲端硬碟的隱藏專屬空間，安全不外洩），還有下載失敗鎖死上傳防覆蓋保護！最後再次提醒：送審優秀教材就能獲得免費 AI 點數！',
+  html: `
+    <div class="cols-3">
+      <div class="card amber">
+        <h3>📸 30 秒自動快照</h3>
+        <ul style="font-size:18px;">
+          <li>提供 <b>50 步復原／重做</b>。</li>
+          <li><b>閒置滿 30 秒</b>且有變動自動存檔，每專案留最新 <b>5 筆</b>快照。</li>
+          <li>點 <code>📸 ▼</code> 隨時挑選歷史時間點一鍵還原！</li>
+        </ul>
+      </div>
+      <div class="card blue">
+        <h3>☁️ Google 雙向同步</h3>
+        <ul style="font-size:18px;">
+          <li>存於<b>個人 Google 雲端隱藏空間</b>，隱私 100% 歸你。</li>
+          <li><b>智慧合併＋續期</b>：自動去重；逾時一鍵續期，離開未同步會提醒。</li>
+          <li><b>防覆蓋鎖</b>：下載失敗自動鎖死上傳，絕不蓋掉雲端舊檔！</li>
+        </ul>
+      </div>
+      <div class="card green" style="border-width:2px;">
+        <h3>🎁 送審賺免費 AI 點數</h3>
+        <ul style="font-size:18px;">
+          <li>資源庫自製教材點「<b>🏛️ 送審</b>」（動畫、練習、魔王、經典、版面皆可）。</li>
+          <li>通過上架即贈<b>系統 AI 免費額度</b>！</li>
+          <li>審核結果與點數通知直達右上「<b>📬 訊息匣</b>」。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tip-banner" style="text-align:center;">
+      💡 使用有問題或想許願新功能？點頂部「<b>意見回饋</b>」，附圖與數學式對話串直達開發團隊！
+    </div>
+  `
+});
+
+addSlide({
+  act: '第六幕｜分享、共備與永續生態',
+  tag: { type: 'need', text: '🧭 零門檻上手' },
+  title: '第一次打開也不迷路：內建隨身教練與貼心輔助',
+  sub: '動態游標語音導覽 ＋ 跨庫萬能搜尋 ＋ F1 區域即時說明 ＋ 觸控鍵盤與護眼模式',
+  notes: '很多老師擔心功能這麼豐富會不會很難學？我們把說明書做進介面裡了！頂部「🔍 搜尋功能」不只找得到鏡像、中垂線，連「畢氏定理動畫、公式庫、經典教材」都能直接打關鍵字一鍵跳轉啟動！滑鼠停在畫布哪一區按 F1 就彈出該區教學，還有動態游標帶著語音一步步演繹給你看！',
+  html: `
+    <div class="cols-4">
+      <div class="card blue">
+        <h3>🧭 雙導覽＋15場景</h3>
+        <p style="margin:0; font-size:19.5px;"><b>1分鐘聚光燈</b>（15場景）＋<b>游標語音導覽</b>（5段調速、勾選隱藏已學會，<code>△ABC</code> 念「三角形 ABC」）。</p>
+      </div>
+      <div class="card amber">
+        <h3>🔍 萬能搜尋＋F1</h3>
+        <p style="margin:0; font-size:19.5px;">搜尋列一鍵檢索<b>工具、公式、動畫、練習與經典教材</b>！停在任一區按 <span class="kbd">F1</span> 即跳教學。</p>
+      </div>
+      <div class="card purple">
+        <h3>🕹️ 平板觸控友善</h3>
+        <p style="margin:0; font-size:19.5px;">長按 0.6s＝右鍵、雙指＝縮放。開啟「<b>⌨️ 觸控鍵盤</b>」可微調方向、切功能鍵與積木±1！</p>
+      </div>
+      <div class="card teal">
+        <h3>🌓 護眼與 📖 手冊</h3>
+        <p style="margin:0; font-size:19.5px;">「☀️/🌙」切換深／淺色護眼介面（畫布維持白紙）；隨時點「<b>📖 使用手冊</b>」查全圖解！</p>
+      </div>
+    </div>
+    <div class="card" style="flex:none; padding:11px 16px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:18.5px;">
+        <b>⌨️ 常用熱鍵：</b>
+        <span><span class="kbd">Home</span>/<span class="kbd">H</span> 首頁</span>
+        <span><span class="kbd">Alt</span> 提示窗</span>
+        <span><span class="kbd">Space</span> 切樣式/線框/燈火</span>
+        <span><span class="kbd">Ctrl+G</span> 群組 / <span class="kbd">Ctrl+Z</span> 復原</span>
+        <span><span class="kbd">Del</span> 刪除</span>
+      </div>
+    </div>
+  `
+});
+
+addSlide({
+  act: '第六幕｜分享、共備與永續生態',
+  isCover: true,
+  title: '結語與研習實作邀請',
+  notes: '最後邀請現場老師花 3 分鐘實際操作一遍！步驟一：從首頁進「⚡ 快速教材生成」複製提示語給免費的 Gemini 或 ChatGPT；步驟二：貼回看看即時預覽，試試「🛠️ 視覺快編」拖曳物件或貼一張插圖去白底；步驟三：點一下匯出 Word 或產生 QR Code，感受從零到完稿只要三分鐘的效率！',
+  html: `
+    <div>
+      <span class="cover-badge">🚀 研習現場實作體驗｜現在就試試看！</span>
+      <h1 class="cover-h1">3 分鐘，做出你的第一份智慧教材！</h1>
+      <p class="cover-desc">不需要付費訂閱、不需要背指令、不需要學排版軟體。<br>從今天的下一堂課開始，把時間留給思考與陪伴學生。</p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px;">
+      <div style="background:rgba(255,255,255,0.12); border:1.5px solid #fde047; border-radius:16px; padding:22px;">
+        <div style="font-size:17px; font-weight:900; color:#fde047; margin-bottom:6px;">STEP 1｜零門檻起步</div>
+        <div style="font-size:23px; font-weight:900; margin-bottom:8px;">⚡ 開啟「快速教材生成」</div>
+        <div style="font-size:18.5px; color:#e2e8f0; line-height:1.5;">選好學科與講義/試卷，填一句需求，複製提示語貼給免費 Gemini！</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.12); border:1.5px solid #38bdf8; border-radius:16px; padding:22px;">
+        <div style="font-size:17px; font-weight:900; color:#7dd3fc; margin-bottom:6px;">STEP 2｜自由微調編輯</div>
+        <div style="font-size:23px; font-weight:900; margin-bottom:8px;">🛠️ 貼回預覽與視覺快編</div>
+        <div style="font-size:18.5px; color:#e2e8f0; line-height:1.5;">試著拖動卡片、藍點縮放、貼圖自動去白底，或加上精準幾何圖！</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.12); border:1.5px solid #34d399; border-radius:16px; padding:22px;">
+        <div style="font-size:17px; font-weight:900; color:#6ee7b7; margin-bottom:6px;">STEP 3｜帶進教室與分享</div>
+        <div style="font-size:23px; font-weight:900; margin-bottom:8px;">📤 匯出 Word / QR / 送審</div>
+        <div style="font-size:18.5px; color:#e2e8f0; line-height:1.5;">匯出可編輯公式 Word 檔、永久不變 QR Code，或投稿送審領 AI 點數！</div>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; font-size:17.5px; color:#bae6fd; border-top:1px solid rgba(255,255,255,0.2); padding-top:14px;">
+      <span>📖 完整功能細節請隨時點擊系統右上角「📖 使用手冊」</span>
+      <span style="font-weight:900; color:#fde047;">感謝聆聽・歡迎交流與指導！</span>
+    </div>
+  `
+});
+// ══════════════════════════════════════════════════
+// 簡報播放器核心引擎
+// ══════════════════════════════════════════════════
+let currentIdx = 0;
+
+function renderPresentation() {
+  const scaler = document.getElementById('slide-scaler');
+  const jumpSel = document.getElementById('slide-jump-select');
+  const gridContent = document.getElementById('grid-content');
+
+  let slidesHtml = '';
+  let jumpHtml = '';
+  let gridHtml = '';
+  let lastAct = '';
+
+  window.SLIDES.forEach((s, idx) => {
+    const pNum = idx + 1;
+    const activeCls = idx === currentIdx ? 'active' : '';
+    jumpHtml += `<option value="${idx}">P.${String(pNum).padStart(2,'0')}｜${s.title}</option>`;
+
+    if (s.act !== lastAct) {
+      if (lastAct !== '') gridHtml += `</div>`;
+      lastAct = s.act;
+      gridHtml += `<div class="grid-act-title">${s.act}</div><div class="grid-cards">`;
+    }
+    gridHtml += `<div class="g-card ${activeCls ? 'current' : ''}" data-gidx="${idx}" onclick="goToSlide(${idx}); toggleGrid(false);">
+      <div class="g-num">P.${String(pNum).padStart(2,'0')}</div>
+      <div class="g-title">${s.title}</div>
+    </div>`;
+
+    if (s.isCover) {
+      slidesHtml += `<section class="slide cover ${activeCls}" id="slide-${idx}">${s.html}</section>`;
+    } else {
+      const tagCls = s.tag?.type === 'pain' ? 'tag-pain' : (s.tag?.type === 'eco' ? 'tag-eco' : 'tag-need');
+      slidesHtml += `<section class="slide ${activeCls}" id="slide-${idx}">
+        <div class="s-header">
+          <div>
+            <div class="s-tags">
+              <span class="tag-act">${s.act}</span>
+              ${s.tag ? `<span class="${tagCls}">${s.tag.text}</span>` : ''}
+            </div>
+            <h2 class="s-title">${s.title}</h2>
+            ${s.sub ? `<p class="s-sub">${s.sub}</p>` : ''}
+          </div>
+          <div class="s-pnum">${pNum} / ${window.SLIDES.length}</div>
+        </div>
+        <div class="s-body">${s.html}</div>
+        <div class="s-footer">
+          <span>智慧教材製作與學習系統｜教師研習簡報</span>
+          <span>${s.act}</span>
+        </div>
+      </section>`;
+    }
+  });
+  if (lastAct !== '') gridHtml += `</div>`;
+
+  scaler.innerHTML = slidesHtml;
+  jumpSel.innerHTML = jumpHtml;
+  gridContent.innerHTML = gridHtml;
+  updateSlideUI();
+  scaleStage();
+}
+
+function goToSlide(idx) {
+  currentIdx = Math.max(0, Math.min(window.SLIDES.length - 1, idx));
+  document.querySelectorAll('.slide').forEach((el, i) => el.classList.toggle('active', i === currentIdx));
+  document.querySelectorAll('.g-card').forEach((el, i) => el.classList.toggle('current', i === currentIdx));
+  updateSlideUI();
+}
+
+function stepSlide(delta) {
+  goToSlide(currentIdx + delta);
+}
+
+function updateSlideUI() {
+  const total = window.SLIDES.length;
+  const pNum = currentIdx + 1;
+  document.getElementById('page-indicator').innerText = `${pNum} / ${total}`;
+  document.getElementById('prog-fill').style.width = `${(pNum / total) * 100}%`;
+  document.getElementById('slide-jump-select').value = String(currentIdx);
+  const noteObj = window.SLIDES[currentIdx];
+  document.getElementById('notes-text').innerText = noteObj && noteObj.notes ? noteObj.notes : '（本頁無額外講者備忘稿）';
+}
+
+function jumpByProgressClick(e) {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+  goToSlide(Math.round(ratio * (window.SLIDES.length - 1)));
+}
+
+function scaleStage() {
+  const vp = document.getElementById('stage-viewport');
+  const scaler = document.getElementById('slide-scaler');
+  if (!vp || !scaler) return;
+  const pad = document.body.classList.contains('hide-chrome') ? 8 : 24;
+  const availW = Math.max(320, vp.clientWidth - pad);
+  const availH = Math.max(200, vp.clientHeight - pad);
+  const scale = Math.min(availW / 1280, availH / 720);
+  scaler.style.transform = `scale(${scale})`;
+}
+
+function toggleGrid(forceState) {
+  const ov = document.getElementById('grid-overlay');
+  const btn = document.getElementById('btn-grid');
+  const next = forceState !== undefined ? forceState : !ov.classList.contains('open');
+  ov.classList.toggle('open', next);
+  btn.classList.toggle('active', next);
+}
+
+function toggleNotes() {
+  document.body.classList.toggle('show-notes');
+  document.getElementById('btn-notes').classList.toggle('active', document.body.classList.contains('show-notes'));
+  setTimeout(scaleStage, 260);
+}
+
+function toggleChrome() {
+  document.body.classList.toggle('hide-chrome');
+  setTimeout(scaleStage, 260);
+}
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  } else {
+    document.exitFullscreen().catch(() => {});
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+  const gridOpen = document.getElementById('grid-overlay').classList.contains('open');
+  if (e.key === 'Escape') {
+    if (gridOpen) { toggleGrid(false); return; }
+    if (document.body.classList.contains('hide-chrome')) { toggleChrome(); return; }
+    return;
+  }
+  if (gridOpen) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+    e.preventDefault(); stepSlide(1);
+  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+    e.preventDefault(); stepSlide(-1);
+  } else if (e.key === 'Home') {
+    e.preventDefault(); goToSlide(0);
+  } else if (e.key === 'End') {
+    e.preventDefault(); goToSlide(window.SLIDES.length - 1);
+  } else if (e.key.toLowerCase() === 'g') {
+    toggleGrid();
+  } else if (e.key.toLowerCase() === 'n') {
+    toggleNotes();
+  } else if (e.key.toLowerCase() === 'f') {
+    toggleFullscreen();
+  } else if (e.key.toLowerCase() === 'h') {
+    toggleChrome();
+  }
+});
+
+let touchStartX = 0;
+document.addEventListener('touchstart', (e) => { if (e.touches[0]) touchStartX = e.touches[0].clientX; }, { passive: true });
+document.addEventListener('touchend', (e) => {
+  if (!e.changedTouches[0]) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(dx) > 60) stepSlide(dx < 0 ? 1 : -1);
+}, { passive: true });
+
+window.addEventListener('resize', scaleStage);
+window.addEventListener('DOMContentLoaded', renderPresentation);
+</script>
+</body>
+</html>
