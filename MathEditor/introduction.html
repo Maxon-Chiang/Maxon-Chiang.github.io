@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>告別 AI 備課卡關！智慧教材製作與學習系統｜教師研習簡報 (40頁)</title>
+<title>告別 AI 備課卡關！智慧教材製作與學習系統｜教師研習簡報 (41頁)</title>
 <style>
   :root {
     --bg-cinema: #0f172a;
@@ -286,7 +286,7 @@
 
 <div class="grid-overlay" id="grid-overlay">
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-    <h2 style="margin:0; color:#fde047; font-size:22px;">🗂️ 全套 40 頁簡報架構總覽（點擊任一頁立即跳轉）</h2>
+    <h2 style="margin:0; color:#fde047; font-size:22px;">🗂️ 全套 41 頁簡報架構總覽（點擊任一頁立即跳轉）</h2>
     <button class="tb-btn" onclick="toggleGrid()" style="background:#e11d48; border-color:#fb7185;">✕ 關閉總覽 (Esc)</button>
   </div>
   <div id="grid-content"></div>
@@ -334,7 +334,7 @@ addSlide({
     </div>
     <div style="display:flex; justify-content:space-between; font-size:17.5px; color:#cbd5e1; border-top:1px solid rgba(255,255,255,0.2); padding-top:14px;">
       <span>適用對象：國小・國中・高中職 各科教師</span>
-      <span>按 → 或空白鍵開始簡報（共 40 頁）</span>
+      <span>按 → 或空白鍵開始簡報（共 41 頁）</span>
     </div>
   `
 });
@@ -397,7 +397,7 @@ addSlide({
         <tr><td><b>4. 幾何歪、跨域缺圖</b></td><td><b>幾何引擎</b>＋<b>AI作圖</b>＋<b>253+全科庫</b></td><td>國小到高中齊備，助陣素養題</td></tr>
         <tr><td><b>5. Word壞、算分累</b></td><td><b>Word原生公式</b>＋<b>13題型模板</b></td><td>雙欄考卷與可改公式一鍵完成</td></tr>
         <tr><td><b>6. 難懂、線上易作弊</b></td><td><b>動畫(嵌QR)</b>＋<b>防弊</b>＋<b>繳交匣</b></td><td>紙本掃碼看動畫；線上防弊收卷</td></tr>
-        <tr><td><b>7. 重印QR、付費門檻</b></td><td><b>固定連結</b>＋<b>免費外部AI</b>＋<b>送審點</b></td><td>改題免重印 QR；免付費全功能用</td></tr>
+        <tr><td><b>7. 重印QR、付費門檻</b></td><td><b>固定連結(含時段開關)</b>＋<b>免費AI</b>＋<b>送審點</b></td><td>改題免重印 QR；可限時段開放</td></tr>
       </tbody>
     </table>
   `
@@ -2016,6 +2016,91 @@ addSlide({
           <li><b>📄 PDF 連結（免進編輯器）</b>：掃碼後自動合成高畫質全彩 PDF 直接下載！</li>
           <li><b>🖼️ 複製 QR Code 圖片</b>：一鍵複製貼入 Word 或聯絡簿，免登入掃碼即用。</li>
         </ul>
+      </div>
+    </div>
+  `
+});
+
+addSlide({
+  act: '第六幕｜分享、共備與永續生態',
+  tag: { type: 'need', text: '⏰ 開放時段控管' },
+  title: '同一條測驗連結，何時開放作答由老師決定！',
+  sub: '分享視窗內建「手動開關 / 依時間開關」，關閉即自動同步雲端，非開放時段自動鎖定',
+  notes: '老師發了測驗連結給不同班級，不想讓還沒上課的班級提前看到題目，或是考完試想立刻關掉測驗怎麼辦？在分享連結對話框裡就能直接切換「手動開關」或「依時間開關」：手動開關就像電燈開關一樣預設開啟、點一下就關閉；依時間開關則可在月曆上點選多個日期共用一個時段，也能新增多組不同日期與時段。設定完只要直接關閉視窗（按 X 或 ESC），設定就會自動存到雲端，不用再找儲存按鈕！學生如果在非開放時段點擊連結，只會看到「此測驗尚未開放」，不會把開放時間列出來。',
+  html: `
+    <div class="cols-right-narrow">
+      <div class="ui-win">
+        <div class="ui-bar"><span>🔗 分享連結（開放作答控制）</span><span>✕</span></div>
+        <div class="ui-body" style="gap:7px;">
+          <div style="display:flex; gap:6px; align-items:center;">
+            <div style="flex:1; background:#f4ecf7; border:1px solid #8e44ad; border-radius:4px; padding:4px 8px; font-size:14.5px; font-family:monospace; color:#334155;">https://.../?s=qzhZ6KXsafoJtsxmqMEG</div>
+            <span class="pill-btn purple">📋 複製</span>
+          </div>
+          <div style="background:#fff; border:1.5px solid #cbd5e1; border-radius:8px; padding:9px; display:flex; flex-direction:column; gap:6px; flex:1;">
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:15.5px; font-weight:800;">
+              <span>🔐 開放作答控制：</span>
+              <span>○ 手動開關 &nbsp; <b style="color:#2563eb;">● 依時間開關</b></span>
+              <span style="color:#16a34a; font-size:13.5px;">✅ 已同步雲端</span>
+            </div>
+            <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:7px; display:flex; flex-direction:column; gap:5px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:15px;">
+                <b style="color:#0f766e;">⏰ 時段 1</b>
+                <span style="background:#fff; border:1px solid #cbd5e1; border-radius:4px; padding:1px 8px; font-family:monospace;">08:10 ~ 09:00</span>
+                <span class="pill-btn blue" style="padding:2px 8px; font-size:13.5px;">📅 選日期</span>
+              </div>
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <span style="background:#dbeafe; color:#1e40af; padding:1px 8px; border-radius:10px; font-size:13.5px; font-weight:800;">2026-04-20 ✕</span>
+                <span style="background:#dbeafe; color:#1e40af; padding:1px 8px; border-radius:10px; font-size:13.5px; font-weight:800;">2026-04-22 ✕</span>
+                <span style="background:#dbeafe; color:#1e40af; padding:1px 8px; border-radius:10px; font-size:13.5px; font-weight:800;">2026-04-24 ✕</span>
+              </div>
+              <div style="background:#fff; border:1px solid #cbd5e1; border-radius:5px; padding:5px 8px; font-size:12.5px;">
+                <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:4px;">
+                  <span>◀</span><span>2026 年 4 月（點選複選多個日期）</span><span>▶</span>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:3px; text-align:center; font-weight:700;">
+                  <span style="padding:2px;border:1px solid #e2e8f0;border-radius:3px;">19</span>
+                  <span style="padding:2px;background:#2563eb;color:#fff;border-radius:3px;">20</span>
+                  <span style="padding:2px;border:1px solid #e2e8f0;border-radius:3px;">21</span>
+                  <span style="padding:2px;background:#2563eb;color:#fff;border-radius:3px;">22</span>
+                  <span style="padding:2px;border:1px solid #e2e8f0;border-radius:3px;">23</span>
+                  <span style="padding:2px;background:#2563eb;color:#fff;border-radius:3px;">24</span>
+                  <span style="padding:2px;border:1px solid #e2e8f0;border-radius:3px;">25</span>
+                </div>
+              </div>
+            </div>
+            <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:6px 8px; display:flex; justify-content:space-between; align-items:center; font-size:14.5px;">
+              <span><b style="color:#0f766e;">⏰ 時段 2</b> &nbsp; 13:20 ~ 14:10</span>
+              <span style="background:#dbeafe; color:#1e40af; padding:1px 8px; border-radius:10px; font-size:13.5px; font-weight:800;">2026-04-21 ✕</span>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:5px 10px;">
+            <span style="font-size:14.5px; color:#64748b; font-weight:700;">QR Code 固定不變</span>
+            <span class="pill-btn green">🖼️ 複製 QR Code 圖片</span>
+          </div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card blue" style="padding:11px 14px;">
+          <h3>🎛️ 手動／依時間 雙模式控管</h3>
+          <ul style="font-size:17.5px;">
+            <li><b>手動開關（預設開）</b>：一鍵 Toggle 切換開或關，隨堂測驗考完秒鎖！</li>
+            <li><b>依時間開關</b>：單一時段可點選<b>多個日期</b>，也能新增<b>多組不同日期時段</b>（如跨班分流）。</li>
+          </ul>
+        </div>
+        <div class="card green" style="padding:11px 14px;">
+          <h3>☁️ 關閉視窗即自動存雲端</h3>
+          <p style="margin:0; font-size:17.5px;">免按儲存！設定即時同步，按 <code>✕</code> 或 <span class="kbd">Esc</span> 離開即自動寫入雲端。</p>
+        </div>
+        <div class="card amber" style="padding:11px 14px;">
+          <h3>🔒 非開放時段學生端畫面</h3>
+          <div style="background:#fff; border:1.5px solid #f59e0b; border-radius:8px; padding:8px 12px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+            <div>
+              <div style="font-size:18px; font-weight:900; color:#d35400;">🔒 此測驗尚未開放</div>
+              <div style="font-size:14.5px; color:#64748b;">不列出開放時間，完全阻擋題目載入</div>
+            </div>
+            <span class="pill-btn orange">🔄 重新整理</span>
+          </div>
+        </div>
       </div>
     </div>
   `
