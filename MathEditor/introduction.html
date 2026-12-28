@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>告別 AI 備課卡關！智慧教材製作與學習系統｜教師研習簡報 (41頁)</title>
+<title>告別 AI 備課卡關！智慧教材製作與學習系統｜系統介紹簡報 (41頁)</title>
 <style>
   :root {
     --bg-cinema: #0f172a;
@@ -248,7 +248,7 @@
 
 <div class="pres-topbar">
   <div class="tb-left">
-    <span class="tb-title">📘 智慧教材製作與學習系統｜教師研習簡報</span>
+    <span class="tb-title">📘 智慧教材製作與學習系統｜系統介紹簡報</span>
     <select id="slide-jump-select" onchange="goToSlide(Number(this.value))" style="background:#1e293b; color:#fff; border:1px solid #475569; border-radius:6px; padding:3px 8px; font-size:12px; max-width:260px;"></select>
   </div>
   <div class="tb-right">
@@ -266,7 +266,7 @@
 
 <div class="notes-drawer" id="notes-drawer">
   <div class="notes-label">
-    <span>🎙️ 講者備忘稿（研習口語引導）</span>
+    <span>🎙️ 介紹備忘稿（重點導覽）</span>
     <span style="color:#94a3b8; font-weight:normal;">按 N 鍵收合</span>
   </div>
   <div class="notes-text" id="notes-text"></div>
@@ -303,10 +303,10 @@ addSlide({
   act: '序幕｜老師的共鳴',
   isCover: true,
   title: '封面：告別 AI 備課卡關！',
-  notes: '開場先問現場老師：大家用過 ChatGPT 或 Gemini 備課嗎？是不是常常覺得「聊天問問題很快，但真的要變成一張能發給學生、能印出來、能上課用的教材，還是要自己調半天」？今天這套系統，就是為了解決這個最後一哩路。',
+  notes: '許多老師用過 ChatGPT 或 Gemini 備課，常覺得「聊天問問題很快，但真的要變成一張能發給學生、能印出來、能上課用的教材，還是要自己調半天」。這套系統就是為了解決這個最後一哩路。',
   html: `
     <div>
-      <span class="cover-badge">👩‍🏫 教師研習與教學推廣簡報｜零程式門檻・免費起步</span>
+      <span class="cover-badge">👩‍🏫 系統功能介紹簡報｜零程式門檻・免費起步</span>
       <h1 class="cover-h1">告別 AI 備課卡關！<br>給老師的「智慧教材製作與學習系統」</h1>
       <p class="cover-desc">不用背指令、不怕排版亂、不用買付費軟體。<br>從出圖、編輯、跨科素材，到講義、試卷、互動測驗與批改，一站完成。</p>
     </div>
@@ -380,7 +380,7 @@ addSlide({
   tag: { type: 'need', text: '✨ 解題藍圖' },
   title: '我們的解方：把 AI 接進「專為老師打造的教學工作台」',
   sub: '不是再給你一個聊天框，而是把備課、出圖、編修、出卷、測驗、批改串成一條龍',
-  notes: '這張圖是整場研習的地圖：左邊是老師的痛點與需求，右邊告訴老師系統如何一站解決，免去在 Word、Canva、小畫家、Google 表單之間跳來跳去的痛苦。',
+  notes: '這張圖是整份介紹的地圖：左邊是老師的痛點與需求，右邊說明系統如何一站解決，免去在 Word、Canva、小畫家、Google 表單之間跳來跳去的痛苦。',
   html: `
     <table class="p-table" style="flex:1; font-size:23.5px;">
       <thead>
@@ -2250,11 +2250,11 @@ addSlide({
 addSlide({
   act: '第六幕｜分享、共備與永續生態',
   isCover: true,
-  title: '結語與研習實作邀請',
-  notes: '最後邀請現場老師花 3 分鐘實際操作一遍！步驟一：從首頁進「⚡ 快速教材生成」複製提示語給免費的 Gemini 或 ChatGPT；步驟二：貼回看看即時預覽，試試「🛠️ 視覺快編」拖曳物件或貼一張插圖去白底；步驟三：點一下匯出 Word 或產生 QR Code，感受從零到完稿只要三分鐘的效率！',
+  title: '結語與快速體驗邀請',
+  notes: '歡迎花 3 分鐘實際操作一遍！步驟一：從首頁進「⚡ 快速教材生成」複製提示語給免費的 Gemini 或 ChatGPT；步驟二：貼回看看即時預覽，試試「🛠️ 視覺快編」拖曳物件或貼一張插圖去白底；步驟三：點一下匯出 Word 或產生 QR Code，感受從零到完稿只要三分鐘的效率！',
   html: `
     <div>
-      <span class="cover-badge">🚀 研習現場實作體驗｜現在就試試看！</span>
+      <span class="cover-badge">🚀 快速實作體驗｜現在就試試看！</span>
       <h1 class="cover-h1">3 分鐘，做出你的第一份智慧教材！</h1>
       <p class="cover-desc">不需要付費訂閱、不需要背指令、不需要學排版軟體。<br>從今天的下一堂課開始，把時間留給思考與陪伴學生。</p>
     </div>
@@ -2329,7 +2329,7 @@ function renderPresentation() {
         </div>
         <div class="s-body">${s.html}</div>
         <div class="s-footer">
-          <span>智慧教材製作與學習系統｜教師研習簡報</span>
+          <span>智慧教材製作與學習系統｜系統介紹簡報</span>
           <span>${s.act}</span>
         </div>
       </section>`;
