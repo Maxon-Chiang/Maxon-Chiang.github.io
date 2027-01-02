@@ -199,7 +199,7 @@
 
 <div class="single-nav">
   <button class="tb-btn" onclick="stepPage(-1)">◀ 上一頁</button>
-  <span id="single-page-info">第 1 / 54 頁</span>
+  <span id="single-page-info">第 1 / 55 頁</span>
   <button class="tb-btn" onclick="stepPage(1)">下一頁 ▶</button>
 </div>
 
@@ -242,9 +242,9 @@ window.MANUAL_CATALOG = [
   { p: 35, ch: '第 6 章｜資源庫、經典教材、動畫與練習', title: '我的資源庫：分類管理、批次操作與版面最愛捷徑' },
   { p: 36, ch: '第 6 章｜資源庫、經典教材、動畫與練習', title: '畫布快速暫存、畫布入庫與智慧題文圖分離' },
   { p: 37, ch: '第 6 章｜資源庫、經典教材、動畫與練習', title: '經典教材專區（15 類列印/網頁教材與 PDF/WEB 連結）' },
-  { p: 38, ch: '第 6 章｜資源庫、經典教材、動畫與練習', title: '教學動畫專區（雙模式播放、速度滑桿與即時手寫批註）' },
+  { p: 38, ch: '第 6 章｜資源庫、經典教材、動畫與練習', title: '數學原理動畫專區（雙模式播放、速度滑桿與即時手寫批註）' },
   { p: 39, ch: '第 6 章｜資源庫、經典教材、動畫與練習', title: '主題練習專區（難度分級、解題輔助圖與多題合集分享）' },
-  { p: 40, ch: '第 6 章｜資源庫、經典教材、動畫與練習', title: '魔王挑戰專區與教學動畫 QR Code 講義整合' },
+  { p: 40, ch: '第 6 章｜資源庫、經典教材、動畫與練習', title: '魔王挑戰專區與數學原理動畫 QR Code 講義整合' },
   { p: 41, ch: '第 6 章｜資源庫、經典教材、動畫與練習', title: '本機專案、圖片/向量圖、Word 公式分離匯出與列印 PDF' },
   { p: 42, ch: '第 7 章｜分享連結、防弊測驗與雲端社群', title: '固定連結分享機制、QR Code 與學生專用網址參數總表' },
   { p: 43, ch: '第 7 章｜分享連結、防弊測驗與雲端社群', title: '線上測驗開放作答控制：手動開關與多日期排程' },
@@ -258,7 +258,8 @@ window.MANUAL_CATALOG = [
   { p: 51, ch: '第 8 章｜進階工具與附錄', title: '操作總速查：鍵盤組合鍵、空白鍵、滑鼠定錨、右鍵選單與參數繪圖' },
   { p: 52, ch: '第 9 章｜跨學段全科繪圖擴充', title: '國小全科專屬繪圖工具庫（34 項專屬教具＋復用組合）' },
   { p: 53, ch: '第 9 章｜跨學段全科繪圖擴充', title: '高中數學進階與 3D 空間函數曲面引擎（23 項進階圖形）' },
-  { p: 54, ch: '第 9 章｜跨學段全科繪圖擴充', title: '高中自然與社國英分科進階圖形庫（64 項進階圖形）' }
+  { p: 54, ch: '第 9 章｜跨學段全科繪圖擴充', title: '高中自然與社國英分科進階圖形庫（64 項進階圖形）' },
+  { p: 55, ch: '第 10 章｜自然模擬動畫與網頁嵌入', title: '自然模擬動畫專區：影片式播放、變因設定、字幕與網頁嵌入' }
 ];
 
 window.MANUAL_PAGES = {};
@@ -353,7 +354,7 @@ registerManualPage(2, {
       <div class="card blue">
         <h4>👨‍🏫 教師端四大核心場景</h4>
         <ul>
-          <li><b>課堂即時演示</b>：無邊界白板、手寫筆、教學動畫與即時批註。</li>
+          <li><b>課堂即時演示</b>：無邊界白板、手寫筆、數學原理動畫、自然模擬動畫與即時批註。</li>
           <li><b>講義試卷排版</b>：A4/B4/B5/A3 版面與跨頁暫存區，支援匯出 Word 與列印 PDF。</li>
           <li><b>AI 快速出題</b>：透過外部 Gemini / ChatGPT 或內建雲端服務產生結構化教材。</li>
           <li><b>線上測驗收卷</b>：一鍵生成 QR Code、開放時間控管、防弊監控、自動批改與 ZIP/CSV 匯出。</li>
@@ -418,17 +419,17 @@ registerManualPage(3, {
         <rect x="136" y="128" width="408" height="58" rx="6" fill="#fffaf5" stroke="#e67e22" stroke-width="1.2"/>
         <text x="145" y="143" fill="#d35400" font-size="10.5" font-weight="900">② 👨‍🏫 老師教材製作（支援切換：📄 列印 / 🌐 網頁）</text>
         <rect x="415" y="132" width="120" height="16" rx="8" fill="#f39c12"/><text x="475" y="143" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="800">⚡ 快速教材生成</text>
-        <text x="340" y="168" text-anchor="middle" fill="#475569" font-size="8.8" font-weight="700">觀賞動畫 ｜ 製作動畫 ｜ 主題練習 ｜ 重點整理 ｜ 講義 ｜ 出試卷 ｜ 學習單 ｜ 任務 ｜ 簡報 ｜ 🎮遊戲闖關</text>
+        <text x="340" y="168" text-anchor="middle" fill="#475569" font-size="8.2" font-weight="700">觀賞/製作數學原理動畫 ｜ 觀賞/製作自然模擬動畫 ｜ 主題練習 ｜ 重點/講義/試卷/學習單/任務/簡報 ｜ 🎮遊戲闖關</text>
         <rect x="136" y="194" width="408" height="44" rx="6" fill="#f0fdf4" stroke="#27ae60" stroke-width="1.2"/>
         <text x="145" y="209" fill="#166534" font-size="10.5" font-weight="900">③ 🧑‍🎓 學生練習與自學（重點整理模式：列印 / 網頁）</text>
-        <text x="340" y="227" text-anchor="middle" fill="#475569" font-size="8.8" font-weight="700">觀賞教學動畫 ｜ 製作教學動畫 ｜ 製作主題練習 ｜ 製作重點整理 ｜ 🎯 進入主題練習 ｜ 😈 挑戰魔王題</text>
+        <text x="340" y="227" text-anchor="middle" fill="#475569" font-size="8.3" font-weight="700">觀賞/製作數學原理動畫 ｜ 觀賞/製作自然模擬動畫 ｜ 製作主題練習/重點整理 ｜ 🎯 進入主題練習 ｜ 😈 挑戰魔王題</text>
       </svg>
       <div class="svg-cap">圖 1-2｜系統首頁版面配置與背景動態展示牆示意</div>
     </div>
     <div class="grid-3">
       <div class="card blue"><h4>🛠️ 全功能工具區</h4><p style="margin:0;">點擊標題或紫色漸層按鈕直接進入完整畫布。亦提供「識圖轉圖」「請 AI 作圖」「經典教材」「我的資源庫」與「函數繪圖」一鍵捷徑。</p></div>
       <div class="card amber"><h4>👨‍🏫 老師教材製作</h4><p style="margin:0;">右上提供<b>「📄 列印 / 🌐 網頁」</b>同步切換，點擊 10 顆快捷鈕會直接啟動 AI 精靈並帶入對應類型；另有「⚡ 快速教材生成」一頁極速版。</p></div>
-      <div class="card green"><h4>🧑‍🎓 學生練習與自學</h4><p style="margin:0;">整合自學資源入口，可直達「教學動畫庫」「主題練習專區」與「魔王挑戰專區」，也能用 AI 自建重點整理或動態題型。</p></div>
+      <div class="card green"><h4>🧑‍🎓 學生練習與自學</h4><p style="margin:0;">整合自學資源入口，可直達「數學原理動畫專區」「自然模擬動畫專區」「主題練習專區」與「魔王挑戰專區」，也能用 AI 自建教材。</p></div>
     </div>
     <div class="card">
       <h4>🌟 首頁視窗互動控制與 Google 登入橫幅</h4>
@@ -1494,7 +1495,7 @@ registerManualPage(22, {
           <text x="550" y="68" fill="#16a085">➔</text>
           <rect x="558" y="42" width="102" height="44" rx="7" fill="#16a085"/><text x="609" y="60" fill="#fff">6. 產碼與貼回</text><text x="609" y="75" fill="#d1fae5" font-size="7.8">快編/預覽/入庫</text>
         </g>
-        <text x="340" y="101" text-anchor="middle" fill="#475569" font-size="8.8">智慧跳步：選「教學動畫」自步驟 2 直跳 5 ｜ 選「主題練習 / 遊戲闖關」自步驟 3 直跳 5 ｜ 步驟 6 預覽按鈕統一為「放畫布編輯 ○覆蓋 ○疊加 ○插入」</text>
+        <text x="340" y="101" text-anchor="middle" fill="#475569" font-size="8.2">學科連動與跳步：選「數學原理動畫」鎖定數學(步驟2→5) ｜ 選「自然模擬動畫」排除數學(步驟3設0~3變因與字幕→5) ｜ 主題練習/遊戲(步驟3→5)</text>
       </svg>
       <div class="svg-cap">圖 4-1｜AI 教材製作精靈 6 步驟與角色捷徑跳轉圖（步驟 4 含講義/學習單/試卷/任務「附加完整詳解頁」）</div>
     </div>
@@ -1555,7 +1556,8 @@ registerManualPage(23, {
           <li><b>📄 靜態列印教材</b>：即時開啟分頁預覽，可單頁／全頁入庫、取代或加入畫布。</li>
           <li><b>🌐 互動網頁教材</b>：自動切換預覽網頁、🛠️ 視覺快編與儲存至資源庫。</li>
           <li><b>🎮 遊戲闖關題庫</b>：<b>自動封裝編譯</b>為完整可玩的 3D 遊戲闖關網頁！</li>
-          <li><b>⚡ 動態題型 / 🎬 教學動畫</b>：直接辨識腳本內容，跳出預覽測試與儲存分享。</li>
+          <li><b>⚡ 動態題型 / 🎬 數學原理動畫 / 🔬 自然模擬動畫</b>：自動辨識腳本類型，開啟對應播放器預覽測試、自動擷取縮圖並儲存分享。</li>
+          <li><b>🌐 網頁教材預留模擬動畫框</b>：於精靈步驟 4 或快速生成網頁模式勾選「<code>🎞️ 預留自然模擬動畫框</code>」，AI 會自動留出可於快編器綁定的動畫框。</li>
         </ul>
       </div>
     </div>
@@ -1696,7 +1698,7 @@ registerManualPage(27, {
       <svg viewBox="0 0 680 120">
         <rect x="8" y="8" width="664" height="104" rx="8" fill="#1e293b"/>
         <rect x="14" y="14" width="652" height="28" rx="5" fill="#0f172a" stroke="#475569"/>
-        <text x="340" y="32" text-anchor="middle" fill="#f8fafc" font-size="8.6" font-weight="700">🛠️ [狀態：元素選取] ↩復原 ｜ ◀[1.第1頁▼]▶ ｜ ⬆選取外框 ｜ [🎯佔位框(N)▼] ｜ 🖼️+佔位框 ｜ 寬/高/字體/內距/圖層/排序 ▲▼ ｜ 📄複製 🗑️</text>
+        <text x="340" y="32" text-anchor="middle" fill="#f8fafc" font-size="8.2" font-weight="700">🛠️ [狀態：元素選取] ↩復原 ｜ ◀[1.第1頁▼]▶ ｜ ⬆外框 ｜ [🎯佔位框▼] ｜ 🖼️+佔位框 ｜ 🎞️+動畫框 ｜ 寬/高/字體/內距/圖層/排序 ▲▼ ｜ 📄複製 🗑️</text>
         <rect x="14" y="48" width="652" height="58" rx="6" fill="#e8eaed"/>
         <rect x="140" y="54" width="400" height="46" rx="6" fill="#fff" stroke="#7c3aed" stroke-width="2.5"/>
         <text x="340" y="76" text-anchor="middle" fill="#1e293b" font-size="10.5" font-weight="800">可點選拖曳的網頁卡片或圖形內部子元件／文字</text>
@@ -1722,6 +1724,7 @@ registerManualPage(27, {
           <li><b>自動偵測分頁</b>：自動識別講義分頁、投影片、測驗題目頁與官方解答頁，並提供「<b>📜 全部頁面攤開</b>」總覽模式。</li>
           <li><b>從預覽器一鍵切換</b>：在全螢幕網頁預覽列按「<b>🛠️ 切換至視覺快編</b>」，會自動同步並跳至您正在看的那一頁！</li>
           <li><b>SVG 數學式自動救援</b>：載入時自動將圖形文字內未正確渲染的 <code>$...$</code> 轉為標準上下標格式；雙擊圖形文字改寫時亦支援 <code>^</code>/<code>_</code> 快捷語法！</li>
+          <li><b>🎞️+ 自然模擬動畫框嵌入（詳見 P.55）</b>：新增或點選動畫框時浮出專屬列（<b>📂 從專區挑選 / 📋 複製咒語 / 📥 貼上代碼 / ☑ 顯示字幕 / 🔄 還原空框</b>），整塊保護可拖曳並用藍點設定範圍框大小，直接沿用建立時的控制變因設定。</li>
         </ul>
       </div>
     </div>
@@ -2171,10 +2174,10 @@ registerManualPage(37, {
   `
 });
 
-// ── P.38 教學動畫專區 ──
+// ── P.38 數學原理動畫專區 ──
 registerManualPage(38, {
   html: `
-    <p class="pg-lead">「<b>🎬 教學動畫專區</b>」將幾何定理與函數性質化為可互動動態演示，上課投影時能即時<b>暫停、調速、收合字幕、手寫批註並將定格畫面直接放回主畫布</b>。</p>
+    <p class="pg-lead">「<b>🎬 數學原理動畫專區</b>」專為數學幾何定理、尺規作圖與代數公式推導打造，上課投影時能即時<b>暫停、調速、拖曳控制點、收合字幕、手寫批註並將定格畫面直接放回主畫布</b>。（若需物理／化學／生物／地科／地理等自然現象影片式模擬，請見 <b>P.55 自然模擬動畫專區</b>）</p>
     <div class="svg-frame">
       <svg viewBox="0 0 680 170">
         <rect x="8" y="8" width="664" height="154" rx="10" fill="#1e272e"/>
@@ -2194,7 +2197,7 @@ registerManualPage(38, {
         <rect x="86" y="130" width="508" height="24" rx="12" fill="rgba(44,62,80,0.95)" stroke="#8e44ad" stroke-width="1.8"/>
         <text x="340" y="146" text-anchor="middle" fill="#fff" font-size="8.8" font-weight="700">⏮重置 ｜ ⏸暫停 ｜ 🔗分享 ｜ ✏️批註 ｜ 🖱️選取 ｜ [橘色▼] ｜ 🗑️刪除 ｜ 📥放入畫布 ｜ ✖結束</text>
       </svg>
-      <div class="svg-cap">圖 6-3｜教學動畫全螢幕演示介面配置（字幕說明框、速度滑桿與底部控制列）</div>
+      <div class="svg-cap">圖 6-3｜數學原理動畫全螢幕演示介面配置（字幕說明框、速度滑桿與底部控制列）</div>
     </div>
     <div class="grid-2">
       <div class="card purple">
@@ -2295,9 +2298,9 @@ registerManualPage(40, {
       <div class="svg-cap">圖 6-5｜整頁簡報播放模式精簡懸浮工具列</div>
     </div>
     <div class="card green">
-      <h4>🎬 講義整合「動畫 QR Code」與視窗縮小停靠列</h4>
+      <h4>🎬 講義整合「數學原理動畫 QR Code」與視窗縮小停靠列</h4>
       <ul>
-        <li>在排版模式左側欄點擊「<code>🎬 動畫QR</code>」開啟挑選器，即可將指定教學動畫的專屬 QR Code 直接插入紙本講義或學習單角落，學生回家掃碼就能重看動態推導！</li>
+        <li>在排版模式左側欄點擊「<code>🎬 動畫QR</code>」開啟挑選器，即可將指定數學原理動畫的專屬 QR Code 直接插入紙本講義或學習單角落，學生回家掃碼就能重看動態推導！</li>
         <li>在瀏覽經典教材或我的資源庫時，可點右上角「<code>➖ 縮小</code>」把彈窗暫時收折至底部的<b>橘色膠囊停靠列</b>，邊看畫布邊對照教材內容。</li>
       </ul>
     </div>
@@ -2373,7 +2376,8 @@ registerManualPage(42, {
       <tbody>
         <tr><td><code>?s=分享代碼</code></td><td><b>學生專用端</b></td><td>開啟教師分享的線上測驗、互動教材、3D 遊戲或單/多題主題練習。自動隱藏所有編輯工具列、檢查開放開關／時段並停用數據追蹤。</td></tr>
         <tr><td><code>?sys=教材代碼</code></td><td><b>系統精選端</b></td><td>直接開啟系統雲端經典教材或主題練習（免登入、免入庫，適合貼在聯絡簿或班級群組）。</td></tr>
-        <tr><td><code>?anim=動畫代碼</code></td><td><b>動畫播放端</b></td><td>直接全螢幕播放指定教學動畫演示，支援速度滑桿、暫停與拖拉控制點。</td></tr>
+        <tr><td><code>?anim=動畫代碼</code></td><td><b>數學動畫端</b></td><td>直接全螢幕播放指定數學原理動畫演示，支援速度滑桿、暫停與拖拉控制點。</td></tr>
+        <tr><td><code>?sim=動畫代碼</code></td><td><b>自然模擬端</b></td><td>直接進入純淨影片式自然模擬播放器（或 <code>?sys=ID&amp;mode=sim</code>），支援進度條拖曳、關鍵幀跳轉、調速、同步字幕與變因控制。</td></tr>
         <tr><td><code>?share=包裹代碼</code></td><td><b>素材匯入端</b></td><td>開啟資源交換分享包；若未登入會自動暫存待登入完成後立即接收。</td></tr>
         <tr><td><code>?export_scores=…</code></td><td><b>成績彙整端</b></td><td>教師端快速匯出或檢視指定測驗代碼的成績資料。</td></tr>
         <tr><td><code>?pdf=1</code> / <code>?pure=1</code></td><td><b>顯示旗標</b></td><td>經典教材專屬參數：產生「📄 PDF 直接下載連結」或「🌐 純網頁檢視連結」。</td></tr>
@@ -2462,7 +2466,7 @@ registerManualPage(43, {
         <h4>🔒 學生端隱私保護與適用範圍</h4>
         <ul>
           <li><b>不洩漏開放時間</b>：非開放時段內學生只會看到「<b>此測驗尚未開放</b>」提示與「🔄 重新整理」按鈕，<b>不會列出具體開放日期與時間</b>。</li>
-          <li><b>適用連結類型</b>：適用於「我的資源庫」產生之 <code>?s=</code> 連結（HTML 線上測驗／純網頁連結、動態題型單題或多題合集、自製教學動畫）。</li>
+          <li><b>適用連結類型</b>：適用於「我的資源庫」產生之 <code>?s=</code> 連結（HTML 線上測驗／純網頁連結、動態題型單題或多題合集、自製數學原理／自然模擬動畫）。</li>
           <li><b>不顯示情況</b>：系統精選（<code>?sys=</code>）、PDF 直接下載（<code>?pdf=1</code>）與靜態交換包（<code>?share=</code>）不顯示此區塊。</li>
         </ul>
       </div>
@@ -2811,9 +2815,9 @@ registerManualPage(50, {
     <div class="svg-frame">
       <svg viewBox="0 0 680 76">
         <rect x="8" y="8" width="664" height="60" rx="8" fill="#1e293b"/>
-        <text x="340" y="31" text-anchor="middle" fill="#fde047" font-size="11.5" font-weight="900">全系統 9 大篇章快速檢索索引</text>
-        <text x="340" y="51" text-anchor="middle" fill="#e2e8f0" font-size="9.5">Ch.1 總覽與介面 (P.1–6) ｜ Ch.2 幾何繪圖與作圖 (P.7–15) ｜ Ch.3 全科素材與 AI 識圖 (P.16–21) ｜ Ch.4 AI 精靈與版面 (P.22–29)</text>
-        <text x="340" y="63" text-anchor="middle" fill="#bae6fd" font-size="8.9">Ch.5 3D遊戲 (P.30–34) ｜ Ch.6 資源庫/動畫/練習/I/O (P.35–41) ｜ Ch.7 分享/開放控制/防弊/雲端/社群 (P.42–48) ｜ Ch.8 導覽/速查 (P.49–51) ｜ Ch.9 國小/高中圖形與3D函數 (P.52–54)</text>
+        <text x="340" y="31" text-anchor="middle" fill="#fde047" font-size="11.5" font-weight="900">全系統 10 大篇章快速檢索索引</text>
+        <text x="340" y="50" text-anchor="middle" fill="#e2e8f0" font-size="9.1">Ch.1 總覽與介面 (P.1–6) ｜ Ch.2 幾何繪圖與作圖 (P.7–15) ｜ Ch.3 全科素材與 AI 識圖 (P.16–21) ｜ Ch.4 AI 精靈與版面 (P.22–29) ｜ Ch.5 3D遊戲 (P.30–34)</text>
+        <text x="340" y="63" text-anchor="middle" fill="#bae6fd" font-size="8.6">Ch.6 資源庫/數學原理動畫/練習/I/O (P.35–41) ｜ Ch.7 分享/開放/防弊/雲端/社群 (P.42–48) ｜ Ch.8 導覽/速查 (P.49–51) ｜ Ch.9 國小/高中擴充 (P.52–54) ｜ Ch.10 自然模擬動畫 (P.55)</text>
       </svg>
     </div>
   `
@@ -3128,6 +3132,64 @@ registerManualPage(54, {
       </div>
     </div>
     <div class="tip-box"><b>💡 統計說明：</b>高中公民與高中地理共用「洛倫茲曲線」，故本頁共含 <b>64 項唯一高中非數學專屬圖形</b>（16+12+10+8+5+3+5+3+2）；加上高中數學 22 項與 3D 空間曲面，高中專屬圖形合計 <b>87 項</b>。</div>
+  `
+});
+
+// ── P.55 自然模擬動畫專區與網頁教材內嵌 ──
+registerManualPage(55, {
+  html: `
+    <p class="pg-lead">「<b>🔬 自然模擬動畫專區</b>」專為自然科學（生物／物理／化學／地科）與地理等非數學動態現象設計，採用<b>影片式播放器</b>（預設靜止於 0 秒不自動播放），支援拖拉進度條精準倒帶、關鍵幀跳轉、建立時自訂 0～3 個控制變因、獨立同步字幕，並可<b>直接嵌入 HTML 網頁教材的指定範圍框內</b>！</p>
+    <div class="svg-frame">
+      <svg viewBox="0 0 680 170">
+        <rect x="10" y="8" width="405" height="154" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+        <rect x="10" y="8" width="405" height="24" rx="10" fill="#0f766e"/>
+        <text x="22" y="24" fill="#fff" font-size="10.2" font-weight="900">🔬 自然模擬動畫播放器（同層獨立實例，支援 SVG / Canvas）</text>
+        <rect x="386" y="37" width="22" height="20" rx="4" fill="#f1f5f9" stroke="#94a3b8"/><text x="397" y="51" text-anchor="middle" fill="#334155" font-size="11" font-weight="900">⛶</text>
+        <text x="212" y="68" text-anchor="middle" fill="#0f766e" font-size="12.5" font-weight="900">現象模擬動態舞台（可逆時間函數渲染）</text>
+        <text x="212" y="84" text-anchor="middle" fill="#64748b" font-size="8.6">拖曳時間軸或於暫停中調整變因，立即精準重繪該瞬間畫面</text>
+        <rect x="12" y="92" width="401" height="20" fill="#f0f9ff" stroke="#bae6fd"/>
+        <text x="212" y="106" text-anchor="middle" fill="#0c4a6e" font-size="9" font-weight="800">💬 同步字幕列（獨立於 3 項變因，支援 $LaTeX$ 並由介面開關溝通）</text>
+        <rect x="12" y="112" width="401" height="22" fill="#f8fafc" stroke="#e2e8f0"/>
+        <text x="212" y="126" text-anchor="middle" fill="#1e293b" font-size="8.6" font-weight="700">🎛️ 變因控制列（建立時指定 0～3 項）：🎚️拉Bar ｜ 🔘單選鈕 ｜ ☑️勾選框 ｜ 📋下拉選單</text>
+        <rect x="12" y="134" width="401" height="26" rx="0 0 8 8" fill="#1e293b"/>
+        <text x="26" y="151" fill="#fff" font-size="9.5" font-weight="800">▶ ⏮</text>
+        <line x1="68" y1="147" x2="265" y2="147" stroke="#14b8a6" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="80" cy="147" r="4" fill="#facc15" stroke="#0f172a"/><circle cx="155" cy="147" r="4" fill="#facc15" stroke="#0f172a"/><circle cx="230" cy="147" r="4" fill="#facc15" stroke="#0f172a"/>
+        <text x="342" y="151" text-anchor="middle" fill="#fde047" font-size="8.5" font-weight="700">00:04.2/00:12.0 [1.0x▼] 🔁</text>
+
+        <text x="430" y="90" text-anchor="middle" fill="#0d9488" font-size="16" font-weight="900">➔</text>
+
+        <rect x="446" y="8" width="224" height="154" rx="10" fill="#f0fdfa" stroke="#0284c7" stroke-width="1.6"/>
+        <text x="558" y="28" text-anchor="middle" fill="#0369a1" font-size="10.8" font-weight="900">🌐 HTML 視覺快編嵌入流程</text>
+        <g font-size="8.6" font-weight="700" fill="#1e293b">
+          <rect x="458" y="38" width="200" height="24" rx="5" fill="#fff" stroke="#38bdf8"/><text x="466" y="54">1. 點「🎞️+ 動畫框」或 AI 預留框</text>
+          <rect x="458" y="68" width="200" height="24" rx="5" fill="#fff" stroke="#0d9488"/><text x="466" y="84">2.「📂 從專區挑選」或「📥 貼上代碼」</text>
+          <rect x="458" y="98" width="200" height="24" rx="5" fill="#fff" stroke="#f59e0b"/><text x="466" y="114">3. 拖曳藍點調範圍框・勾選「顯示字幕」</text>
+          <rect x="458" y="128" width="200" height="24" rx="5" fill="#0f766e"/><text x="558" y="144" text-anchor="middle" fill="#fff">4. 存檔自動注入獨立播放器 (支援截圖)</text>
+        </g>
+      </svg>
+      <div class="svg-cap">圖 10-1｜自然模擬動畫影片式播放器（左・黃點為可點擊關鍵幀）與 HTML 網頁範圍框嵌入工作流（右）</div>
+    </div>
+    <div class="grid-2">
+      <div class="card green">
+        <h4>⚗️ AI 精靈建立與「控制變因」鎖定規格</h4>
+        <ul>
+          <li><b>學科自動排除數學</b>：選擇「自然模擬動畫」後自動排除數學，引導選擇自然科學、物理、化學、生物、地科、地理或其他非數學科目。</li>
+          <li><b>步驟 2 鎖定控制變因（0～3 個）</b>：由建立者明確設定變因數量（0 個即純播放）、項目名稱與控制方式（<b>拉Bar／單選鈕／勾選框／下拉選單</b>），AI 嚴格照規格產出，不任意增刪。</li>
+          <li><b>獨立同步字幕溝通</b>：同步字幕與關鍵幀於步驟 2 獨立設定（不占 3 項變因配額），透過介面與動畫程式同步溝通顯示與否。</li>
+          <li><b>條列式專區與後台列表</b>：皆內建「<b>控制變因</b>」欄位，清楚列出各變因名稱（無變因時顯示「<b>無</b>」），並支援預覽自動擷取縮圖與送審上架。</li>
+        </ul>
+      </div>
+      <div class="card blue">
+        <h4>🌐 HTML 網頁教材內嵌設計特色</h4>
+        <ul>
+          <li><b>直接沿用建立時變因</b>：在 HTML 視覺快編器綁定模擬動畫後，無須再手動勾選變因，直接忠實呈現建立時設定的變因控制列；另保留「<b>☑ 顯示字幕</b>」開關依頁面空間微調。</li>
+          <li><b>整塊物件保護</b>：快編器內將模擬動畫框視為不可拆解物件，拖曳移動與右下角藍點調整範圍框寬高絕不破壞內部圖形。</li>
+          <li><b>同層閉包引擎（非巢狀 iframe）</b>：儲存網頁時自動注入唯一輕量執行器，同頁放置多個模擬動畫互不衝突、離線與純網頁連結皆可直接播放、點 <code>⛶</code> 彈出全螢幕檢視，且<b>完整支援防弊測驗截圖</b>！</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tip-box"><b>🔗 獨立分享與資源庫管理：</b>自製的自然模擬動畫存入「我的資源庫」後，可隨時點擊卡片編輯腳本、預覽補抓縮圖、點擊 <code>🏛️ 送審</code> 投稿至系統專區，或點擊 <code>🔗</code> 產生學生專屬連結（<code>?s=</code> / <code>?sim=</code>）與 QR Code！</div>
   `
 });
 
