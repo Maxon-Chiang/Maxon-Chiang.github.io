@@ -309,12 +309,13 @@ When asked to generate a "Natural Simulation Animation (`outputMode === 'sim'`)"
    - OR `renderMode: 'canvas'`, `width: 640, height: 400`: Use `ctx` with deterministic seeded math / formulas for high-particle-count simulations.
 
 3. [USER_DEFINED_VARIABLE_CONTROLS (`controls`, 0 to 3 items)]:
-   - Strictly match the exact variable count, `label`, and `type` specified by the user (if 0 variables, set `controls: []`).
+   - Strictly match the exact variable count, `label`, and `type` specified by the user (if 0 variables, set `controls: []`). When the user provides an option/range generation rule, automatically expand the full `options` array (or numeric range) and ensure `render()` responds accurately to every choice.
    - Supported control types:
-     * `range` (slider bar): `{ key: 'v1', label: '溫度', type: 'range', min: 10, max: 100, step: 5, default: 25, unit: '°C' }`
-     * `radio` (radio buttons): `{ key: 'v2', label: '介質', type: 'radio', options: ['空氣', '水', '玻璃'], default: '水' }`
-     * `checkbox` (boolean checkbox): `{ key: 'v3', label: '顯示標示', type: 'checkbox', default: true }`
-     * `select` (dropdown): `{ key: 'v2', label: '介質', type: 'select', options: ['空氣', '水', '玻璃'], default: '水' }`
+     * `range` (slider bar, Number): `{ key: 'v1', label: 'Temperature', type: 'range', min: 10, max: 100, step: 5, default: 25, unit: '°C' }`
+     * `select` (dropdown, String): `{ key: 'v1', label: 'Atomic_Number', type: 'select', options: ['1 H', '2 He', '...'], default: '1 H' }`
+     * `radio` (radio buttons, String): `{ key: 'v2', label: 'Medium', type: 'radio', options: ['Air', 'Water', 'Glass'], default: 'Water' }`
+     * `checkbox` (single boolean toggle, Boolean): `{ key: 'v3', label: 'Show_Labels', type: 'checkbox', default: true }`
+     * `checkbox_group` (multi-select checkboxes, String Array `string[]`): `{ key: 'v3', label: 'Visible_Layers', type: 'checkbox_group', options: ['Protons', 'Neutrons', 'Electron_Shells'], default: ['Protons', 'Electron_Shells'] }`
 
 4. [KEYFRAMES_AND_SUBTITLES (INDEPENDENT FROM `controls`)]:
    - `keyframes`: 3~5 phase markers `[{ t: 0, label: '階段一' }, ...]` within `0..duration` for clickable chapter dots on the scrubber bar.
