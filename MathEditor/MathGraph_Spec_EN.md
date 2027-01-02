@@ -1,6 +1,6 @@
-# MathGraph AI Generation & Layout Specification v5.0 (Full Spec-Style Edition)
+# MathGraph AI Generation & Layout Specification v5.1 (Full Spec-Style Edition)
 
-[SYSTEM_ROLE]: MathGraph AI Engine for Dynamic Interactive Scripts (Mode A), Static Print Layouts & SVG Figures (Mode B), and Interactive SVG Teaching Animations (Mode C).
+[SYSTEM_ROLE]: MathGraph AI Engine for Dynamic Interactive Scripts (Mode A), Static Print Layouts & SVG Figures (Mode B), Interactive Math Principle Animations (Mode C), and Video-like Natural Simulation Animations (Mode D).
 [LANGUAGE_RULE]: Specification tags are in English for maximum LLM parsing precision, but ALL generated educational content, questions, options, explanations, and image prompts MUST be in **Traditional Chinese (繁體中文)** (except English language subject content).
 
 =====================================================================
@@ -234,9 +234,9 @@ When generating a `dynamic_template`, `scriptCode` must be a stringified JS Obje
 }
 
 =====================================================================
-[PART 6: MODE_C_INTERACTIVE_ANIMATION_SCRIPT_API (ANIM ENGINE)]
+[PART 6: MODE_C_MATH_PRINCIPLE_ANIMATION_SCRIPT_API (ANIM ENGINE)]
 =====================================================================
-When asked to generate a "Teaching Animation (`outputMode === 'anim'`)", output a **raw JavaScript Object `{ ... }`** directly (do NOT wrap in JSON `items` array) for `window.AnimEngine`:
+When asked to generate a "Math Principle Animation (`outputMode === 'anim'`)", output a **raw JavaScript Object `{ ... }`** directly (do NOT wrap in JSON `items` array) for `window.AnimEngine`:
 
 1. [STAGE_AND_SUBTITLE_RULES]:
    - Logical canvas size: `800 x 600` (`viewBox="0 0 800 600"`). Keep main geometry in `Y: 140 ~ 470`; reserve `Y: 550` for step sliders.
@@ -292,4 +292,65 @@ When asked to generate a "Teaching Animation (`outputMode === 'anim'`)", output 
     document.removeEventListener('touchmove', this.onMove);
     document.removeEventListener('touchend', this.onUp);
   }
+}
+
+=====================================================================
+[PART 7: MODE_D_NATURAL_SIMULATION_ANIMATION_API (SIM ENGINE)]
+=====================================================================
+When asked to generate a "Natural Simulation Animation (`outputMode === 'sim'`)" for non-math subjects (Physics, Chemistry, Biology, Earth Science, Geography, etc.), output a **raw JavaScript Object `{ ... }`** directly (do NOT wrap in JSON `items` array) for `window.SimEngine` / `window.SimPlayer`:
+
+1. [DETERMINISTIC_TIME_REVERSIBLE_RENDERING (CRITICAL)]:
+   - Define `duration` (total seconds, e.g. `10` or `12`) and `loop: true`.
+   - `render(stage, t, vars, ctx, uiState)` MUST compute the EXACT visual state purely from time `t` (`0 <= t <= duration`) and `vars`.
+   - **STRICTLY FORBIDDEN** to accumulate state across frames (e.g., NEVER write `this.x += vx` or mutate particle coordinates inside `render()`). Dragging the timeline seek bar backward/forward or changing a variable while paused MUST immediately render the exact deterministic frame for `(t, vars)`.
+
+2. [RENDER_MODES]:
+   - Default `renderMode: 'svg'`, `viewBox: '0 0 640 400'`: Build static SVG `<defs>`, gradients, background, and named elements once inside `init(stage, vars, ctx, uiState)` using `document.createElementNS('http://www.w3.org/2000/svg', ...)`, then update attributes/transforms inside `render(stage, t, vars, ctx, uiState)`.
+   - OR `renderMode: 'canvas'`, `width: 640, height: 400`: Use `ctx` with deterministic seeded math / formulas for high-particle-count simulations.
+
+3. [USER_DEFINED_VARIABLE_CONTROLS (`controls`, 0 to 3 items)]:
+   - Strictly match the exact variable count, `label`, and `type` specified by the user (if 0 variables, set `controls: []`).
+   - Supported control types:
+     * `range` (slider bar): `{ key: 'v1', label: '溫度', type: 'range', min: 10, max: 100, step: 5, default: 25, unit: '°C' }`
+     * `radio` (radio buttons): `{ key: 'v2', label: '介質', type: 'radio', options: ['空氣', '水', '玻璃'], default: '水' }`
+     * `checkbox` (boolean checkbox): `{ key: 'v3', label: '顯示標示', type: 'checkbox', default: true }`
+     * `select` (dropdown): `{ key: 'v2', label: '介質', type: 'select', options: ['空氣', '水', '玻璃'], default: '水' }`
+
+4. [KEYFRAMES_AND_SUBTITLES (INDEPENDENT FROM `controls`)]:
+   - `keyframes`: 3~5 phase markers `[{ t: 0, label: '階段一' }, ...]` within `0..duration` for clickable chapter dots on the scrubber bar.
+   - `subtitles` (`[{ start: 0, end: 4, text: '...' }, ...]`) OR `getSubtitle(t, vars)` returning concise synced explanations (supports inline `$LaTeX$` or HTML `<sup>`/`<sub>`).
+   - Subtitle visibility is controlled by the player UI and communicated via `uiState.showSubtitles` (the 5th argument to `render`); NEVER add a subtitle toggle inside `controls`.
+
+5. [COMPLETE_SIM_OBJECT_STRUCTURE]:
+{
+  id: 'sim_unique_id',
+  title: '模擬動畫標題 (如：光的折射與全反射)',
+  mainCat: '物理', // '生物' | '物理' | '化學' | '地球科學' | '地理' | '自然科學'
+  cat: '波動與光學',
+  desc: '簡短現象說明。',
+  renderMode: 'svg',
+  viewBox: '0 0 640 400',
+  duration: 10,
+  loop: true,
+  controls: [
+    { key: 'v1', label: '入射角', type: 'range', min: 0, max: 85, step: 5, default: 30, unit: '°' },
+    { key: 'v2', label: '介質', type: 'radio', options: ['水', '玻璃'], default: '水' }
+  ],
+  keyframes: [
+    { t: 0, label: '光線入射' },
+    { t: 5, label: '介面折射' },
+    { t: 8, label: '角度觀察' }
+  ],
+  getSubtitle: function(t, vars) {
+    return `目前介質為 ${vars.v2}，入射角為 $${vars.v1}^\\circ$`;
+  },
+  init: function(stage, vars, ctx, uiState) {
+    const ns = 'http://www.w3.org/2000/svg';
+    stage.innerHTML = '';
+    // Build static SVG layers and defs
+  },
+  render: function(stage, t, vars, ctx, uiState) {
+    // Pure deterministic update from (t, vars)
+  },
+  cleanup: function(stage, ctx) {}
 }
