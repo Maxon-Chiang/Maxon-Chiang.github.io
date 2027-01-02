@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>告別 AI 備課卡關！智慧教材製作與學習系統｜系統介紹簡報 (41頁)</title>
+<title>告別 AI 備課卡關！智慧教材製作與學習系統｜系統介紹簡報 (42頁)</title>
 <style>
   :root {
     --bg-cinema: #0f172a;
@@ -252,7 +252,7 @@
     <select id="slide-jump-select" onchange="goToSlide(Number(this.value))" style="background:#1e293b; color:#fff; border:1px solid #475569; border-radius:6px; padding:3px 8px; font-size:12px; max-width:260px;"></select>
   </div>
   <div class="tb-right">
-    <button class="tb-btn" id="btn-grid" onclick="toggleGrid()" title="全部 41 頁縮圖總覽 (G)">🗂️ 總覽 (G)</button>
+    <button class="tb-btn" id="btn-grid" onclick="toggleGrid()" title="全部 42 頁縮圖總覽 (G)">🗂️ 總覽 (G)</button>
     <button class="tb-btn" id="btn-notes" onclick="toggleNotes()" title="顯示/隱藏講者備忘稿 (N)">📝 備忘稿 (N)</button>
     <button class="tb-btn" onclick="toggleChrome()" title="隱藏上下工具列專心投影 (H)">👁️ 純淨投影</button>
     <button class="tb-btn" onclick="toggleFullscreen()" title="全螢幕 (F)">⛶ 全螢幕</button>
@@ -275,7 +275,7 @@
 <div class="pres-bottombar">
   <div style="display:flex; align-items:center; gap:8px;">
     <button class="tb-btn" onclick="stepSlide(-1)">◀ 上一頁</button>
-    <span id="page-indicator" style="font-weight:800; font-family:monospace; min-width:86px; text-align:center;">1 / 41</span>
+    <span id="page-indicator" style="font-weight:800; font-family:monospace; min-width:86px; text-align:center;">1 / 42</span>
     <button class="tb-btn" onclick="stepSlide(1)">下一頁 ▶</button>
   </div>
   <div class="prog-track" onclick="jumpByProgressClick(event)" title="點擊進度條快速跳頁">
@@ -286,7 +286,7 @@
 
 <div class="grid-overlay" id="grid-overlay">
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-    <h2 style="margin:0; color:#fde047; font-size:22px;">🗂️ 全套 41 頁簡報架構總覽（點擊任一頁立即跳轉）</h2>
+    <h2 style="margin:0; color:#fde047; font-size:22px;">🗂️ 全套 42 頁簡報架構總覽（點擊任一頁立即跳轉）</h2>
     <button class="tb-btn" onclick="toggleGrid()" style="background:#e11d48; border-color:#fb7185;">✕ 關閉總覽 (Esc)</button>
   </div>
   <div id="grid-content"></div>
@@ -334,7 +334,7 @@ addSlide({
     </div>
     <div style="display:flex; justify-content:space-between; font-size:17.5px; color:#cbd5e1; border-top:1px solid rgba(255,255,255,0.2); padding-top:14px;">
       <span>適用對象：國小・國中・高中職 各科教師</span>
-      <span>按 → 或空白鍵開始簡報（共 41 頁）</span>
+      <span>按 → 或空白鍵開始簡報（共 42 頁）</span>
     </div>
   `
 });
@@ -396,7 +396,7 @@ addSlide({
         <tr><td><b>3. 白底醜、舊圖黏死</b></td><td><b>佔位框去白底</b>＋<b>識圖轉圖雙軌</b></td><td>去字底圖＋獨立文字，舊圖變考題</td></tr>
         <tr><td><b>4. 幾何歪、跨域缺圖</b></td><td><b>幾何引擎</b>＋<b>AI作圖</b>＋<b>253+全科庫</b></td><td>國小到高中齊備，助陣素養題</td></tr>
         <tr><td><b>5. Word壞、算分累</b></td><td><b>Word原生公式</b>＋<b>13題型模板</b></td><td>雙欄考卷與可改公式一鍵完成</td></tr>
-        <tr><td><b>6. 難懂、線上易作弊</b></td><td><b>動畫(嵌QR)</b>＋<b>防弊</b>＋<b>繳交匣</b></td><td>紙本掃碼看動畫；線上防弊收卷</td></tr>
+        <tr><td><b>6. 難懂、線上易作弊</b></td><td><b>雙動畫(原理/自然模擬)</b>＋<b>防弊</b>＋<b>繳交匣</b></td><td>紙本掃碼、網頁直嵌模擬；線上防弊收卷</td></tr>
         <tr><td><b>7. 重印QR、付費門檻</b></td><td><b>固定連結(含時段開關)</b>＋<b>免費AI</b>＋<b>送審點</b></td><td>改題免重印 QR；可限時段開放</td></tr>
       </tbody>
     </table>
@@ -447,7 +447,8 @@ addSlide({
               <span style="background:#fdf2e9; border:1px solid #f5cba7; border-radius:12px; padding:2px 8px; font-size:15px; font-weight:800;">● 📄列印 ○ 🌐網頁</span>
             </div>
             <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:5px;">
-              <div class="pill-btn" style="justify-content:center;">🎬 動畫</div>
+              <div class="pill-btn" style="justify-content:center;">🎬 原理動畫</div>
+              <div class="pill-btn" style="background:#f0fdfa;color:#0f766e;border-color:#14b8a6;justify-content:center;">🔬 自然模擬</div>
               <div class="pill-btn" style="justify-content:center;">⚡ 練習</div>
               <div class="pill-btn" style="justify-content:center;">📑 重點</div>
               <div class="pill-btn" style="justify-content:center;">📄 講義</div>
@@ -455,13 +456,14 @@ addSlide({
               <div class="pill-btn" style="justify-content:center;">📋 學習單</div>
               <div class="pill-btn" style="justify-content:center;">🎒 任務</div>
               <div class="pill-btn" style="justify-content:center;">🖥️ 簡報</div>
-              <div class="pill-btn orange" style="grid-column:span 2;background:#fff7ed;color:#c2410c;border-color:#f97316;justify-content:center;">🎮 遊戲闖關</div>
+              <div class="pill-btn orange" style="background:#fff7ed;color:#c2410c;border-color:#f97316;justify-content:center;">🎮 遊戲闖關</div>
             </div>
           </div>
           <div style="background:#f0fdf4; border:1.5px solid #27ae60; border-radius:8px; padding:9px;">
             <div style="font-weight:900; color:#166534; font-size:17px; margin-bottom:5px;">🧑‍🎓 學生練習與自學</div>
-            <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:5px;">
-              <div class="pill-btn" style="justify-content:center;">🎬 動畫</div>
+            <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:5px;">
+              <div class="pill-btn" style="justify-content:center;">🎬 原理</div>
+              <div class="pill-btn" style="background:#f0fdfa;color:#0f766e;border-color:#14b8a6;justify-content:center;">🔬 模擬</div>
               <div class="pill-btn" style="justify-content:center;">📑 重點</div>
               <div class="pill-btn" style="justify-content:center;">🎯 練習</div>
               <div class="pill-btn" style="justify-content:center;">😈 魔王</div>
@@ -642,7 +644,7 @@ addSlide({
           <h3>🚀 角色專屬「智慧跳步路徑」</h3>
           <ul>
             <li>載入紀錄後點「<b>🎯 直接跳至主題出題</b>」直達輸入主題。</li>
-            <li><b>教學動畫</b>從步驟 2 直跳步驟 5；<b>練習/遊戲</b>從步驟 3 直跳 5。</li>
+            <li><b>數學原理動畫</b>鎖定數學直跳步驟 5；<b>自然模擬動畫</b>進步驟 2 設變因後直跳 5！</li>
           </ul>
         </div>
       </div>
@@ -717,8 +719,8 @@ addSlide({
               <p style="margin:0;font-size:17px;">貼入純題庫即<b>自動編譯</b>成完整可玩的 3D 互動闖關網頁！</p>
             </div>
             <div class="card purple" style="padding:11px;">
-              <h3 style="font-size:19px;">⚡ 動態題型 / 🎬 動畫</h3>
-              <p style="margin:0;font-size:17px;">辨識互動腳本，跳出試玩預覽、儲存與分享 QR Code。</p>
+              <h3 style="font-size:19px;">⚡ 動態題型 / 🎬🔬 雙動畫</h3>
+              <p style="margin:0;font-size:17px;">自動辨識練習、數學原理與自然模擬腳本，即刻試玩分享。</p>
             </div>
           </div>
         </div>
@@ -911,7 +913,7 @@ addSlide({
             <li><b>左鍵拖曳</b>：卡片、文字、甚至<b>配圖內的標籤與線條</b>都能移動。</li>
             <li><b>藍點縮放</b>：拖曳右下角藍點直接拉寬拉高，自動解除拉伸限制。</li>
             <li><b>雙擊改字</b>：雙擊文字即刻改寫，支援 <code>^</code>/<code>_</code> 自動轉上下標。</li>
-            <li><b>🎯 佔位框定位</b>：下拉一選即捲動至該框並閃爍橘紅聚光框！</li>
+            <li><b>🎯 佔位框 &amp; 🎞️+ 動畫框</b>：下拉快速定位配圖框，更可一鍵嵌入<b>自然模擬動畫範圍框</b>！</li>
             <li><b>圖層穿透保護</b>：退至底層的浮水印自動穿透，不擋住文字點選！</li>
           </ul>
         </div>
@@ -923,7 +925,8 @@ addSlide({
             <span class="pill-btn purple">元素選取</span>
             <span class="pill-btn orange">↩️復原</span>
             <span class="pill-btn blue">◀ 2.觀念 ▼ ▶</span>
-            <span class="pill-btn" style="background:#0f766e;color:#fff;border-color:#2dd4bf;">🎯佔位框(3)</span>
+            <span class="pill-btn" style="background:#0f766e;color:#fff;border-color:#2dd4bf;">🖼️+佔位框</span>
+            <span class="pill-btn" style="background:#0369a1;color:#fff;border-color:#38bdf8;">🎞️+動畫框</span>
           </div>
           <div style="display:flex; gap:4px;">
             <span class="pill-btn" style="background:#334155;color:#fff;border-color:#475569;">寬/高▲▼</span>
@@ -1633,14 +1636,14 @@ addSlide({
 
 addSlide({
   act: '第四幕｜課堂演示與互動教材',
-  tag: { type: 'need', text: '🎬 教學動畫' },
-  title: '需求：讓學生看懂定理原理！「教學動畫專區」',
-  sub: '自動演示亦可拖曳「拖拉把手」探索變化，支援調速、字幕收合、批註與定格放入畫布',
-  notes: '靜態課本很難解釋為什麼「圓周角等於圓心角的一半」或「等積變形」。教學動畫專區可以自動播放，老師也能按暫停直接拖拉圖上的黃色控制點給學生看！最棒的是講到重點畫面時，按「📥 放入畫布」連同手寫批註一起截下來放進講義裡！',
+  tag: { type: 'need', text: '🎬 數學原理動畫' },
+  title: '需求：讓學生看懂定理推導！「數學原理動畫專區」',
+  sub: '數學專屬全螢幕互動演示：可拖曳「拖拉把手」探索變化、手寫批註並定格放回畫布',
+  notes: '靜態課本很難解釋為什麼「圓周角等於圓心角的一半」或「等積變形」。數學原理動畫專區可以自動播放，老師也能按暫停直接拖拉圖上的黃色控制點給學生看！精靈選擇製作數學原理動畫時會自動鎖定學科為數學，講到重點畫面時按「📥 放入畫布」還能連同手寫批註一起放進講義裡！',
   html: `
     <div class="cols-right-narrow">
       <div class="ui-win">
-        <div class="ui-bar" style="background:#1e272e;"><span>🎬 教學動畫演示舞台</span><span class="pill-btn red">✕ 結束</span></div>
+        <div class="ui-bar" style="background:#1e272e;"><span>🎬 數學原理動畫演示舞台</span><span class="pill-btn red">✕ 結束</span></div>
         <div class="ui-body" style="background:#1e272e; color:#fff; gap:8px;">
           <div style="background:#fff; color:#1e293b; border:2px solid #3498db; border-radius:8px; padding:7px 12px; display:flex; justify-content:space-between; align-items:center;">
             <span style="font-weight:800; font-size:16px;">💡 圓周角 = ½ 圓心角（拖動把手觀察角度不變）</span>
@@ -1671,7 +1674,7 @@ addSlide({
       </div>
       <div class="stack">
         <div class="card purple">
-          <h3>🎛️ 專為課堂設計的播放器</h3>
+          <h3>🎛️ 專為數學課堂設計的推導播放器</h3>
           <ul style="font-size:17.5px;">
             <li><b>「拖拉把手」提示＋調速 (x0.1~2.0)</b>：預設 x0.5 慢速好講解。</li>
             <li><b>字幕收合 &amp; 直跳練習</b>：卡片附「實戰練習」鈕，看完秒刷題！</li>
@@ -1689,15 +1692,86 @@ addSlide({
 
 addSlide({
   act: '第四幕｜課堂演示與互動教材',
+  tag: { type: 'need', text: '🔬 自然模擬動畫' },
+  title: '需求：自然現象看不見摸不著？「自然模擬動畫」',
+  sub: '像看影片一樣拖拉進度條與跳關鍵幀 ＋ 自訂 0～3 個變因 ＋ 無縫嵌入網頁教材！',
+  notes: '自然科與地理科需要呈現的是「現象的動態模擬」（例如光的折射、血液循環、板塊運動、分子運動），跟數學定理推導截然不同！因此系統另闢「自然模擬動畫專區」：操作就像影片播放器一樣支援播放/暫停、調速、進度條倒帶與點擊關鍵幀圓點跳轉；老師在建立時可直接設定 0～3 個控制變因（拉Bar、單選鈕、勾選框、下拉選單）與獨立同步字幕，更能透過 HTML 快編器「🎞️+ 動畫框」把動畫直接嵌進網頁講義的任意範圍框內！',
+  html: `
+    <div class="cols-right-narrow">
+      <div class="ui-win">
+        <div class="ui-bar grad"><span>🔬 自然模擬動畫播放器（可嵌入網頁範圍框）</span><span class="pill-btn" style="background:rgba(0,0,0,0.28);color:#fff;border:none;">⛶ 放大</span></div>
+        <div class="ui-body" style="padding:0; gap:0; background:#fff;">
+          <div style="flex:1; display:flex; align-items:center; justify-content:center; padding:8px; background:#fff;">
+            <svg viewBox="0 0 360 155" width="350" height="150">
+              <rect x="0" y="0" width="360" height="78" fill="#f0f9ff"/>
+              <rect x="0" y="78" width="360" height="77" fill="#bae6fd"/>
+              <line x1="0" y1="78" x2="360" y2="78" stroke="#0284c7" stroke-width="2"/>
+              <line x1="180" y1="6" x2="180" y2="150" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>
+              <line x1="92" y1="14" x2="180" y2="78" stroke="#e11d48" stroke-width="3"/>
+              <line x1="180" y1="78" x2="232" y2="146" stroke="#ea580c" stroke-width="3"/>
+              <line x1="180" y1="78" x2="268" y2="14" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="4,3" opacity="0.55"/>
+              <text x="14" y="24" font-size="14" font-weight="bold" fill="#0369a1">空氣 (n=1.0)</text>
+              <text x="14" y="100" font-size="14" font-weight="bold" fill="#0c4a6e">水 (n=1.33)</text>
+              <text x="188" y="22" font-size="13" fill="#475569" font-weight="bold">法線</text>
+              <text x="146" y="45" font-size="13.5" fill="#e11d48" font-weight="bold">θ₁=50°</text>
+              <text x="192" y="122" font-size="13.5" fill="#c2410c" font-weight="bold">θ₂=35°</text>
+            </svg>
+          </div>
+          <div style="background:#f0f9ff; border-top:1px solid #bae6fd; padding:6px 12px; font-size:15.5px; font-weight:800; color:#0c4a6e; text-align:center;">
+            💬 同步字幕：光由空氣射入水，折射光偏向法線（介面可切換顯示／隱藏）
+          </div>
+          <div style="background:#f8fafc; border-top:1px solid #e2e8f0; padding:6px 10px; display:flex; justify-content:center; gap:14px; font-size:14.5px; font-weight:800; color:#1e293b; flex-wrap:wrap;">
+            <span>入射角：<span style="color:#0d9488;">━━●━ 50°</span></span>
+            <span>介質：<b style="color:#0f766e;">●水</b> ○玻璃</span>
+            <span>☑ 顯示法線</span>
+          </div>
+          <div style="background:#1e293b; color:#fff; padding:7px 12px; display:flex; align-items:center; gap:8px; font-size:14px;">
+            <span class="pill-btn" style="background:#0d9488;color:#fff;border:none;padding:2px 8px;">▶</span>
+            <span class="pill-btn" style="background:rgba(255,255,255,0.16);color:#fff;border:none;padding:2px 7px;">⏮</span>
+            <div style="flex:1; height:6px; background:#475569; border-radius:4px; position:relative;">
+              <div style="width:52%; height:100%; background:#14b8a6; border-radius:4px;"></div>
+              <span style="position:absolute; left:0%; top:-5px; width:10px; height:10px; border-radius:50%; background:#facc15; border:1.5px solid #0f172a;"></span>
+              <span style="position:absolute; left:48%; top:-5px; width:10px; height:10px; border-radius:50%; background:#facc15; border:1.5px solid #0f172a;"></span>
+              <span style="position:absolute; left:82%; top:-5px; width:10px; height:10px; border-radius:50%; background:#facc15; border:1.5px solid #0f172a;"></span>
+            </div>
+            <span style="font-family:monospace; color:#cbd5e1;">00:05.2 / 00:10.0</span>
+            <span style="background:#334155; color:#fde047; padding:2px 6px; border-radius:4px; font-weight:800;">1.0x▼</span>
+            <span>🔁</span>
+          </div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card teal">
+          <h3>🎛️ 建立時精準掌控變因與字幕</h3>
+          <ul style="font-size:17px;">
+            <li><b>專為自然／地理設計</b>：精靈自動排除數學，聚焦物理、化學、生物、地科與地理動態現象。</li>
+            <li><b>自訂 0～3 個變因</b>：老師於建立時指定名稱與控制方式（<b>拉Bar / 單選鈕 / 勾選框 / 下拉</b>），條列專區清楚列出「控制變因」（無則顯示「無」）。</li>
+            <li><b>獨立同步字幕與關鍵幀</b>：不占用變因名額，拖拉進度條可精準倒帶定格！</li>
+          </ul>
+        </div>
+        <div class="card blue">
+          <h3>🌐 無縫嵌入網頁教材（非巢狀 iframe）</h3>
+          <ul style="font-size:17px;">
+            <li>視覺快編點「<b>🎞️+ 動畫框</b>」從專區挑選或貼碼，拖藍點設定範圍大小。</li>
+            <li>直接沿用建立時變因，保留「<b>☑ 顯示字幕</b>」開關；同頁多動畫互不衝突且支援<b>防弊截圖</b>！</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  `
+});
+
+addSlide({
+  act: '第四幕｜課堂演示與互動教材',
   tag: { type: 'need', text: '📱 紙本數位整合' },
   title: '讓紙本講義也「會動」：一鍵嵌入動畫 QR Code',
-  sub: '排版模式點「🎬 動畫QR」，學生掃碼回家重看動態推導；支援 7 大雙媒介教材類型',
-  notes: '很多老師希望發下去的紙本講義也能有數位輔助！只要在排版模式點左側「🎬 動畫QR」，挑選單元動畫，系統就幫你生出帶標題與網址的 QR Code 群組貼在講義角落。同時系統也支援 7 大教材類型，紙本、網頁都能做。',
+  sub: '排版模式點「🎬 動畫QR」讓學生掃碼看數學原理動畫；自然模擬亦可獨立分享 QR Code',
+  notes: '很多老師希望發下去的紙本講義也能有數位輔助！只要在排版模式點左側「🎬 動畫QR」，挑選單元數學原理動畫，系統就幫你生出帶標題與網址的 QR Code 群組貼在講義角落；自然模擬動畫同樣能產生獨立觀看連結與 QR Code！同時系統也支援 7 大教材類型，紙本、網頁都能做。',
   html: `
     <div class="cols-left-narrow">
       <div class="card green" style="justify-content:space-between;">
         <div>
-          <h3>🎬 紙本講義 × 教學動畫 QR</h3>
+          <h3>🎬 紙本講義 × 數學原理動畫 QR</h3>
           <p style="margin:4px 0;">學生回家忘記怎麼推導？掃描講義角落的 QR Code，手機直接開啟全螢幕動畫探索！</p>
         </div>
         <div style="background:#fff; border:2px dashed #16a085; border-radius:10px; padding:12px; display:flex; align-items:center; gap:12px;">
@@ -2118,7 +2192,7 @@ addSlide({
         <div class="card teal">
           <h3>📚 我的資源庫 ＋ 🎨 版面專區</h3>
           <ul style="font-size:17.5px;">
-            <li><b>全類型收錄</b>：靜態、動態、動畫、網頁（支援 <code>⚡快速暫存</code> 與 <code>💡題文圖分離</code>）。</li>
+            <li><b>全類型收錄</b>：靜態、動態、<b>雙動畫(原理/自然模擬)</b>、網頁（支援 <code>⚡快速暫存</code> 與 <code>💡題文圖分離</code>）。</li>
             <li><b>教材版面專區</b>：管理自建版面與 <b>⭐我的最愛捷徑</b>，一鍵 <code>⚡製作教材</code>。</li>
             <li><b>➖ 縮小對照畫布</b>：放入畫布時自動縮小至底部橘色返回列！</li>
           </ul>
@@ -2223,7 +2297,7 @@ addSlide({
       </div>
       <div class="card amber">
         <h3>🔍 萬能搜尋＋F1</h3>
-        <p style="margin:0; font-size:19.5px;">搜尋列一鍵檢索<b>工具、公式、動畫、練習與經典教材</b>！停在任一區按 <span class="kbd">F1</span> 即跳教學。</p>
+        <p style="margin:0; font-size:19.5px;">搜尋列一鍵檢索<b>工具、公式、雙動畫、練習與經典教材</b>！停在任一區按 <span class="kbd">F1</span> 即跳教學。</p>
       </div>
       <div class="card purple">
         <h3>🕹️ 平板觸控友善</h3>
